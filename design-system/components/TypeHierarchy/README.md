@@ -1,0 +1,1 @@
+Specimen of the Satoshi scale used in hierarchy. Size, a 400→500 weight step and the ink ladder (`ink` → `ink-secondary` → `ink-tertiary`) carry hierarchy; there is no bold. Skip a step between adjacent levels and keep one `display` figure per screen.

@@ -1,0 +1,23 @@
+<!-- @dsCard group="Search" height=350 width=880 -->
+<div id="root"></div>
+<script>
+const { SearchSuggestions, SearchField } = window.Still;
+const frame = { overflow: "hidden", boxSizing: "border-box", width: 360, padding: "12px var(--margin-screen) 8px", boxShadow: "inset 0 0 0 1px var(--border-subtle)", borderRadius: 16 };
+const ALL = ["kinematics", "kinematics in one dimension", "kinetic energy", "kinetic theory of gases", "kirchhoff laws"];
+function Demo() {
+  const [recent, setRecent] = React.useState(["rotational motion", "organic chemistry mock test", "thermodynamics notes"]);
+  const [q, setQ] = React.useState("kin");
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, 360px)", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Empty field \u2014 recent; \xD7 removes one"), /* @__PURE__ */ React.createElement(SearchSuggestions, { query: "", recent, onSelect: () => {
+  }, onRemove: (t) => setRecent(recent.filter((r) => r !== t)), onClearRecent: () => setRecent([]) }), recent.length === 0 ? /* @__PURE__ */ React.createElement("p", { className: "body-s", style: { color: "var(--ink-tertiary)" } }, "Cleared \u2014 nothing shows.") : null), /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Typing \u2014 edit the text; \u2196 fills the field"), /* @__PURE__ */ React.createElement(SearchField, { value: q, onChange: setQ }), /* @__PURE__ */ React.createElement(SearchSuggestions, { query: q, suggestions: ALL.filter((s) => s.includes(q.trim().toLowerCase())).slice(0, 5), onSelect: setQ, onFill: (t) => setQ(t + " ") })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

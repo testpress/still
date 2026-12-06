@@ -1,0 +1,38 @@
+<!-- @dsCard group="Selection" height=490 width=720 subtitle="2–6 options" -->
+<div id="root"></div>
+<script>
+const { RadioGroup } = window.Still;
+function Demo() {
+  const [lang, setLang] = React.useState("en");
+  const [q, setQ] = React.useState("720");
+  const [ans, setAns] = React.useState(null);
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols" }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24, alignContent: "start" } }, /* @__PURE__ */ React.createElement(RadioGroup, { label: "Video quality", value: q, onChange: setQ, options: [
+    { value: "480", label: "Data saver", description: "480p \xB7 about 250 MB per hour" },
+    { value: "720", label: "Standard", description: "720p \xB7 about 600 MB per hour" },
+    { value: "1080", label: "High", description: "1080p \xB7 needs Wi-Fi", disabled: true }
+  ] }), /* @__PURE__ */ React.createElement(RadioGroup, { label: "Course language", value: lang, onChange: setLang, options: [
+    { value: "en", label: "English" },
+    { value: "hi", label: "\u0939\u093F\u0928\u094D\u0926\u0940", lang: "hi" },
+    { value: "ta", label: "\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD", lang: "ta" }
+  ] })), /* @__PURE__ */ React.createElement(
+    RadioGroup,
+    {
+      label: "Which exam are you preparing for?",
+      value: ans,
+      onChange: setAns,
+      error: ans ? null : "Choose one to continue",
+      options: [{ value: "jee", label: "JEE Main" }, { value: "neet", label: "NEET UG" }, { value: "cuet", label: "CUET" }]
+    }
+  ));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

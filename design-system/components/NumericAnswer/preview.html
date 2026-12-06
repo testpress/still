@@ -1,0 +1,19 @@
+<!-- @dsCard group="Learning" height=250 width=880 -->
+<div id="root"></div>
+<script>
+const { NumericAnswer } = window.Still;
+function Demo() {
+  const [v, setV] = React.useState("");
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Answering"), /* @__PURE__ */ React.createElement(NumericAnswer, { value: v, onChange: setV, unit: "m/s", helper: "Enter a number, up to 2 decimal places" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Review \u2014 wrong, with the correct value"), /* @__PURE__ */ React.createElement(NumericAnswer, { value: "12.5", unit: "m/s", review: { correct: 14.7, tolerance: 0.05 } })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

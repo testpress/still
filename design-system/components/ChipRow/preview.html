@@ -1,0 +1,19 @@
+<!-- @dsCard group="Search" height=130 width=440 -->
+<div id="root"></div>
+<script>
+const { ChipRow, Chip } = window.Still;
+function Demo() {
+  const [f, setF] = React.useState("All");
+  return /* @__PURE__ */ React.createElement("div", { style: { overflow: "hidden", boxSizing: "border-box", width: 360, padding: "0 var(--margin-screen)", margin: "0 calc(-1 * var(--margin-screen))" } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Scrolls sideways; first chip lines up with the margin"), /* @__PURE__ */ React.createElement(ChipRow, { label: "Filter results" }, ["All", "Lessons", "Tests", "Notes", "Doubts", "Live classes"].map((c) => /* @__PURE__ */ React.createElement(Chip, { key: c, selected: f === c, onClick: () => setF(c) }, c))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

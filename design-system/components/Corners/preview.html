@@ -1,0 +1,59 @@
+<!-- @dsCard group="Foundations" height=520 width=1120 subtitle="Soft radii, fully round controls, nested corners that agree" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Corner radii</p><p class="body ink2">Buttons and fields share 12px corners; chips and search are fully round; blocks and tiles are soft. When one rounded shape sits inside another, the inner radius is the outer radius minus the padding, so the curves run parallel.</p></div>
+  <div class="row">
+    <div class="col">
+      <div class="vis stack">
+        <span class="btn label-l">Start test</span>
+        <span class="btn2 label-l">Save for later</span>
+        <div class="chips"><span class="chip sel label">Physics</span><span class="chip label">Chemistry</span></div>
+        <div class="search body ink3"><i></i>Search courses</div>
+      </div>
+      <p class="label">radius-md · radius-full</p><p class="body-s ink2">Buttons 12, with a ledge on primary. Chips, search and avatars fully round.</p>
+    </div>
+    <div class="col">
+      <div class="vis"><div class="tiles"><div class="t"></div><div class="t"></div><div class="t"></div></div>
+      <div class="field body ink3">Enter roll number</div></div>
+      <p class="label">radius-lg · radius-md</p><p class="body-s ink2">64px tiles and blocks at 14; fields at 12, matching buttons.</p>
+    </div>
+    <div class="col">
+      <div class="vis"><div class="outer"><div class="inner"></div><div class="inner"></div><span class="m o">radius-lg 14</span><span class="m i">radius-sm 6</span></div></div>
+      <p class="label">Nested: 14 − 8 = 6</p><p class="body-s ink2">radius-lg block, 8px padding, radius-sm children.</p>
+    </div>
+    <div class="col">
+      <div class="vis"><div class="sheetwrap"><div class="sheet"><div class="grab"></div><b class="bar w60"></b><b class="bar lt w40"></b></div></div></div>
+      <p class="label">radius-xl 16, top only</p><p class="body-s ink2">Bottom sheets; dialogs on all corners.</p>
+    </div>
+  </div>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} .ink3{color:var(--ink-tertiary)}
+.intro{max-width:640px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-8)}
+.col{display:grid;gap:var(--space-1);align-content:start}
+.vis{height:240px;margin-bottom:var(--space-4)}
+.stack{display:grid;gap:var(--space-3);align-content:start}
+.btn,.btn2{height:48px;border-radius:var(--radius-md);display:grid;place-items:center}
+.btn{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 calc(-1 * var(--ledge)) 0 var(--accent-pressed);padding-bottom:var(--ledge);box-sizing:border-box}
+.btn2{border:1px solid var(--border-default);color:var(--ink);box-sizing:border-box}
+.chips{display:flex;gap:var(--space-2)}
+.chip{height:36px;padding:0 var(--space-4);border-radius:var(--radius-full);border:1px solid var(--border-default);display:inline-grid;place-items:center;box-sizing:border-box}
+.chip.sel{background:var(--surface-accent-strong);border-color:transparent;color:var(--accent-ink)}
+.search{height:48px;border-radius:var(--radius-full);background:var(--surface-secondary);display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-4)}
+.search i{width:14px;height:14px;border-radius:var(--radius-full);border:2px solid var(--ink-secondary);box-sizing:border-box}
+.tiles{display:grid;grid-template-columns:repeat(3,64px);gap:var(--space-3);margin-bottom:var(--space-6)}
+.t{width:64px;height:64px;border-radius:var(--radius-lg);background:var(--surface-accent)}
+.field{height:48px;border-radius:var(--radius-md);border:1px solid var(--border-control);display:flex;align-items:center;padding:0 var(--space-4);box-sizing:border-box}
+.outer{position:relative;background:var(--surface-secondary);border-radius:var(--radius-lg);padding:8px;display:grid;gap:8px;height:240px;box-sizing:border-box;grid-template-rows:1fr 1fr}
+.inner{background:var(--surface);border-radius:var(--radius-sm)}
+.m{position:absolute;font-size:11px;line-height:14px;font-weight:500;color:var(--accent-ink);background:var(--surface-accent);padding:0 var(--space-1);border-radius:var(--radius-xs)}
+.m.o{bottom:-22px;right:0;background:transparent;padding:0}.m.p{top:12px;right:-22px}.m.i{top:20px;left:20px;background:var(--surface-accent-strong)}
+.sheetwrap{height:240px;border-radius:var(--radius-lg);background:var(--scrim);position:relative;overflow:hidden}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:130px;background:var(--surface);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:var(--space-3) var(--space-5);box-sizing:border-box;display:grid;gap:var(--space-3);align-content:start}
+.grab{width:32px;height:4px;border-radius:var(--radius-full);background:var(--surface-tertiary);justify-self:center}
+.bar{display:block;height:9px;border-radius:var(--radius-full);background:var(--ink);opacity:.8}
+.bar.lt{background:var(--ink-tertiary);opacity:.45;height:7px}
+.w40{width:40%}.w60{width:60%}
+</style>

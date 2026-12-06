@@ -1,0 +1,1 @@
+Specimen of the six surfaces and which inks are legible on each. Use `surface` for every screen; reach for `surface-secondary` or `surface-accent` only when a group must read as one object. Vary treatments across a screen rather than repeating one card style.

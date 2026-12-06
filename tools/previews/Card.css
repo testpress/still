@@ -1,0 +1,3 @@
+p{margin:0}.ink2{color:var(--ink-secondary)}.ink-acc{color:var(--accent-ink)}
+.sum{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--space-4)}
+.sum>div{display:grid;gap:var(--space-1)}

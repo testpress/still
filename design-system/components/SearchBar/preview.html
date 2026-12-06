@@ -1,0 +1,65 @@
+<!-- @dsCard group="Search" height=900 width=880 subtitle="The search screen — recent, suggestions, results, no results" -->
+<div id="root"></div>
+<script>
+const { SearchBar, SearchSuggestions, ChipRow, Chip, EmptyState, ListRow, Highlight, Button, SectionHeader } = window.Still;
+const frame = { overflow: "hidden", boxSizing: "border-box", width: 360, padding: "0 var(--margin-screen) 8px", boxShadow: "inset 0 0 0 1px var(--border-subtle)", borderRadius: 16 };
+const ALL = ["kinematics", "kinematics in one dimension", "kinetic energy", "kinetic theory of gases", "kirchhoff laws"];
+function Live() {
+  const [q, setQ] = React.useState("");
+  const [recent, setRecent] = React.useState(["rotational motion", "organic chemistry mock test", "thermodynamics notes"]);
+  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "1 \xB7 Empty field shows recent \u2014 type \u201Ckin\u201D to see suggestions"), /* @__PURE__ */ React.createElement(SearchBar, { value: q, onChange: setQ, onBack: () => setQ(""), autoFocus: false }), /* @__PURE__ */ React.createElement(
+    SearchSuggestions,
+    {
+      query: q,
+      recent,
+      suggestions: ALL.filter((s) => s.includes(q.toLowerCase())).slice(0, 5),
+      onSelect: setQ,
+      onFill: (t) => setQ(t + " "),
+      onRemove: (t) => setRecent(recent.filter((r) => r !== t)),
+      onClearRecent: () => setRecent([])
+    }
+  ));
+}
+function Typing() {
+  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "2 \xB7 Suggestions \u2014 what they typed steps back; \u2196 fills the field"), /* @__PURE__ */ React.createElement(SearchBar, { value: "kin", onChange: () => {
+  }, onBack: () => {
+  }, autoFocus: false }), /* @__PURE__ */ React.createElement(SearchSuggestions, { query: "kin", suggestions: ALL, onSelect: () => {
+  }, onFill: () => {
+  } }));
+}
+function Results() {
+  const [f, setF] = React.useState({ all: true });
+  const q = "kinematics";
+  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "3 \xB7 Results \u2014 filters, then groups; matches are Medium"), /* @__PURE__ */ React.createElement(SearchBar, { value: q, onChange: () => {
+  }, onBack: () => {
+  }, autoFocus: false }), /* @__PURE__ */ React.createElement(ChipRow, { label: "Filter results" }, ["All", "Lessons", "Tests", "Notes", "Doubts"].map((c) => /* @__PURE__ */ React.createElement(Chip, { key: c, selected: !!f[c.toLowerCase()], onClick: () => setF({ [c.toLowerCase()]: true }) }, c))), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 16 } }, /* @__PURE__ */ React.createElement("p", { className: "caption", style: { margin: "0 0 4px", color: "var(--ink-secondary)" } }, "Lessons \xB7 6"), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "play-circle", title: /* @__PURE__ */ React.createElement(Highlight, { text: "Kinematics in one dimension", query: q }), meta: "Physics \xB7 18 min", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "play-circle", title: /* @__PURE__ */ React.createElement(Highlight, { text: "Graphs in kinematics", query: q }), meta: "Physics \xB7 22 min", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement("p", { className: "caption", style: { margin: "16px 0 4px", color: "var(--ink-secondary)" } }, "Tests \xB7 2"), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "exam", title: /* @__PURE__ */ React.createElement(Highlight, { text: "Chapter test: Kinematics", query: q }), meta: "20 questions \xB7 30 min", onClick: () => {
+  } })));
+}
+function Empty() {
+  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "4 \xB7 No results \u2014 say why, offer a way out"), /* @__PURE__ */ React.createElement(SearchBar, { value: "kinemattics", onChange: () => {
+  }, onBack: () => {
+  }, autoFocus: false }), /* @__PURE__ */ React.createElement(ChipRow, { label: "Filter results" }, /* @__PURE__ */ React.createElement(Chip, null, "All"), /* @__PURE__ */ React.createElement(Chip, { selected: true }, "Tests"), /* @__PURE__ */ React.createElement(Chip, null, "Notes")), /* @__PURE__ */ React.createElement(
+    EmptyState,
+    {
+      title: "No tests match \u201Ckinemattics\u201D",
+      body: "Check the spelling, or search everything instead of just tests.",
+      action: /* @__PURE__ */ React.createElement(Button, { size: "md", variant: "secondary" }, "Search everything")
+    }
+  ));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, 360px)", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement(Live, null), /* @__PURE__ */ React.createElement(Typing, null), /* @__PURE__ */ React.createElement(Results, null), /* @__PURE__ */ React.createElement(Empty, null));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

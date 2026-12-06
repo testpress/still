@@ -1,0 +1,1 @@
+Specimen of the 4-point spacing scale on a 360px frame. `margin-screen` (20px) on both edges, `space-12` above the first section, `space-10` between sections, `space-4` from heading to content; horizontal scrollers bleed off the right edge.

@@ -1,0 +1,12 @@
+.tr-phone{position:relative;width:320px;height:440px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 8px 28px rgba(18,24,33,.08)}
+.tr-screen{position:absolute;inset:0;background:var(--surface)}
+.tr-pad{padding:8px var(--margin-screen) 0}
+.tr-push{animation:tr-push var(--duration-long) var(--ease-standard) both}
+.tr-pop{animation:tr-pop var(--duration-medium) var(--ease-standard) both}
+.tr-fade{animation:tr-fade var(--duration-medium) var(--ease-standard) both}
+.tr-fadein{animation:tr-fadein var(--duration-short) var(--ease-standard) both}
+@keyframes tr-push{from{transform:translateX(25%);opacity:0}}
+@keyframes tr-pop{from{transform:translateX(-8%);opacity:0}}
+@keyframes tr-fade{0%{opacity:0;transform:scale(.98)}30%{opacity:0;transform:scale(.98)}}
+@keyframes tr-fadein{from{opacity:0}}
+@media (prefers-reduced-motion: reduce){.tr-push,.tr-pop,.tr-fade{animation:tr-fadein var(--duration-short) linear both}}

@@ -1,0 +1,2 @@
+.qa{display:flex;justify-content:space-between;margin-bottom:var(--space-6)}
+.qa:last-child{margin-bottom:0}

@@ -1,0 +1,1 @@
+Specimen of the radius scale. Buttons and fields are `radius-md` (12px); chips, search and avatars `radius-full`; blocks and 64px tiles `radius-lg`; nested wells and thumbnails `radius-sm`; sheets `radius-xl` (16px) on top corners. Nested corners follow inner = outer − padding.

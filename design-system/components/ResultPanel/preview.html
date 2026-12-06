@@ -1,0 +1,18 @@
+<!-- @dsCard group="Commerce" height=540 width=1120 subtitle="Success, pending, failed" -->
+<div id="root"></div>
+<script>
+const { ResultPanel } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, 320px)", gap: 40, alignItems: "start" } }, /* @__PURE__ */ React.createElement(ResultPanel, { tone: "success", title: "You're in", primary: "Start learning", secondary: "View receipt", details: [["Paid", "\u20B94,499 \xB7 UPI"], ["Valid till", "31 May 2027"]] }, /* @__PURE__ */ React.createElement("p", null, "The course is now in My courses.")), /* @__PURE__ */ React.createElement(ResultPanel, { tone: "pending", title: "Confirming your payment", primary: "Go to home", secondary: "Contact support", details: [["Reference", "pay_Nx82KQ1a"]] }, /* @__PURE__ */ React.createElement("p", null, "UPI can take a few minutes. ", /* @__PURE__ */ React.createElement("b", null, "Please don't pay again."))), /* @__PURE__ */ React.createElement(ResultPanel, { tone: "failed", title: "Payment didn't go through", primary: "Try again", secondary: "Use another method" }, /* @__PURE__ */ React.createElement("p", null, "No money was taken. If it was, it comes back to your account in 5\u20137 days.")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

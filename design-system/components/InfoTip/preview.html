@@ -1,0 +1,19 @@
+<!-- @dsCard group="Feedback" height=260 width=440 subtitle="Secondary facts one tap away" -->
+<div id="root"></div>
+<script>
+const { InfoTip, QuestionHeader, StatusPill } = window.Still;
+const InfoLine = InfoTip.Line;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24, padding: 24, maxWidth: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Secondary facts behind (i) \u2014 tap to open, tap outside or Escape to close"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", alignItems: "center", gap: 12, paddingBottom: 140 } }, /* @__PURE__ */ React.createElement("div", { style: { flex: 1 } }, /* @__PURE__ */ React.createElement(QuestionHeader, { number: 7, total: 20 })), /* @__PURE__ */ React.createElement(StatusPill, { tone: "danger", icon: "x-circle" }, "Wrong \xB7 \u22121"), /* @__PURE__ */ React.createElement(InfoTip, { label: "About this question", defaultOpen: true }, /* @__PURE__ */ React.createElement(InfoLine, { icon: "clipboard-text" }, "Single correct \xB7 +4 / \u22121"), /* @__PURE__ */ React.createElement(InfoLine, { icon: "timer" }, "You took 1:42 ", /* @__PURE__ */ React.createElement("span", { className: "st-infotip__soft" }, "\xB7 average 1:10")), /* @__PURE__ */ React.createElement(InfoLine, { icon: "users" }, "62% got this right"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

@@ -1,0 +1,30 @@
+<!-- @dsCard group="Foundations" height=1820 width=720 subtitle="The curated Phosphor set — 95 Regular, 17 Fill" -->
+<div id="root"></div>
+<script>
+const { Icon } = window.Still;
+const groups = [
+  ["Navigation", ["house", "book-open", "exam", "chats-circle", "user-circle", "magnifying-glass", "bell", "arrow-left", "arrow-right", "caret-left", "caret-right", "caret-up", "caret-down", "x", "dots-three-vertical", "funnel-simple", "sort-ascending"]],
+  ["Learning", ["play-circle", "video-camera", "headphones", "file-text", "notebook", "clipboard-text", "question", "lightbulb", "graduation-cap", "certificate", "trophy", "chart-line-up", "calendar-blank", "clock", "timer", "translate"]],
+  ["Actions", ["play", "pause", "download-simple", "upload-simple", "bookmark-simple", "flag", "star", "share-network", "pencil-simple", "trash", "plus", "minus", "camera", "image", "paperclip", "eye", "eye-slash", "gear-six", "sign-out"]],
+  ["Status and system", ["check", "check-circle", "info", "warning-circle", "x-circle", "lock-simple", "wifi-slash", "arrow-clockwise", "currency-inr", "receipt"]],
+  ["AI and conversation", ["thumbs-up", "thumbs-down", "copy", "microphone", "arrow-up", "stop", "chalkboard-teacher", "text-align-left", "cards"]],
+  ["Account", ["device-mobile", "monitor", "sun", "moon", "text-aa", "shield-check", "headset"]],
+  ["Live", ["broadcast", "hand-palm", "push-pin", "chart-bar-horizontal", "bell-simple-ringing"]]
+];
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv" }, groups.map(([g, names]) => /* @__PURE__ */ React.createElement("div", { key: g }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, g), /* @__PURE__ */ React.createElement("div", { className: "grid" }, names.map((n) => /* @__PURE__ */ React.createElement("div", { key: n, className: "cell" }, /* @__PURE__ */ React.createElement(Icon, { name: n, size: 24 }), /* @__PURE__ */ React.createElement("span", null, n)))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Fill \u2014 \u201Con\u201D states only: active navigation, toggled-on buttons"), /* @__PURE__ */ React.createElement("div", { className: "grid" }, ["house", "book-open", "exam", "chats-circle", "user-circle", "bookmark-simple", "flag", "star"].map((n) => /* @__PURE__ */ React.createElement("div", { key: n, className: "cell" }, /* @__PURE__ */ React.createElement(Icon, { name: n, weight: "fill", size: 24, color: "var(--accent-ink)" }), /* @__PURE__ */ React.createElement("span", null, n))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Sizes 16 \xB7 20 \xB7 24 \xB7 28"), /* @__PURE__ */ React.createElement("div", { className: "pv-row" }, [16, 20, 24, 28].map((s) => /* @__PURE__ */ React.createElement(Icon, { key: s, name: "graduation-cap", size: s })))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:var(--space-2) var(--space-3)}
+.cell{display:grid;justify-items:center;gap:var(--space-2);padding:var(--space-3) 0;color:var(--ink)}
+.cell span{font-size:11px;line-height:14px;color:var(--ink-tertiary);text-align:center}
+</style>

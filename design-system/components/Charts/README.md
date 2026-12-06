@@ -1,0 +1,1 @@
+Specimen of chart colours and marks: the six-hue categorical palette (fixed order), the "you vs others" pair (`chart-you` follows the accent, `chart-neutral` stays grey), the accent-derived sequential ramp, the orange–blue diverging pair, a hero stat and five LMS chart forms with hover tooltips. All palettes validated for colour-vision deficiency.

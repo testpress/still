@@ -1,0 +1,1 @@
+Specimen of maths and science content: LaTeX rendered with KaTeX (pinned 0.16.11, with the mhchem extension for chemistry), inline and display maths, units, a figure, a data table and the answer layout inside the 680px reading column. Wrap rich content in `.st-content` so the maths scale, display-maths scrolling and table styles apply.

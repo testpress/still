@@ -1,0 +1,1 @@
+Specimen of the governing composition rule: spacing first, surfaces second, borders last. Separate sections with `space-10`, keep within-group gaps at most half the between-group gap, use `surface-secondary` for genuine units, and `border-subtle` hairlines only between rows of long dense lists.

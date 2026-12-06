@@ -1,0 +1,5 @@
+.stage{position:relative;height:200px;width:360px;overflow:hidden}
+.lines{display:grid;gap:var(--space-3)}
+.lines b{display:block;height:10px;width:70%;border-radius:var(--radius-full);background:var(--surface-tertiary)}
+.lines i{display:block;height:8px;width:45%;border-radius:var(--radius-full);background:var(--surface-secondary)}
+.float{position:absolute;bottom:var(--space-4);left:0;right:0;display:flex;justify-content:center}

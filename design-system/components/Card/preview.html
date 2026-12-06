@@ -1,0 +1,21 @@
+<!-- @dsCard group="Content" height=270 width=880 -->
+<div id="root"></div>
+<script>
+const { Card, ProgressBar, Button, StatusPill } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols" }, /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Secondary \u2014 a cluster that reads as one unit"), /* @__PURE__ */ React.createElement(Card, null, /* @__PURE__ */ React.createElement("div", { className: "sum" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "title-s" }, "Physics"), /* @__PURE__ */ React.createElement("p", { className: "body ink2" }, "18 of 30 lessons")), /* @__PURE__ */ React.createElement(StatusPill, { tone: "success" }, "On track")), /* @__PURE__ */ React.createElement(ProgressBar, { value: 60 }))), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Accent \u2014 one featured block per screen"), /* @__PURE__ */ React.createElement(Card, { tone: "accent", padding: "lg" }, /* @__PURE__ */ React.createElement("p", { className: "body-s ink-acc" }, "Live in 20 minutes"), /* @__PURE__ */ React.createElement("p", { className: "title-m", style: { margin: "4px 0 16px" } }, "Organic chemistry: reaction mechanisms"), /* @__PURE__ */ React.createElement(Button, { size: "md" }, "Join class"))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+p{margin:0}.ink2{color:var(--ink-secondary)}.ink-acc{color:var(--accent-ink)}
+.sum{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--space-4)}
+.sum>div{display:grid;gap:var(--space-1)}
+</style>

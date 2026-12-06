@@ -1,0 +1,10 @@
+tools/node_modules/
+screenshots/
+.DS_Store
+*.log
+
+# Satoshi font files are not in the repo (licence) — see design-system/fonts/README.md
+design-system/fonts/*.woff2
+design-system/fonts/*.woff
+design-system/fonts/*.ttf
+design-system/fonts/*.otf

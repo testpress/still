@@ -1,0 +1,52 @@
+<!-- @dsCard group="Foundations" height=600 width=1120 subtitle="Six surfaces, and the inks that read on each" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Surfaces</p><p class="body ink2">White — a cool near-black in the dark theme — is the canvas. Cool neutral and accent-tinted surfaces are used selectively — only where a group must read as one object. Contrast ratios shown are against each surface.</p></div>
+  <div class="row"><div class="cell"><div class="swatch guide" data-bg="surface" style="background:var(--surface)"><div class="ink"><span class="aa" style="color:var(--ink)">Aa</span><span class="iname">ink</span><span class="r" data-ink="ink"></span></div><div class="ink"><span class="aa" style="color:var(--ink-secondary)">Aa</span><span class="iname">ink-secondary</span><span class="r" data-ink="ink-secondary"></span></div><div class="ink"><span class="aa" style="color:var(--ink-tertiary)">Aa</span><span class="iname">ink-tertiary</span><span class="r" data-ink="ink-tertiary"></span></div></div><div class="meta"><div class="label">surface</div><div class="hex body-s" data-hex="surface"></div><div class="use body-s">Screen background. Most content sits here, directly.</div></div></div><div class="cell"><div class="swatch" data-bg="surface-secondary" style="background:var(--surface-secondary)"><div class="ink"><span class="aa" style="color:var(--ink)">Aa</span><span class="iname">ink</span><span class="r" data-ink="ink"></span></div><div class="ink"><span class="aa" style="color:var(--ink-secondary)">Aa</span><span class="iname">ink-secondary</span><span class="r" data-ink="ink-secondary"></span></div><div class="ink"><span class="aa" style="color:var(--ink-tertiary)">Aa</span><span class="iname">ink-tertiary</span><span class="r" data-ink="ink-tertiary"></span></div></div><div class="meta"><div class="label">surface-secondary</div><div class="hex body-s" data-hex="surface-secondary"></div><div class="use body-s">A group that must read as one unit. Search field.</div></div></div><div class="cell"><div class="swatch" data-bg="surface-tertiary" style="background:var(--surface-tertiary)"><div class="ink"><span class="aa" style="color:var(--ink)">Aa</span><span class="iname">ink</span><span class="r" data-ink="ink"></span></div><div class="ink"><span class="aa" style="color:var(--ink-secondary)">Aa</span><span class="iname">ink-secondary</span><span class="r" data-ink="ink-secondary"></span></div><div class="ink"><span class="aa" style="color:var(--ink-tertiary)">Aa</span><span class="iname">ink-tertiary</span><span class="r" data-ink="ink-tertiary"></span></div><div class="note">ink-tertiary only for 24px+ here</div></div><div class="meta"><div class="label">surface-tertiary</div><div class="hex body-s" data-hex="surface-tertiary"></div><div class="use body-s">Pressed, nested wells, skeletons, tracks.</div></div></div><div class="cell"><div class="swatch" data-bg="surface-accent" style="background:var(--surface-accent)"><div class="ink"><span class="aa" style="color:var(--ink)">Aa</span><span class="iname">ink</span><span class="r" data-ink="ink"></span></div><div class="ink"><span class="aa" style="color:var(--ink-secondary)">Aa</span><span class="iname">ink-secondary</span><span class="r" data-ink="ink-secondary"></span></div><div class="ink"><span class="aa" style="color:var(--accent-ink)">Aa</span><span class="iname">accent-ink</span><span class="r" data-ink="accent-ink"></span></div></div><div class="meta"><div class="label">surface-accent</div><div class="hex body-s" data-hex="surface-accent"></div><div class="use body-s">Action tiles, one featured block, selected row.</div></div></div><div class="cell"><div class="swatch" data-bg="surface-accent-strong" style="background:var(--surface-accent-strong)"><div class="ink"><span class="aa" style="color:var(--ink)">Aa</span><span class="iname">ink</span><span class="r" data-ink="ink"></span></div><div class="ink"><span class="aa" style="color:var(--accent-ink)">Aa</span><span class="iname">accent-ink</span><span class="r" data-ink="accent-ink"></span></div></div><div class="meta"><div class="label">surface-accent-strong</div><div class="hex body-s" data-hex="surface-accent-strong"></div><div class="use body-s">Selected chip or segment, active indicator.</div></div></div><div class="cell"><div class="swatch inv" data-bg="surface-inverse" style="background:var(--surface-inverse)"><div class="ink"><span class="aa" style="color:var(--ink-inverse)">Aa</span><span class="iname">ink-inverse</span><span class="r" data-ink="ink-inverse"></span></div></div><div class="meta"><div class="label">surface-inverse</div><div class="hex body-s" data-hex="surface-inverse"></div><div class="use body-s">Snackbars and tooltips only.</div></div></div></div>
+  <div class="compose">
+    <div class="ctext"><p class="title-s">Surface variety, not card repetition</p><p class="body ink2">One screen mixes plain white rows, one cool block and a strip of tinted tiles. Each treatment means something different, so none of them repeats for every section.</p></div>
+    <div class="strip">
+      <div class="seg plain"><b class="bar w60"></b><b class="bar w40 lt"></b><b class="bar w70"></b><b class="bar w30 lt"></b><span class="cap body-s">surface · rows</span></div>
+      <div class="seg block"><b class="bar w50"></b><div class="well"></div><span class="cap body-s">surface-secondary · cluster</span></div>
+      <div class="seg tiles"><div class="t"></div><div class="t"></div><div class="t"></div><div class="t"></div><span class="cap body-s">surface-accent · actions</span></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+function rgb(c){var m=c.match(/[\d.]+/g).map(Number);return m.slice(0,3)}
+function lum(c){return rgb(c).map(function(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[0.2126,0.7152,0.0722][i]},0)}
+function hex(c){return '#'+rgb(c).map(function(v){return ('0'+Math.round(v).toString(16)).slice(-2)}).join('')}
+function col(tok,prop){var e=document.createElement('i');e.style.color='var(--'+tok+')';document.body.appendChild(e);var c=getComputedStyle(e).color;e.remove();return c}
+document.querySelectorAll('[data-hex]').forEach(function(el){el.textContent=hex(col(el.dataset.hex))});
+document.querySelectorAll('.swatch[data-bg]').forEach(function(sw){var bg=col(sw.dataset.bg);sw.querySelectorAll('[data-ink]').forEach(function(r){var a=lum(col(r.dataset.ink)),b=lum(bg);r.textContent=((Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)).toFixed(1)})});
+})();
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)}
+.intro{max-width:640px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-5)}
+.swatch{height:148px;border-radius:var(--radius-lg);padding:var(--space-4);box-sizing:border-box;display:grid;align-content:end;gap:var(--space-1)}
+.swatch.guide{outline:1px dashed var(--border-default);outline-offset:-1px}
+.ink{display:grid;grid-template-columns:28px 1fr auto;align-items:baseline;gap:var(--space-1)}
+.aa{font-size:18px;line-height:22px;font-weight:500}
+.iname,.r{font-size:11px;line-height:14px;color:var(--ink-secondary)} .r{font-variant-numeric:tabular-nums}
+.inv .iname,.inv .r{color:var(--ink-inverse);opacity:.8}
+.note{font-size:11px;line-height:14px;color:var(--ink-secondary);margin-top:var(--space-1)}
+.meta{margin-top:var(--space-3);display:grid;gap:var(--space-0\.5)}
+.hex{color:var(--ink-tertiary)} .use{color:var(--ink-secondary);margin-top:var(--space-1)}
+.compose{margin-top:var(--space-12);display:grid;grid-template-columns:280px 1fr;gap:var(--space-10);align-items:start}
+.ctext{display:grid;gap:var(--space-2)}
+.strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-6)}
+.seg{position:relative;display:grid;gap:var(--space-3);align-content:start;padding-bottom:var(--space-6)}
+.cap{position:absolute;bottom:0;left:0;color:var(--ink-tertiary)}
+.bar{display:block;height:10px;border-radius:var(--radius-full);background:var(--ink);opacity:.85}
+.bar.lt{background:var(--ink-tertiary);opacity:.5;height:8px}
+.w30{width:30%}.w40{width:40%}.w50{width:50%}.w60{width:60%}.w70{width:70%}
+.block{background:var(--surface-secondary);border-radius:var(--radius-lg);padding:var(--space-4) var(--space-4) var(--space-8)}
+.block .cap{left:var(--space-4);bottom:var(--space-3)}
+.well{height:44px;border-radius:var(--radius-md);background:var(--surface-tertiary)}
+.tiles{grid-template-columns:repeat(4,1fr);gap:var(--space-2)}
+.t{aspect-ratio:1;border-radius:var(--radius-lg);background:var(--surface-accent)}
+</style>

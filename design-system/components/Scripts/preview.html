@@ -1,0 +1,43 @@
+<!-- @dsCard group="Foundations" height=840 width=1120 subtitle="Satoshi for Latin, Noto Sans for Indian scripts" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Indian scripts</p><p class="body ink2">Satoshi covers Latin only. Every type style falls back, glyph by glyph, to the matching Noto Sans face — designed to sit beside Satoshi at the same size and weight. Tag content with its language so the script rules below apply.</p></div>
+  <div class="grid"><div class="cell"><p class="cap">Hindi · Marathi · Devanagari · <code>lang="hi"</code></p><p class="title-m" lang="hi">भौतिक विज्ञान · अध्याय 4</p><p class="body ink2" lang="hi">गति के नियम — 12 प्रश्न · 30 मिनट</p></div><div class="cell"><p class="cap">Tamil · <code>lang="ta"</code></p><p class="title-m" lang="ta">இயற்பியல் · அத்தியாயம் 4</p><p class="body ink2" lang="ta">இயக்க விதிகள் — 12 கேள்விகள் · 30 நிமிடங்கள்</p></div><div class="cell"><p class="cap">Telugu · <code>lang="te"</code></p><p class="title-m" lang="te">భౌతిక శాస్త్రం · అధ్యాయం 4</p><p class="body ink2" lang="te">చలన నియమాలు — 12 ప్రశ్నలు · 30 నిమిషాలు</p></div><div class="cell"><p class="cap">Kannada · <code>lang="kn"</code></p><p class="title-m" lang="kn">ಭೌತಶಾಸ್ತ್ರ · ಅಧ್ಯಾಯ 4</p><p class="body ink2" lang="kn">ಚಲನೆಯ ನಿಯಮಗಳು — 12 ಪ್ರಶ್ನೆಗಳು · 30 ನಿಮಿಷ</p></div><div class="cell"><p class="cap">Malayalam · <code>lang="ml"</code></p><p class="title-m" lang="ml">ഭൗതികശാസ്ത്രം · അദ്ധ്യായം 4</p><p class="body ink2" lang="ml">ചലന നിയമങ്ങൾ — 12 ചോദ്യങ്ങൾ · 30 മിനിറ്റ്</p></div><div class="cell"><p class="cap">Bengali · Assamese · Bengali · <code>lang="bn"</code></p><p class="title-m" lang="bn">পদার্থবিদ্যা · অধ্যায় 4</p><p class="body ink2" lang="bn">গতির সূত্র — 12টি প্রশ্ন · 30 মিনিট</p></div><div class="cell"><p class="cap">Gujarati · <code>lang="gu"</code></p><p class="title-m" lang="gu">ભૌતિકશાસ્ત્ર · પ્રકરણ 4</p><p class="body ink2" lang="gu">ગતિના નિયમો — 12 પ્રશ્નો · 30 મિનિટ</p></div><div class="cell"><p class="cap">Punjabi · Gurmukhi · <code>lang="pa"</code></p><p class="title-m" lang="pa">ਭੌਤਿਕ ਵਿਗਿਆਨ · ਅਧਿਆਇ 4</p><p class="body ink2" lang="pa">ਗਤੀ ਦੇ ਨਿਯਮ — 12 ਪ੍ਰਸ਼ਨ · 30 ਮਿੰਟ</p></div><div class="cell"><p class="cap">Odia · <code>lang="or"</code></p><p class="title-m" lang="or">ପଦାର୍ଥ ବିଜ୍ଞାନ · ଅଧ୍ୟାୟ 4</p><p class="body ink2" lang="or">ଗତିର ନିୟମ — 12 ପ୍ରଶ୍ନ · 30 ମିନିଟ୍</p></div></div>
+  <div class="rules">
+    <div class="rule">
+      <p class="cap">Mixed in one row — English title, Hindi subtitle</p>
+      <div class="row"><span class="tile"></span><span class="tx"><span class="title-s">Kinematics in one dimension</span><span class="body ink2" lang="hi">भौतिक विज्ञान · पाठ 6 / 12</span></span></div>
+    </div>
+    <div class="rule">
+      <p class="cap">No tracking on Indian scripts</p>
+      <div class="pair"><div><p class="headline bad" lang="hi">नियम</p><p class="mini danger">Tracked: the headline bar breaks into pieces</p></div>
+      <div><p class="headline" lang="hi">नियम</p><p class="mini success">Tracking 0: one continuous bar</p></div></div>
+    </div>
+    <div class="rule">
+      <p class="cap">Taller line height for marks above and below</p>
+      <div class="pair"><div><p class="body-l tight" lang="ta">இயக்க விதிகள் பற்றி படிக்கவும். ஒவ்வொரு கேள்விக்கும் விடையளிக்கவும்.</p><p class="mini danger">16/24 — marks collide</p></div>
+      <div><p class="body-l" lang="ta">இயக்க விதிகள் பற்றி படிக்கவும். ஒவ்வொரு கேள்விக்கும் விடையளிக்கவும்.</p><p class="mini success">16/28 — room to breathe</p></div></div>
+    </div>
+  </div>
+  <p class="foot body-s ink3">Sample text is illustrative. Have native speakers review product copy in each language.</p>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} .ink3{color:var(--ink-tertiary)}
+code{font-family:inherit;font-weight:500;color:var(--accent-ink)}
+.intro{max-width:680px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-8) var(--space-10)}
+.cell{display:grid;gap:var(--space-1);align-content:start}
+.cap{font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary);margin-bottom:var(--space-1)}
+.rules{margin-top:var(--space-12);display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:var(--space-10)}
+.rule{display:grid;gap:var(--space-2);align-content:start}
+.row{display:flex;gap:var(--space-3);align-items:center}
+.tile{width:40px;height:40px;border-radius:var(--radius-md);background:var(--surface-secondary);flex:none}
+.tx{display:grid;gap:var(--space-0\.5)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+.headline.bad{letter-spacing:0.08em !important}
+.body-l.tight{line-height:24px !important}
+.mini{font-size:12px;line-height:16px;font-weight:500;margin-top:var(--space-2)}
+.danger{color:var(--danger)} .success{color:var(--success)}
+.foot{margin-top:var(--space-10)}
+</style>

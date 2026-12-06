@@ -1,0 +1,63 @@
+<!-- @dsCard group="Foundations" height=520 width=1060 subtitle="How screens and content change — try each one" -->
+<div id="root"></div>
+<script>
+const { BottomNav, ListRow, TopBar, Button, ListRowSkeleton, LessonRow } = window.Still;
+const NAV = [{ value: "home", label: "Home", icon: "house" }, { value: "courses", label: "Courses", icon: "book-open" }, { value: "tests", label: "Tests", icon: "exam" }];
+function Push() {
+  const [stack, setStack] = React.useState(["list"]);
+  const [dir, setDir] = React.useState("in");
+  const top = stack[stack.length - 1];
+  return /* @__PURE__ */ React.createElement("div", { className: "tr-phone" }, /* @__PURE__ */ React.createElement("div", { key: top + dir, className: "tr-screen " + (dir === "in" && stack.length > 1 ? "tr-push" : dir === "out" ? "tr-pop" : "") }, top === "list" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(TopBar, { variant: "large", title: "Courses" }), /* @__PURE__ */ React.createElement("div", { className: "tr-pad" }, ["Physics", "Chemistry", "Maths"].map((s) => /* @__PURE__ */ React.createElement(ListRow, { key: s, leadingIcon: "book-open", title: s, subtitle: "Tap to go deeper", chevron: true, onClick: () => {
+    setDir("in");
+    setStack([...stack, s]);
+  } })))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(TopBar, { title: top, onBack: () => {
+    setDir("out");
+    setStack(stack.slice(0, -1));
+  } }), /* @__PURE__ */ React.createElement("div", { className: "tr-pad" }, /* @__PURE__ */ React.createElement(LessonRow, { index: 1, type: "video", title: "Units and measurement", meta: "14 min", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { index: 2, type: "video", title: "Motion in a straight line", meta: "22 min", onClick: () => {
+  } })))));
+}
+function FadeThrough() {
+  const [v, setV] = React.useState("home");
+  const body = {
+    home: ["Good evening, Priya", [["play-circle", "Continue: Velocity and speed"], ["exam", "Kinematics test closes in 2 days"], ["video-camera", "Live at 6:00 PM"]]],
+    courses: ["Courses", [["book-open", "Physics complete course"], ["book-open", "Organic chemistry"], ["book-open", "Calculus foundations"]]],
+    tests: ["Tests", [["exam", "Kinematics chapter test"], ["exam", "JEE Main full mock 15"], ["exam", "Laws of motion \xB7 weekly 14"]]]
+  }[v];
+  return /* @__PURE__ */ React.createElement("div", { className: "tr-phone", style: { display: "flex", flexDirection: "column" } }, /* @__PURE__ */ React.createElement("div", { key: v, className: "tr-screen tr-fade", style: { position: "relative", flex: 1 } }, /* @__PURE__ */ React.createElement("div", { className: "tr-pad", style: { paddingTop: 28 } }, /* @__PURE__ */ React.createElement("p", { className: "title-l", style: { margin: 0 } }, body[0]), /* @__PURE__ */ React.createElement("div", { style: { height: 16 } }), body[1].map(([ic, t]) => /* @__PURE__ */ React.createElement(ListRow, { key: t, leadingIcon: ic, title: t })))), /* @__PURE__ */ React.createElement(BottomNav, { items: NAV, value: v, onChange: setV }));
+}
+function Loading() {
+  const [state, setState] = React.useState("content");
+  const load = () => {
+    setState("wait");
+    setTimeout(() => setState("skeleton"), 300);
+    setTimeout(() => setState("content"), 1600);
+  };
+  return /* @__PURE__ */ React.createElement("div", { className: "tr-phone" }, /* @__PURE__ */ React.createElement("div", { className: "tr-pad", style: { paddingTop: 24 } }, /* @__PURE__ */ React.createElement(Button, { size: "md", variant: "tonal", icon: "arrow-clockwise", onClick: load }, "Reload list"), /* @__PURE__ */ React.createElement("div", { style: { height: 16 } }), state === "skeleton" ? /* @__PURE__ */ React.createElement(ListRowSkeleton, { count: 4 }) : state === "wait" ? /* @__PURE__ */ React.createElement("div", { style: { height: 224 } }) : /* @__PURE__ */ React.createElement("div", { className: "tr-fadein" }, ["Kinematics", "Laws of motion", "Work and energy", "Gravitation"].map((t) => /* @__PURE__ */ React.createElement(ListRow, { key: t, leadingIcon: "exam", title: t, subtitle: "Chapter test \xB7 20 questions" })))));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(3, 320px)", gap: 32 } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, /* @__PURE__ */ React.createElement("b", null, "Push / back"), " \u2014 going deeper. Tap a row, then back."), /* @__PURE__ */ React.createElement(Push, null)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, /* @__PURE__ */ React.createElement("b", null, "Fade through"), " \u2014 switching top-level places. Tap the nav."), /* @__PURE__ */ React.createElement(FadeThrough, null)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, /* @__PURE__ */ React.createElement("b", null, "Loading"), " \u2014 nothing for 300ms, then a skeleton, then a quiet fade."), /* @__PURE__ */ React.createElement(Loading, null)));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.tr-phone{position:relative;width:320px;height:440px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 8px 28px rgba(18,24,33,.08)}
+.tr-screen{position:absolute;inset:0;background:var(--surface)}
+.tr-pad{padding:8px var(--margin-screen) 0}
+.tr-push{animation:tr-push var(--duration-long) var(--ease-standard) both}
+.tr-pop{animation:tr-pop var(--duration-medium) var(--ease-standard) both}
+.tr-fade{animation:tr-fade var(--duration-medium) var(--ease-standard) both}
+.tr-fadein{animation:tr-fadein var(--duration-short) var(--ease-standard) both}
+@keyframes tr-push{from{transform:translateX(25%);opacity:0}}
+@keyframes tr-pop{from{transform:translateX(-8%);opacity:0}}
+@keyframes tr-fade{0%{opacity:0;transform:scale(.98)}30%{opacity:0;transform:scale(.98)}}
+@keyframes tr-fadein{from{opacity:0}}
+@media (prefers-reduced-motion: reduce){.tr-push,.tr-pop,.tr-fade{animation:tr-fadein var(--duration-short) linear both}}
+</style>

@@ -1,0 +1,450 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Icons": {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "house.svg",
+        "book-open.svg",
+        "exam.svg",
+        "user-circle.svg",
+        "chats-circle.svg",
+        "magnifying-glass.svg",
+        "bell.svg",
+        "caret-left.svg",
+        "caret-right.svg",
+        "caret-down.svg",
+        "arrow-left.svg",
+        "x.svg",
+        "dots-three-vertical.svg",
+        "funnel-simple.svg",
+        "play-circle.svg",
+        "video-camera.svg",
+        "file-text.svg",
+        "notebook.svg",
+        "clipboard-text.svg",
+        "question.svg",
+        "lightbulb.svg",
+        "graduation-cap.svg",
+        "certificate.svg",
+        "trophy.svg",
+        "chart-line-up.svg",
+        "calendar-blank.svg",
+        "clock.svg",
+        "timer.svg",
+        "play.svg",
+        "pause.svg",
+        "download-simple.svg",
+        "bookmark-simple.svg",
+        "share-network.svg",
+        "plus.svg",
+        "minus.svg",
+        "check.svg",
+        "check-circle.svg",
+        "info.svg",
+        "warning-circle.svg",
+        "x-circle.svg",
+        "lock-simple.svg",
+        "gear-six.svg",
+        "sign-out.svg",
+        "currency-inr.svg",
+        "receipt.svg",
+        "house-fill.svg",
+        "book-open-fill.svg",
+        "exam-fill.svg",
+        "chats-circle-fill.svg",
+        "user-circle-fill.svg",
+        "eye.svg",
+        "eye-slash.svg",
+        "trash.svg",
+        "bookmark-simple-fill.svg",
+        "flag.svg",
+        "flag-fill.svg",
+        "star.svg",
+        "star-fill.svg",
+        "pencil-simple.svg",
+        "upload-simple.svg",
+        "arrow-clockwise.svg",
+        "wifi-slash.svg",
+        "caret-up.svg",
+        "camera.svg",
+        "paperclip.svg",
+        "image.svg",
+        "arrow-right.svg",
+        "headphones.svg",
+        "translate.svg",
+        "sort-ascending.svg",
+        "clock-counter-clockwise.svg",
+        "arrow-up-left.svg",
+        "arrow-circle-down.svg",
+        "arrow-circle-down-fill.svg",
+        "bell-simple.svg",
+        "map-pin-fill.svg",
+        "arrow-counter-clockwise.svg",
+        "closed-captioning.svg",
+        "closed-captioning-fill.svg",
+        "corners-out.svg",
+        "corners-in.svg",
+        "picture-in-picture.svg",
+        "play-fill.svg",
+        "pause-fill.svg",
+        "chat-circle-text.svg",
+        "squares-four.svg",
+        "users.svg",
+        "thumbs-up.svg",
+        "thumbs-up-fill.svg",
+        "thumbs-down.svg",
+        "thumbs-down-fill.svg",
+        "microphone.svg",
+        "stop-fill.svg",
+        "arrow-up.svg",
+        "copy.svg",
+        "chalkboard-teacher.svg",
+        "text-align-left.svg",
+        "cards.svg",
+        "stop.svg",
+        "hand-palm.svg",
+        "hand-palm-fill.svg",
+        "push-pin.svg",
+        "chart-bar-horizontal.svg",
+        "bell-simple-ringing.svg",
+        "broadcast.svg",
+        "device-mobile.svg",
+        "monitor.svg",
+        "moon.svg",
+        "text-aa.svg",
+        "shield-check.svg",
+        "headset.svg",
+        "sun.svg"
+      ],
+      "files": {
+        "arrow-left.svg": {
+          "name": "arrow-left.svg",
+          "blob": "08bf704a123d3e67cdc1896df6c47d4a",
+          "size": 248,
+          "type": "image/svg+xml"
+        },
+        "bell.svg": {
+          "name": "bell.svg",
+          "blob": "ae80150a22f0b29ca375081d4554a9c7",
+          "size": 400,
+          "type": "image/svg+xml"
+        },
+        "book-open-fill.svg": {
+          "name": "book-open-fill.svg",
+          "blob": "dac6338bee8e563a4da2ef9baf1ed8fe",
+          "size": 356,
+          "type": "image/svg+xml"
+        },
+        "book-open.svg": {
+          "name": "book-open.svg",
+          "blob": "ba06f09d9d19c38c82a4c2095e30b4ed",
+          "size": 396,
+          "type": "image/svg+xml"
+        },
+        "bookmark-simple.svg": {
+          "name": "bookmark-simple.svg",
+          "blob": "9a628b605ed403e3d128f5634f0221ae",
+          "size": 273,
+          "type": "image/svg+xml"
+        },
+        "calendar-blank.svg": {
+          "name": "calendar-blank.svg",
+          "blob": "1812d0d01a3e1c1a9cf0a58cdca9fdff",
+          "size": 327,
+          "type": "image/svg+xml"
+        },
+        "caret-down.svg": {
+          "name": "caret-down.svg",
+          "blob": "1e0dc2a7854218ba0c91574801f836d5",
+          "size": 214,
+          "type": "image/svg+xml"
+        },
+        "caret-left.svg": {
+          "name": "caret-left.svg",
+          "blob": "74712f2325f8f5294172bb8b807b6b78",
+          "size": 200,
+          "type": "image/svg+xml"
+        },
+        "caret-right.svg": {
+          "name": "caret-right.svg",
+          "blob": "0fe1c1e5232c967d442f84228d741c7f",
+          "size": 219,
+          "type": "image/svg+xml"
+        },
+        "certificate.svg": {
+          "name": "certificate.svg",
+          "blob": "a41051701b55f543b535aa43c27c1921",
+          "size": 533,
+          "type": "image/svg+xml"
+        },
+        "chart-line-up.svg": {
+          "name": "chart-line-up.svg",
+          "blob": "9a838a50e896e276018dcf7f4a12227d",
+          "size": 350,
+          "type": "image/svg+xml"
+        },
+        "chats-circle-fill.svg": {
+          "name": "chats-circle-fill.svg",
+          "blob": "fd6d1600cd92e8b0d0747e1fb4260814",
+          "size": 457,
+          "type": "image/svg+xml"
+        },
+        "chats-circle.svg": {
+          "name": "chats-circle.svg",
+          "blob": "3eec53d1230effeb7beef76b6d06cfb7",
+          "size": 569,
+          "type": "image/svg+xml"
+        },
+        "check-circle.svg": {
+          "name": "check-circle.svg",
+          "blob": "168dc9eecdac5394edecfc5ab83b34e1",
+          "size": 339,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "911c111039c09822504188b50c848e13",
+          "size": 215,
+          "type": "image/svg+xml"
+        },
+        "clipboard-text.svg": {
+          "name": "clipboard-text.svg",
+          "blob": "cde275bac9a8bf15c0e8d0574990558e",
+          "size": 471,
+          "type": "image/svg+xml"
+        },
+        "clock.svg": {
+          "name": "clock.svg",
+          "blob": "611abbf525e6523f54a4e0a97470cf3f",
+          "size": 287,
+          "type": "image/svg+xml"
+        },
+        "currency-inr.svg": {
+          "name": "currency-inr.svg",
+          "blob": "4e5fa236efc9fca9cf5b3c7e9cd333e4",
+          "size": 423,
+          "type": "image/svg+xml"
+        },
+        "dots-three-vertical.svg": {
+          "name": "dots-three-vertical.svg",
+          "blob": "abfdb5f1db24c812f721a7964b91abb2",
+          "size": 237,
+          "type": "image/svg+xml"
+        },
+        "download-simple.svg": {
+          "name": "download-simple.svg",
+          "blob": "7b67cba4d391ba8df6695fef1725f0b9",
+          "size": 317,
+          "type": "image/svg+xml"
+        },
+        "exam-fill.svg": {
+          "name": "exam-fill.svg",
+          "blob": "c3319dde69963bf23a233edd3adc934f",
+          "size": 557,
+          "type": "image/svg+xml"
+        },
+        "exam.svg": {
+          "name": "exam.svg",
+          "blob": "4b0a779227aff095dbf809e24861d0ed",
+          "size": 713,
+          "type": "image/svg+xml"
+        },
+        "file-text.svg": {
+          "name": "file-text.svg",
+          "blob": "b110c2ce9969b74d6926d09420637288",
+          "size": 416,
+          "type": "image/svg+xml"
+        },
+        "funnel-simple.svg": {
+          "name": "funnel-simple.svg",
+          "blob": "f96e1b247f474b0e47c066d9139272de",
+          "size": 252,
+          "type": "image/svg+xml"
+        },
+        "gear-six.svg": {
+          "name": "gear-six.svg",
+          "blob": "4498a47d0f27234c3b15e84c0ad8ac9c",
+          "size": 1462,
+          "type": "image/svg+xml"
+        },
+        "graduation-cap.svg": {
+          "name": "graduation-cap.svg",
+          "blob": "15ee670eb23b5d54c9e8eb616c240c88",
+          "size": 654,
+          "type": "image/svg+xml"
+        },
+        "house-fill.svg": {
+          "name": "house-fill.svg",
+          "blob": "f17ffedda51b1561f27130636e1a22f6",
+          "size": 293,
+          "type": "image/svg+xml"
+        },
+        "house.svg": {
+          "name": "house.svg",
+          "blob": "f97511f75b4fa7ac4ff24465c38a583c",
+          "size": 356,
+          "type": "image/svg+xml"
+        },
+        "info.svg": {
+          "name": "info.svg",
+          "blob": "2be053ac9f441e4501dc81f8d3146741",
+          "size": 348,
+          "type": "image/svg+xml"
+        },
+        "lightbulb.svg": {
+          "name": "lightbulb.svg",
+          "blob": "b84ba62eb734cb232a2a3b7407984d2a",
+          "size": 704,
+          "type": "image/svg+xml"
+        },
+        "lock-simple.svg": {
+          "name": "lock-simple.svg",
+          "blob": "83299eed0189055ef3ad75fb4c8ce982",
+          "size": 275,
+          "type": "image/svg+xml"
+        },
+        "magnifying-glass.svg": {
+          "name": "magnifying-glass.svg",
+          "blob": "281a2172428bf3e7c92edd2fc2ef172f",
+          "size": 243,
+          "type": "image/svg+xml"
+        },
+        "notebook.svg": {
+          "name": "notebook.svg",
+          "blob": "9e56b5c50183cb8094dc9c8cb9656587",
+          "size": 339,
+          "type": "image/svg+xml"
+        },
+        "pause.svg": {
+          "name": "pause.svg",
+          "blob": "1bbf09295ce3d1f9e9bd119c057ce6e7",
+          "size": 320,
+          "type": "image/svg+xml"
+        },
+        "play-circle.svg": {
+          "name": "play-circle.svg",
+          "blob": "dcfbb0fc114d6d2cb6d82129fe704747",
+          "size": 320,
+          "type": "image/svg+xml"
+        },
+        "play.svg": {
+          "name": "play.svg",
+          "blob": "81a8f448ecd824e1ffb9f871e05c7a72",
+          "size": 293,
+          "type": "image/svg+xml"
+        },
+        "plus.svg": {
+          "name": "plus.svg",
+          "blob": "65f133e2221c819569e5475f00d06358",
+          "size": 212,
+          "type": "image/svg+xml"
+        },
+        "question.svg": {
+          "name": "question.svg",
+          "blob": "ec2f357f7dd771ce1f76c89ed8e17f8b",
+          "size": 442,
+          "type": "image/svg+xml"
+        },
+        "receipt.svg": {
+          "name": "receipt.svg",
+          "blob": "6e1872cb963ac783d042129a38d958cc",
+          "size": 537,
+          "type": "image/svg+xml"
+        },
+        "share-network.svg": {
+          "name": "share-network.svg",
+          "blob": "011132ec19c8a5e80897373abc8c00d1",
+          "size": 407,
+          "type": "image/svg+xml"
+        },
+        "sign-out.svg": {
+          "name": "sign-out.svg",
+          "blob": "ce3a234afa6a231086032ec5ca2b08c7",
+          "size": 346,
+          "type": "image/svg+xml"
+        },
+        "timer.svg": {
+          "name": "timer.svg",
+          "blob": "c03df781785c7f857fd1dec0b9c3ce6c",
+          "size": 351,
+          "type": "image/svg+xml"
+        },
+        "trophy.svg": {
+          "name": "trophy.svg",
+          "blob": "30e910fb5e02e3afcc40a51152a77da9",
+          "size": 519,
+          "type": "image/svg+xml"
+        },
+        "user-circle-fill.svg": {
+          "name": "user-circle-fill.svg",
+          "blob": "62fa0acb2ffd9c0383d01e0d5267cc6e",
+          "size": 455,
+          "type": "image/svg+xml"
+        },
+        "user-circle.svg": {
+          "name": "user-circle.svg",
+          "blob": "597121a744c0b308b5a23e6fab9db27f",
+          "size": 376,
+          "type": "image/svg+xml"
+        },
+        "video-camera.svg": {
+          "name": "video-camera.svg",
+          "blob": "fe510ef010ebb91167f039e74dc20ac4",
+          "size": 352,
+          "type": "image/svg+xml"
+        },
+        "warning-circle.svg": {
+          "name": "warning-circle.svg",
+          "blob": "b7d0edd7b82a45a6b62afef3e98d81c3",
+          "size": 294,
+          "type": "image/svg+xml"
+        },
+        "x-circle.svg": {
+          "name": "x-circle.svg",
+          "blob": "32e7c2110d864ca7f8b597647aa1767b",
+          "size": 404,
+          "type": "image/svg+xml"
+        },
+        "x.svg": {
+          "name": "x.svg",
+          "blob": "442e78f419d677d8ac374a1a97b3c87b",
+          "size": 284,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-02T11:11:53Z",
+    "v": 1
+  },
+  "docs": {
+    "sections": []
+  },
+  "groups": [
+    "Icons"
+  ],
+  "lastChange": {
+    "by": "Bharath",
+    "at": "2026-12-06T17:17:17Z",
+    "via": "Cowork",
+    "note": "Start here: GettingStarted (developer handoff) and Accessibility pages; exports/ with Flutter, Compose and SwiftUI tokens and brand derive CLI; fixed body-m → body across new components."
+  },
+  "layout": "files",
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18"
+    },
+    {
+      "name": "react-dom",
+      "version": "18"
+    }
+  ],
+  "namespace": "Still",
+  "sections": {},
+  "title": "still."
+}

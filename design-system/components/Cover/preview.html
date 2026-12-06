@@ -1,0 +1,44 @@
+<!-- @dsCard height=288 -->
+<div id="cover">
+  <svg class="art" viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+    <!--
+      blocks: surface-secondary slab 240×276 (radius-xl) · accent pill 160×80 · surface-accent-strong tile 80×80 (radius-lg) · ink disc ⌀80 · surface-accent band 200×88 (radius-lg)
+      arrangement: one tall slab bleeding off the top, satellites stacked to its right, the band bleeding off the right and bottom edges
+      pattern: dot grid at space-5 (20px = margin-screen) on the slab — "spacing first, on a 4-point grid" is what this system is about
+      scales: pitch space-5, gaps space-5, radii radius-lg / radius-xl / radius-full (pill = half its short side)
+    -->
+    <rect class="secondary slab" x="520" y="-28" width="240" height="276"/>
+    <g class="dots">
+      <circle cx="560" cy="48" r="2"/><circle cx="580" cy="48" r="2"/><circle cx="600" cy="48" r="2"/><circle cx="620" cy="48" r="2"/><circle cx="640" cy="48" r="2"/><circle cx="660" cy="48" r="2"/>
+      <circle cx="560" cy="68" r="2"/><circle cx="580" cy="68" r="2"/><circle cx="600" cy="68" r="2"/><circle cx="620" cy="68" r="2"/><circle cx="640" cy="68" r="2"/><circle cx="660" cy="68" r="2"/>
+      <circle cx="560" cy="88" r="2"/><circle cx="580" cy="88" r="2"/><circle cx="600" cy="88" r="2"/><circle cx="620" cy="88" r="2"/><circle cx="640" cy="88" r="2"/><circle cx="660" cy="88" r="2"/>
+      <circle cx="560" cy="108" r="2"/><circle cx="580" cy="108" r="2"/><circle cx="600" cy="108" r="2"/><circle cx="620" cy="108" r="2"/><circle cx="640" cy="108" r="2"/><circle cx="660" cy="108" r="2"/>
+      <circle cx="560" cy="128" r="2"/><circle cx="580" cy="128" r="2"/><circle cx="600" cy="128" r="2"/><circle cx="620" cy="128" r="2"/>
+      <circle cx="560" cy="148" r="2"/><circle cx="580" cy="148" r="2"/>
+    </g>
+    <rect class="tile-acc" x="560" y="168" width="140" height="56"/>
+    <rect class="accent pill" x="780" y="24" width="160" height="80"/>
+    <rect class="strong tile" x="780" y="124" width="80" height="80"/>
+    <circle class="ink" cx="920" cy="164" r="40"/>
+    <rect class="subtle band" x="780" y="224" width="200" height="88"/>
+  </svg>
+  <div class="txt">
+    <p class="name">still.</p>
+    <p class="tag">Clarity through restraint. A design system by Testpress.</p>
+  </div>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#cover{position:relative;width:960px;height:288px;overflow:hidden;background:var(--surface);font-family:var(--font-sans)}
+.art{position:absolute;inset:0}
+.secondary{fill:var(--surface-secondary)} .slab{rx:var(--radius-xl)}
+.dots circle{fill:var(--border-default)}
+.tile-acc{fill:var(--surface-accent);rx:var(--radius-lg)}
+.accent{fill:var(--accent)} .pill{rx:40px}
+.strong{fill:var(--surface-accent-strong)} .tile{rx:var(--radius-lg)}
+.ink{fill:var(--ink)}
+.subtle{fill:var(--surface-accent)} .band{rx:var(--radius-lg)}
+.txt{position:absolute;left:40px;bottom:40px;max-width:440px}
+.name{margin:0;font-size:120px;line-height:.95;font-weight:500;letter-spacing:-0.02em;color:var(--ink)}
+.tag{margin:var(--space-3) 0 0;font-size:14px;line-height:20px;color:var(--ink-secondary)}
+</style>

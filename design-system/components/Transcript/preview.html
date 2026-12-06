@@ -1,0 +1,29 @@
+<!-- @dsCard group="AI" height=460 width=800 subtitle="Synced to the video; search" -->
+<div id="root"></div>
+<script>
+const { Transcript, SearchField } = window.Still;
+const SEG = [
+  { t: 0, text: "Today we look at motion with constant acceleration." },
+  { t: 14, text: "Remember, velocity changes by the same amount every second." },
+  { t: 31, text: "So if a car starts from rest and accelerates at two metres per second squared\u2026" },
+  { t: 47, text: "after one second it moves at two, after two seconds at four." },
+  { t: 62, text: "Now, how far does it go? We can\u2019t just multiply speed by time." },
+  { t: 80, text: "That\u2019s where the second equation of motion comes in." },
+  { t: 96, text: "Displacement equals u t plus half a t squared." }
+];
+function Demo() {
+  const [now, setNow] = React.useState(52);
+  const [q, setQ] = React.useState("");
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "360px 360px", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Following the video \u2014 tap a line to jump"), /* @__PURE__ */ React.createElement(Transcript, { segments: SEG, current: now, onSeek: setNow })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Searching \u2014 matches stay, the rest fade"), /* @__PURE__ */ React.createElement(SearchField, { placeholder: "Search transcript", value: q || "second", onChange: setQ }), /* @__PURE__ */ React.createElement(Transcript, { segments: SEG, current: now, onSeek: setNow, query: q || "second", generated: false })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

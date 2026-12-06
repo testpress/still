@@ -1,0 +1,34 @@
+<!-- @dsCard group="Navigation" height=330 width=880 subtitle="Sections of one screen; scrolls when they don't fit" -->
+<div id="root"></div>
+<script>
+const { Tabs, TabPanel, ListRow, SegmentedControl } = window.Still;
+const frame = { overflow: "hidden", margin: "0 calc(-1 * var(--margin-screen))", padding: "0 var(--margin-screen)", width: 320, maxWidth: "calc(100% - 40px)" };
+function Demo() {
+  const [t, setT] = React.useState("lessons");
+  const [t2, setT2] = React.useState("about");
+  const [seg, setSeg] = React.useState("upcoming");
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Course page \u2014 five sections, scrolls sideways (tap or use \u2190 \u2192)"), /* @__PURE__ */ React.createElement(Tabs, { id: "course", label: "Course sections", value: t, onChange: setT, items: [
+    { value: "overview", label: "Overview" },
+    { value: "lessons", label: "Lessons", count: 48 },
+    { value: "notes", label: "Notes" },
+    { value: "tests", label: "Tests", count: 12 },
+    { value: "doubts", label: "Doubts", count: 3 }
+  ] }), /* @__PURE__ */ React.createElement("div", { style: { paddingTop: 8 } }, /* @__PURE__ */ React.createElement(TabPanel, { tabsId: "course", value: "overview", current: t }, /* @__PURE__ */ React.createElement("p", { className: "body-l", style: { margin: "12px 0" } }, "Complete Physics for JEE Main 2027: mechanics, waves, electricity and modern physics.")), /* @__PURE__ */ React.createElement(TabPanel, { tabsId: "course", value: "lessons", current: t }, /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "play-circle", title: "1. Units and dimensions", meta: "14 min \xB7 Watched", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "play-circle", title: "2. Motion in a straight line", meta: "18 min", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "play-circle", title: "3. Vectors and scalars", meta: "22 min", onClick: () => {
+  } })), /* @__PURE__ */ React.createElement(TabPanel, { tabsId: "course", value: "notes", current: t }, /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "file-text", title: "Formula sheet \u2014 Mechanics", meta: "PDF \xB7 1.2 MB", onClick: () => {
+  } })), /* @__PURE__ */ React.createElement(TabPanel, { tabsId: "course", value: "tests", current: t }, /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "exam", title: "Chapter test: Kinematics", meta: "20 questions \xB7 30 min", onClick: () => {
+  } })), /* @__PURE__ */ React.createElement(TabPanel, { tabsId: "course", value: "doubts", current: t }, /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "chats-circle", title: "Why is the normal force zero work?", meta: "Answered \xB7 2 December", onClick: () => {
+  } })))), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 32 } }, /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Three sections \u2014 they fit, so nothing scrolls"), /* @__PURE__ */ React.createElement(Tabs, { label: "Teacher", value: t2, onChange: setT2, items: [{ value: "about", label: "About" }, { value: "courses", label: "Courses", count: 4 }, { value: "reviews", label: "Reviews" }] })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Not tabs \u2014 a SegmentedControl filters one list (\u2190 \u2192 work here too)"), /* @__PURE__ */ React.createElement(SegmentedControl, { label: "Tests", value: seg, onChange: setSeg, options: [{ value: "upcoming", label: "Upcoming" }, { value: "attempted", label: "Attempted" }, { value: "missed", label: "Missed" }] }))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

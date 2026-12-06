@@ -1,0 +1,26 @@
+<!-- @dsCard group="Navigation" height=250 width=440 subtitle="Phones — below 600px" -->
+<div id="root"></div>
+<script>
+const { BottomNav } = window.Still;
+const items = [
+  { value: "home", label: "Home", icon: "house" },
+  { value: "courses", label: "Courses", icon: "book-open" },
+  { value: "tests", label: "Tests", icon: "exam", badge: 2 },
+  { value: "doubts", label: "Doubts", icon: "chats-circle", badge: true },
+  { value: "you", label: "You", icon: "user-circle" }
+];
+function Demo() {
+  const [v, setV] = React.useState("home");
+  return /* @__PURE__ */ React.createElement("div", { className: "pv" }, /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, 'A number for "this many" (Tests \xB7 2), a dot for "something new" (Doubts)'), /* @__PURE__ */ React.createElement(BottomNav, { items, value: v, onChange: setV })), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement(BottomNav, { items: items.slice(0, 3), value: "tests" })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

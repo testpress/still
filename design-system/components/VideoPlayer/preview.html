@@ -1,0 +1,48 @@
+<!-- @dsCard group="Learning" height=420 width=1160 subtitle="Always dark; controls fade while playing" -->
+<div id="root"></div>
+<script>
+const { VideoPlayer } = window.Still;
+const poster = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#1d3b33"/><rect x="10" y="10" width="140" height="70" rx="3" fill="#24493f"/><path d="M24 64 L60 30 L88 52 L120 24" stroke="#e8efe9" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="120" cy="24" r="2.4" fill="#f2c41a"/><text x="24" y="24" font-family="Georgia" font-size="7" fill="#e8efe9" opacity=".8">v = u + at</text></svg>');
+const chapters = [{ start: 0, title: "Introduction" }, { start: 180, title: "Displacement" }, { start: 480, title: "Velocity and speed" }, { start: 840, title: "Graphs of motion" }];
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "360px 1fr", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Phone, portrait \u2014 tap to show/hide, double-tap a side to skip 10s, drag the bar"), /* @__PURE__ */ React.createElement(
+    VideoPlayer,
+    {
+      poster,
+      title: "Velocity and speed",
+      duration: 1122,
+      defaultTime: 760,
+      chapters,
+      onBack: () => {
+      },
+      onDoubt: () => {
+      },
+      captionsText: "So the slope of this line gives us the velocity."
+    }
+  )), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Wider \u2014 tablet or full screen \xB7 press play to see controls fade"), /* @__PURE__ */ React.createElement(
+    VideoPlayer,
+    {
+      poster,
+      title: "Velocity and speed",
+      duration: 1122,
+      defaultTime: 500,
+      chapters,
+      onBack: () => {
+      },
+      onDoubt: () => {
+      },
+      captionsText: "So the slope of this line gives us the velocity."
+    }
+  )));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

@@ -1,0 +1,37 @@
+<!-- @dsCard group="Learning" height=1070 width=880 subtitle="Single, multiple, and review" -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div id="root"></div>
+<script>
+const { AnswerOptions, QuestionHeader } = window.Still;
+const M = ({ tex }) => {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const go = () => window.katex ? katex.render(tex, ref.current, { throwOnError: false }) : setTimeout(go, 50);
+    go();
+  }, [tex]);
+  return /* @__PURE__ */ React.createElement("span", { ref }, tex);
+};
+const opts = [
+  { value: "a", content: /* @__PURE__ */ React.createElement(M, { tex: "10\\,\\text{m}" }) },
+  { value: "b", content: /* @__PURE__ */ React.createElement(M, { tex: "25\\,\\text{m}" }) },
+  { value: "c", content: /* @__PURE__ */ React.createElement(M, { tex: "50\\,\\text{m}" }) },
+  { value: "d", content: /* @__PURE__ */ React.createElement(M, { tex: "100\\,\\text{m}" }) }
+];
+function Demo() {
+  const [v, setV] = React.useState("b");
+  const [flag, setFlag] = React.useState(false);
+  const [m, setM] = React.useState(["a", "c"]);
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, 360px)", gap: "40px 48px", alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { className: "st-content", style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Single answer \u2014 tap to choose"), /* @__PURE__ */ React.createElement(QuestionHeader, { number: 7, total: 30, kind: "Single correct", marks: 4, negative: 1, flagged: flag, onFlag: () => setFlag(!flag) }), /* @__PURE__ */ React.createElement("p", { className: "body-l", style: { margin: 0 } }, "A particle starts from rest with ", /* @__PURE__ */ React.createElement(M, { tex: "a = 2\\,\\text{m/s}^2" }), ". How far does it go in the first ", /* @__PURE__ */ React.createElement(M, { tex: "5\\,\\text{s}" }), "?"), /* @__PURE__ */ React.createElement(AnswerOptions, { options: opts, value: v, onChange: setV, onClear: () => setV(null) })), /* @__PURE__ */ React.createElement("div", { className: "st-content", style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Review \u2014 your answer was wrong"), /* @__PURE__ */ React.createElement(QuestionHeader, { number: 7, total: 30, kind: "Single correct", marks: 4, negative: 1 }), /* @__PURE__ */ React.createElement("p", { className: "body-l", style: { margin: 0 } }, "A particle starts from rest with ", /* @__PURE__ */ React.createElement(M, { tex: "a = 2\\,\\text{m/s}^2" }), ". How far does it go in the first ", /* @__PURE__ */ React.createElement(M, { tex: "5\\,\\text{s}" }), "?"), /* @__PURE__ */ React.createElement(AnswerOptions, { options: opts, value: "a", review: { correct: "b" } })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Multiple answers \u2014 rounded-square keys"), /* @__PURE__ */ React.createElement(QuestionHeader, { number: 12, total: 30, kind: "One or more correct", marks: 4, negative: 2 }), /* @__PURE__ */ React.createElement("p", { className: "body-l", style: { margin: 0 } }, "Which of these are vector quantities?"), /* @__PURE__ */ React.createElement(AnswerOptions, { multiple: true, options: [{ value: "a", content: "Velocity" }, { value: "b", content: "Speed" }, { value: "c", content: "Displacement" }, { value: "d", content: "Work done by friction on a block sliding down a rough incline" }], value: m, onChange: setM, onClear: () => setM([]) })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Multiple answers \u2014 review"), /* @__PURE__ */ React.createElement(QuestionHeader, { number: 12, total: 30, kind: "One or more correct", marks: 4, negative: 2 }), /* @__PURE__ */ React.createElement("p", { className: "body-l", style: { margin: 0 } }, "Which of these are vector quantities?"), /* @__PURE__ */ React.createElement(AnswerOptions, { multiple: true, options: [{ value: "a", content: "Velocity" }, { value: "b", content: "Speed" }, { value: "c", content: "Displacement" }, { value: "d", content: "Work done by friction on a block sliding down a rough incline" }], value: ["a", "b"], review: { correct: ["a", "c"] } })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

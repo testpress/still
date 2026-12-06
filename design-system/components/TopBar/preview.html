@@ -1,0 +1,31 @@
+<!-- @dsCard group="Navigation" height=400 width=880 subtitle="Two icons at most; large title moves into the bar on scroll" -->
+<div id="root"></div>
+<script>
+const { TopBar, ListRow, useScrolled } = window.Still;
+function Scroller() {
+  const ref = React.useRef(null);
+  const scrolled = useScrolled(ref, 48);
+  return /* @__PURE__ */ React.createElement("div", { ref, style: { height: 300, overflowY: "auto", boxShadow: "inset 0 0 0 1px var(--border-subtle)", borderRadius: 16, background: "var(--surface)" } }, /* @__PURE__ */ React.createElement(TopBar, { variant: "large", title: "My courses", sticky: true, scrolled, actions: [{ icon: "magnifying-glass", label: "Search" }] }), /* @__PURE__ */ React.createElement("div", { style: { padding: "0 var(--margin-screen) 16px" } }, ["Physics", "Chemistry", "Maths", "Biology", "English", "Aptitude", "General knowledge"].map((s, i) => /* @__PURE__ */ React.createElement(ListRow, { key: s, leadingIcon: "book-open", title: s, subtitle: `${12 + i * 3} lessons`, chevron: true, onClick: () => {
+  } }))));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24 } }, /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Standard \u2014 two actions"), /* @__PURE__ */ React.createElement(TopBar, { title: "Kinematics mock test", onBack: () => {
+  }, actions: [{ icon: "bookmark-simple", label: "Bookmark" }, { icon: "share-network", label: "Share" }] })), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Four actions \u2014 the first stays, the rest go behind \u22EE (tap it)"), /* @__PURE__ */ React.createElement(TopBar, { title: "Laws of motion", onBack: () => {
+  }, actions: [
+    { icon: "bookmark-simple", label: "Bookmark" },
+    { icon: "download-simple", label: "Download" },
+    { icon: "share-network", label: "Share" },
+    { icon: "flag", label: "Report a problem" }
+  ] }))), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Large \u2014 scroll the list: the title moves into the bar and a soft shadow appears"), /* @__PURE__ */ React.createElement(Scroller, null)));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

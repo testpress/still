@@ -1,0 +1,86 @@
+<!-- @dsCard group="Foundations" height=1300 width=1120 subtitle="Maths, units, chemistry, tables and figures in questions and lessons" -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<div id="root">
+  <div class="intro"><p class="title-m">Maths and science content</p><p class="body ink2">Formulas are written in LaTeX and rendered with KaTeX. Prose stays in Satoshi; mathematics uses KaTeX's own math faces, scaled so their x-height sits level with Satoshi. Everything lives inside the 680px reading column.</p></div>
+  <div class="cols">
+    <div class="q st-content">
+      <p class="label-s ink3 qn">Question 7 of 42 · Physics · 4 marks</p>
+      <p class="body-l">A particle starts from rest and moves with uniform acceleration <span class="m">a = 2\,\text{m/s}^2</span>. Find the distance it covers in the first <span class="m">t = 5\,\text{s}</span>.</p>
+      <div class="md">s = ut + \tfrac{1}{2}at^2</div>
+      <figure>
+        <svg viewBox="0 0 560 240" width="100%" role="img" aria-label="Velocity–time graph: a straight line from 0 to 10 metres per second over 5 seconds">
+          <line class="gr" x1="64" y1="150" x2="520" y2="150"/><line class="gr" x1="64" y1="100" x2="520" y2="100"/><line class="gr" x1="64" y1="50" x2="520" y2="50"/>
+          <line class="ax" x1="64" y1="200" x2="520" y2="200"/><line class="ax" x1="64" y1="200" x2="64" y2="32"/>
+          <line class="plot" x1="64" y1="200" x2="464" y2="50"/>
+          <text x="64" y="222" class="tk mid">0</text><text x="464" y="222" class="tk mid">5</text><text x="54" y="54" class="tk end">10</text>
+          <text x="520" y="222" class="tk end">t (s)</text><text x="72" y="26" class="tk">v (m/s)</text>
+        </svg>
+        <figcaption class="body-s ink3">Fig. 7.1 Velocity–time graph</figcaption>
+      </figure>
+      <div class="opts">
+        <div class="opt"><span class="k label">A</span><span class="body-l"><span class="m">10\,\text{m}</span></span></div>
+        <div class="opt sel"><span class="k label">B</span><span class="body-l"><span class="m">25\,\text{m}</span></span></div>
+        <div class="opt"><span class="k label">C</span><span class="body-l"><span class="m">50\,\text{m}</span></span></div>
+        <div class="opt"><span class="k label">D</span><span class="body-l"><span class="m">100\,\text{m}</span></span></div>
+      </div>
+      <p class="cap">Chemistry — <code>\ce{}</code></p>
+      <div class="md">\ce{2H2 + O2 -> 2H2O}</div>
+      <p class="cap">Long equation — scrolls sideways, never shrinks</p>
+      <div class="md long">E_{\text{total}} = \frac{1}{2}mv^2 + mgh + \frac{1}{2}kx^2 + \frac{1}{2}I\omega^2 + \frac{q_1 q_2}{4\pi\varepsilon_0 r} - \frac{G M m}{r} + \sum_{i=1}^{n} \frac{p_i^2}{2m_i} + \frac{1}{2}LI^2 + \frac{1}{2}CV^2</div>
+      <p class="cap">Data table</p>
+      <table class="st-table">
+        <thead><tr><th>Time <span class="u">(s)</span></th><th>Velocity <span class="u">(m/s)</span></th><th>Distance <span class="u">(m)</span></th></tr></thead>
+        <tbody><tr><td>1</td><td>2.0</td><td>1.0</td></tr><tr><td>2</td><td>4.0</td><td>4.0</td></tr><tr><td>3</td><td>6.0</td><td>9.0</td></tr><tr><td>5</td><td>10.0</td><td>25.0</td></tr></tbody>
+      </table>
+    </div>
+    <div class="rules">
+      <p class="title-s">Writing rules</p>
+      <ul class="body ink2">
+        <li><b>All mathematics in LaTeX</b>, even a single variable: <span class="m">x</span>, not "x". Variables italic, units and functions upright (<span class="m">\sin\theta</span>, <span class="m">\text{m/s}</span>).</li>
+        <li><b>Number and unit</b> joined by a thin non-breaking space: <span class="m">9.8\,\text{m/s}^2</span>, never "9.8m/s2". SI units, superscripts not carets.</li>
+        <li><b>True symbols:</b> minus <span class="m">-</span> not hyphen, <span class="m">\times</span> not "x", <span class="m">\degree</span> and <span class="m">\Omega</span> from LaTeX.</li>
+        <li><b>Chemistry</b> with mhchem: <span class="m">\ce{H2SO4}</span>, <span class="m">\ce{Fe^3+}</span>, arrows <span class="m">\ce{->}</span> and <span class="m">\ce{<=>}</span>.</li>
+        <li><b>Inline</b> for short expressions inside a sentence; <b>display</b> for anything with fractions, sums or more than one operator.</li>
+        <li><b>Display maths is left-aligned</b> with the text, <code>space-4</code> above and below, and scrolls sideways if too wide. Never scale it down.</li>
+        <li><b>Figures</b> fill the reading column, at most <code>figure-max-height</code> tall, tap to zoom. Lines in <code>ink</code> and <code>accent</code> only; caption in <code>body-s</code>.</li>
+        <li><b>Tables</b>: header in <code>label</code>, units in brackets in the header (not every cell), numbers right-aligned in tabular figures, hairline rows.</li>
+        <li><b>Indian-language questions</b> keep mathematics in Latin and KaTeX; only the prose changes script.</li>
+        <li><b>Accessibility</b>: render with MathML output so screen readers can speak the formula; every figure gets alt text describing the data.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+<script>
+(function(){function go(){if(!window.katex){return setTimeout(go,50)}
+document.querySelectorAll('.m').forEach(function(el){katex.render(el.textContent,el,{throwOnError:false,output:'htmlAndMathml'})});
+document.querySelectorAll('.md').forEach(function(el){katex.render(el.textContent,el,{throwOnError:false,displayMode:true,output:'htmlAndMathml'})});}
+go();})();
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} .ink3{color:var(--ink-tertiary)}
+b{font-weight:500;color:var(--ink)} code{font-family:inherit;font-weight:500;color:var(--accent-ink)}
+.intro{max-width:700px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.cols{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:var(--space-16)}
+.q{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);align-content:start;min-width:0}
+.qn{margin-bottom:calc(-1 * var(--space-2))}
+.q .katex-display{margin:0}
+.q .md .katex-display{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.q .md:not(.long) .katex-display{mask-image:none;-webkit-mask-image:none}
+.cap{font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary);margin-top:var(--space-4)}
+figure{margin:0;display:grid;gap:var(--space-2)}
+figure svg{max-height:var(--figure-max-height);background:var(--surface-secondary);border-radius:var(--radius-md)}
+.ax{stroke:var(--ink);stroke-width:1.5}.gr{stroke:var(--border-subtle);stroke-width:1}.plot{stroke:var(--accent);stroke-width:2.5;stroke-linecap:round}
+.tk{font-family:var(--font-sans);font-size:13px;fill:var(--ink-secondary)}.tk.end{text-anchor:end}.tk.mid{text-anchor:middle}
+.opts{display:grid;gap:var(--space-2)}
+.opt{display:flex;align-items:center;gap:var(--space-3);min-height:56px;padding:0 var(--space-4);border-radius:var(--radius-md);background:var(--surface-secondary)}
+.opt.sel{background:var(--surface-accent-strong)}
+.k{width:28px;height:28px;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--surface);color:var(--ink-secondary)}
+.opt.sel .k{background:var(--accent);color:var(--on-accent)}
+.u{color:var(--ink-tertiary);font-weight:400}
+.rules{display:grid;gap:var(--space-4);align-content:start}
+ul{margin:0;padding-left:20px;display:grid;gap:var(--space-3)}
+</style>

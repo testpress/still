@@ -1,0 +1,45 @@
+{
+  "brand": "#1d6b5f",
+  "light": {
+    "accent": "#1d6b5f",
+    "accent-pressed": "#05564c",
+    "on-accent": "#ffffff",
+    "surface-accent": "#e2f9f4",
+    "surface-accent-strong": "#c3f2e8",
+    "surface-accent-pressed": "#a4e7d9",
+    "accent-ink": "#045a4e",
+    "chart-you": "#1d6b5f",
+    "chart-seq-100": "#dbf5ef",
+    "chart-seq-200": "#ade1d6",
+    "chart-seq-300": "#78c5b6",
+    "chart-seq-400": "#55a294",
+    "chart-seq-500": "#318174",
+    "chart-seq-600": "#056054",
+    "chart-seq-700": "#034239",
+    "highlight": "#f2c41a",
+    "on-highlight": "#282109"
+  },
+  "dark": {
+    "accent": "#85cec0",
+    "accent-pressed": "#69b1a4",
+    "on-accent": "#012e27",
+    "surface-accent": "#00362f",
+    "surface-accent-strong": "#005449",
+    "surface-accent-pressed": "#15665a",
+    "accent-ink": "#98e2d3",
+    "chart-you": "#5fa89a",
+    "chart-seq-100": "#022823",
+    "chart-seq-200": "#033f37",
+    "chart-seq-300": "#055a4f",
+    "chart-seq-400": "#2c776b",
+    "chart-seq-500": "#4d9588",
+    "chart-seq-600": "#6fb8aa",
+    "chart-seq-700": "#95dfd0",
+    "highlight": "#f2c41a",
+    "on-highlight": "#282109"
+  },
+  "contrast": {
+    "pass": true,
+    "failed": []
+  }
+}

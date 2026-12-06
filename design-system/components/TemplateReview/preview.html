@@ -1,0 +1,116 @@
+<!-- @dsCard group="Templates" height=1720 width=1720 subtitle="Solutions review — answer, (i) details, all-questions sheet, tablet" -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div id="root"></div>
+<script>
+const cover = (a, b, shape) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="160" height="90" fill="url(#g)"/>${shape || ""}</svg>`);
+const C1 = cover("#4f74b3", "#243a63", '<circle cx="118" cy="30" r="18" fill="#fff" opacity=".18"/><path d="M20 70 L60 40 L90 62 L120 48 L140 70Z" fill="#fff" opacity=".14"/>');
+const C2 = cover("#5f8c7f", "#294a42", '<rect x="96" y="18" width="40" height="54" rx="4" fill="#fff" opacity=".16"/>');
+const C3 = cover("#a07548", "#4d3220", '<circle cx="40" cy="45" r="22" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>');
+const C4 = cover("#7d6aa8", "#352a57", '<path d="M100 66 q20 -44 40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>');
+const NAV = [
+  { value: "home", label: "Home", icon: "house" },
+  { value: "courses", label: "Courses", icon: "book-open" },
+  { value: "tests", label: "Tests", icon: "exam", badge: 1 },
+  { value: "doubts", label: "Doubts", icon: "chats-circle", badge: true },
+  { value: "you", label: "You", icon: "user-circle" }
+];
+const M = ({ tex, d }) => {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const go = () => window.katex ? katex.render(tex, ref.current, { throwOnError: false, displayMode: !!d }) : setTimeout(go, 50);
+    go();
+  }, [tex]);
+  return d ? /* @__PURE__ */ React.createElement("div", { ref }, tex) : /* @__PURE__ */ React.createElement("span", { ref }, tex);
+};
+const { TopBar, ActionBar, Button, ChipRow, Chip, QuestionHeader, AnswerOptions, SolutionBlock, QuestionPalette, StatusPill, NavRail, BottomSheet, InfoTip } = window.Still;
+const InfoLine = InfoTip.Line;
+const vposter = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="#24493f"/><path d="M3 7 L7 3 L10 5 L13 2" stroke="#e8efe9" stroke-width=".4" fill="none"/></svg>');
+const OPTS = [{ value: "a", content: /* @__PURE__ */ React.createElement(M, { tex: "10\\,\\text{m}" }) }, { value: "b", content: /* @__PURE__ */ React.createElement(M, { tex: "25\\,\\text{m}" }) }, { value: "c", content: /* @__PURE__ */ React.createElement(M, { tex: "50\\,\\text{m}" }) }, { value: "d", content: /* @__PURE__ */ React.createElement(M, { tex: "100\\,\\text{m}" }) }];
+const FILTERS = [["all", "All", 20], ["correct", "Correct", 14], ["wrong", "Wrong", 4], ["skipped", "Not answered", 2], ["marked", "Marked", 2]];
+const REV = ["correct", "correct", "unanswered", "correct", "wrong-marked", "correct", "wrong", "correct", "unanswered", "correct", "wrong", "correct", "correct-marked", "correct", "correct", "wrong", "correct", "correct", "correct", "correct"];
+function Filters({ f, setF }) {
+  return /* @__PURE__ */ React.createElement(ChipRow, { label: "Show" }, FILTERS.map(([k, l, n]) => /* @__PURE__ */ React.createElement(Chip, { key: k, selected: f === k, onClick: () => setF(k) }, l, /* @__PURE__ */ React.createElement("span", { className: "st-chip__count" }, n))));
+}
+function Info({ open }) {
+  return /* @__PURE__ */ React.createElement(InfoTip, { label: "About this question", defaultOpen: open }, /* @__PURE__ */ React.createElement(InfoLine, { icon: "clipboard-text" }, "Single correct \xB7 +4 / \u22121"), /* @__PURE__ */ React.createElement(InfoLine, { icon: "timer" }, "You took 1:42 ", /* @__PURE__ */ React.createElement("span", { className: "st-infotip__soft" }, "\xB7 average 1:10")), /* @__PURE__ */ React.createElement(InfoLine, { icon: "users" }, "62% got this right"));
+}
+function Body({ info }) {
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "tpl-qrow" }, /* @__PURE__ */ React.createElement(QuestionHeader, { number: 7, total: 20 }), /* @__PURE__ */ React.createElement(StatusPill, { tone: "danger", icon: "x-circle" }, "Wrong \xB7 \u22121"), /* @__PURE__ */ React.createElement(Info, { open: info })), /* @__PURE__ */ React.createElement("p", { className: "body-l", style: { margin: "20px 0 24px" } }, "A particle starts from rest with ", /* @__PURE__ */ React.createElement(M, { tex: "a = 2\\,\\text{m/s}^2" }), ". How far does it go in the first ", /* @__PURE__ */ React.createElement(M, { tex: "5\\,\\text{s}" }), "?"), /* @__PURE__ */ React.createElement(AnswerOptions, { options: OPTS, value: "a", review: { correct: "b" } }), /* @__PURE__ */ React.createElement("div", { style: { height: 40 } }), /* @__PURE__ */ React.createElement(SolutionBlock, { video: { poster: vposter, duration: "3:20", teacher: "Dr. Anitha Rao" } }, /* @__PURE__ */ React.createElement("p", null, "The particle starts from rest, so ", /* @__PURE__ */ React.createElement(M, { tex: "u = 0" }), ". Use the second equation of motion:"), /* @__PURE__ */ React.createElement(M, { d: true, tex: "s = ut + \\tfrac{1}{2}at^2 = \\tfrac{1}{2}(2)(5)^2 = 25\\,\\text{m}" }), /* @__PURE__ */ React.createElement("p", null, "So the answer is ", /* @__PURE__ */ React.createElement("b", null, "B, 25 m"), ". Option A uses ", /* @__PURE__ */ React.createElement(M, { tex: "s = at" }), ", which ignores that velocity grows over time.")));
+}
+function Overview({ f, setF }) {
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Filters, { f, setF }), /* @__PURE__ */ React.createElement("div", { style: { height: 20 } }), /* @__PURE__ */ React.createElement(QuestionPalette, { scheme: "still", states: REV, current: 7, filter: f }));
+}
+function Phone({ info, sheet }) {
+  const [f, setF] = React.useState("wrong");
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-phone" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll" }, /* @__PURE__ */ React.createElement(TopBar, { title: "Solutions", onBack: () => {
+  }, actions: [{ icon: "squares-four", label: "All questions" }] }), /* @__PURE__ */ React.createElement("div", { className: "tpl-pad", style: { paddingTop: 8 } }, /* @__PURE__ */ React.createElement(Body, { info }), /* @__PURE__ */ React.createElement("div", { style: { height: 24 } }))), /* @__PURE__ */ React.createElement(ActionBar, null, /* @__PURE__ */ React.createElement(Button, { variant: "secondary" }, "Previous"), /* @__PURE__ */ React.createElement(Button, { variant: "tonal" }, "Next")), sheet ? /* @__PURE__ */ React.createElement(BottomSheet, { inline: true, title: "Kinematics test", onClose: () => {
+  } }, /* @__PURE__ */ React.createElement("div", { style: { "--page-margin": "24px" } }, /* @__PURE__ */ React.createElement(Overview, { f, setF }))) : null);
+}
+function Tablet() {
+  const [f, setF] = React.useState("wrong");
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-tablet" }, /* @__PURE__ */ React.createElement(NavRail, { items: NAV, value: "tests" }), /* @__PURE__ */ React.createElement("div", { style: { flex: 1, minWidth: 0, display: "grid", gridTemplateColumns: "360px minmax(0,1fr)" } }, /* @__PURE__ */ React.createElement("aside", { className: "tpl-revlist" }, /* @__PURE__ */ React.createElement("p", { className: "title-s", style: { margin: "0 0 16px" } }, "Kinematics test"), /* @__PURE__ */ React.createElement(Overview, { f, setF })), /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-qcol" }, /* @__PURE__ */ React.createElement("div", { style: { height: 8 } }), /* @__PURE__ */ React.createElement(Body, null), /* @__PURE__ */ React.createElement("div", { style: { height: 32 } }), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 12 } }, /* @__PURE__ */ React.createElement(Button, { variant: "secondary", size: "md" }, "Previous"), /* @__PURE__ */ React.createElement(Button, { variant: "tonal", size: "md" }, "Next"))))));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-stage", style: { gridTemplateColumns: "max-content" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 40, alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Phone \u2014 the answer, then the solution"), /* @__PURE__ */ React.createElement(Phone, null)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "(i) \u2014 type, marks, time and how others did"), /* @__PURE__ */ React.createElement(Phone, { info: true })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "All questions \u2014 overview, filter, jump"), /* @__PURE__ */ React.createElement(Phone, { sheet: true }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Tablet \u2014 question list beside the solution"), /* @__PURE__ */ React.createElement(Tablet, null)));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.tpl-stage{display:grid;grid-template-columns:360px 1024px;gap:40px;align-items:start}
+.tpl-phone{position:relative;width:360px;height:780px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.tpl-tablet{position:relative;width:1024px;height:780px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex}
+.tpl-scroll{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tpl-scroll::-webkit-scrollbar{display:none}
+.tpl-pad{padding:28px var(--margin-screen) 0}
+.tpl-tpad{--page-margin:var(--margin-expanded);padding:40px var(--margin-expanded) 0}
+.tpl-greet{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tpl-gap-lg{height:var(--space-10)}.tpl-gap-md{height:var(--space-6)}
+.tpl-quick{display:flex;justify-content:space-between}
+.tpl-two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px}
+.tpl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ink2{color:var(--ink-secondary)}
+.tpl-phone .st-bottomnav{flex:none}
+.tpl-tablet .st-rail{flex:none;height:100%}
+.tpl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.tpl-count{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.tpl-sort{display:inline-flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit}
+.tpl-listing{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:24px}
+.tpl-filters{position:sticky;top:0;align-self:start}
+.tpl-filters .st-btn--text{margin-left:calc(-1 * var(--space-3))}
+.tpl-chead{display:grid;gap:12px}
+.tpl-teacher{display:flex;align-items:center;gap:8px}
+.ink3{color:var(--ink-tertiary)}
+.tpl-actionbar{flex:none;padding:12px var(--margin-screen) 20px;background:var(--surface);box-shadow:0 -1px 0 var(--border-subtle)}
+.tpl-detail{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;margin-top:8px}
+.tpl-detail__side{display:grid;gap:20px;align-content:start;position:sticky;top:0;align-self:start}
+.tpl-buy{display:grid;gap:12px;padding:20px;border-radius:var(--radius-lg);background:var(--surface-secondary)}
+.tpl-statusbar{flex:none;height:24px;background:#000}
+.tpl-fullbleed{flex:none}
+.tpl-fullbleed .st-player{border-radius:0}
+.tpl-lside{padding:24px 24px 40px;box-shadow:inset 1px 0 0 var(--border-subtle);--page-margin:24px;align-self:start;position:sticky;top:0}
+.tpl-land{width:780px;height:360px;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:grid;place-items:center}
+.tpl-land .st-player{width:640px;border-radius:0}
+.tpl-four{display:grid;grid-template-columns:repeat(4,360px);gap:32px}
+.tpl-testbar{flex:none;display:flex;align-items:center;gap:4px;padding:8px 8px 8px 8px;background:var(--surface)}
+.tpl-testbar__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:4px}
+.tpl-testbar--wide{padding:12px 24px 12px 28px;box-shadow:inset 0 -1px 0 var(--border-subtle)}
+.tpl-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px}
+.tpl-fact{display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.tpl-rules{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-body)}
+.tpl-sum{display:grid;gap:4px;color:var(--ink-secondary)}.tpl-sum b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.tpl-score{display:flex;align-items:center;gap:20px;margin-top:20px}
+.tpl-qcol{max-width:var(--reading-width);margin:0 auto;padding:24px 40px 40px}
+.tpl-palside{padding:24px;box-shadow:inset 1px 0 0 var(--border-subtle);overflow:auto}
+.tpl-tbar{flex:none;display:flex;gap:12px;align-items:center;padding:12px 24px;box-shadow:inset 0 1px 0 var(--border-subtle);background:var(--surface)}
+.tpl-phone .st-overlay--inline{border-radius:28px}
+.tpl-qrow{display:flex;align-items:center;gap:12px}.tpl-qrow .st-qhead{flex:1}
+.tpl-revlist{padding:24px;box-shadow:inset -1px 0 0 var(--border-subtle);overflow:auto;--page-margin:24px}
+</style>

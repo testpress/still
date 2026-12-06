@@ -1,0 +1,42 @@
+<!-- @dsCard group="Learning" height=640 width=880 subtitle="Chapters, lesson types, done, playing, downloads, live, locked" -->
+<div id="root"></div>
+<script>
+const { LessonRow, ChapterGroup } = window.Still;
+const thumb = (a, b) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="16" height="9" fill="url(#g)"/><circle cx="11.5" cy="3.5" r="1.6" fill="#fff" opacity=".35"/></svg>`);
+function useDownload(initial) {
+  const [d, setD] = React.useState({ state: initial, progress: initial === "downloading" ? 35 : 0 });
+  React.useEffect(() => {
+    if (d.state !== "downloading") return void 0;
+    const t = setInterval(() => setD((x) => x.progress >= 100 ? { state: "done", progress: 100 } : { ...x, progress: x.progress + 5 }), 300);
+    return () => clearInterval(t);
+  }, [d.state]);
+  return { ...d, onDownload: () => setD({ state: "downloading", progress: 0 }), onCancel: () => setD({ state: "idle", progress: 0 }), onRemove: () => setD({ state: "idle", progress: 0 }) };
+}
+function Demo() {
+  const d1 = useDownload("done"), d2 = useDownload("downloading"), d3 = useDownload("idle"), d4 = useDownload("idle");
+  const [remind, setRemind] = React.useState(false);
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(ChapterGroup, { number: 1, title: "Units and measurement", done: 5, total: 5, duration: "1 h 20 min" }), /* @__PURE__ */ React.createElement(ChapterGroup, { number: 2, title: "Motion in a straight line", done: 2, total: 7, duration: "2 h 10 min", defaultOpen: true }, /* @__PURE__ */ React.createElement(LessonRow, { index: 1, type: "video", title: "Position and displacement", meta: "14 min", status: "done", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { index: 2, type: "video", title: "Velocity and speed", meta: "11 min left", playing: true, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { index: 3, type: "notes", title: "Formula sheet", meta: "PDF \xB7 6 pages", status: "done", download: d1, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { index: 4, type: "video", title: "Acceleration", meta: "22 min", download: d2, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { index: 5, type: "test", title: "Chapter test", meta: "20 questions \xB7 30 min", onClick: () => {
+  } }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Live classes \xB7 locked"), /* @__PURE__ */ React.createElement(LessonRow, { type: "live", title: "Doubt clearing: kinematics", live: { state: "live" }, meta: "Karthik S", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "live", title: "Graphs of motion", live: { state: "upcoming", time: "Today, 6:00 PM", reminded: remind, onRemind: () => setRemind(!remind) }, meta: "Dr. Anitha Rao", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "audio", title: "Revision: equations of motion", meta: "9 min", download: d3, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Relative velocity", meta: "Pro \xB7 16 min", locked: "buy", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Motion in a plane", locked: "release", releaseDate: "8 December" }), /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 16 } }, "With thumbnails \u2014 a list of videos only (never mixed with tiles)"), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Position and displacement", meta: "14 min", status: "done", thumbnail: { src: thumb("#5b7fb8", "#2c3e63"), duration: "14:05" }, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Velocity and speed", meta: "11 min left", status: "progress", progress: 40, thumbnail: { src: thumb("#6e8f86", "#2f4a44"), duration: "18:42" }, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 16 } }, "Tap \u2193 to download \u2014 tap the ring to cancel"), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Projectile motion", meta: "19 min", download: d4, onClick: () => {
+  } })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

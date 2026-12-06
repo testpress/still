@@ -1,0 +1,6 @@
+#root{padding:0}
+.stage{display:flex;height:420px;width:560px;background:var(--surface)}
+.content{flex:1;padding:var(--space-8) var(--space-8);display:grid;gap:var(--space-3);align-content:start}
+.content p{margin:0 0 var(--space-4)}
+.content b{display:block;height:10px;width:70%;border-radius:var(--radius-full);background:var(--surface-tertiary)}
+.content b.s{width:45%;height:8px;background:var(--surface-secondary)}

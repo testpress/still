@@ -1,0 +1,18 @@
+<!-- @dsCard group="AI" height=420 width=440 subtitle="One finding, its evidence, one action" -->
+<div id="root"></div>
+<script>
+const { InsightCard } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 16, maxWidth: 360 } }, /* @__PURE__ */ React.createElement(InsightCard, { title: "3 of 4 wrong answers used the wrong equation", evidence: ["Q7", "Q11", "Q16"], action: "Revise \xB7 12 min" }, "You used s = at where the speed was changing. The fix is one idea, not three."), /* @__PURE__ */ React.createElement(InsightCard, { title: "40% of your time went to 3 questions", evidence: ["Q5", "Q9", "Q13"] }, "You got two of them right in the end. Next time, mark and move on after 2 minutes."));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

@@ -1,0 +1,95 @@
+<!-- @dsCard group="Templates" height=880 width=1640 subtitle="Sign in — phone, code, wrong code, first-time setup" -->
+<div id="root"></div>
+<script>
+const { TopBar, ActionBar, Button, TextField, OtpField, ResendCode, StepIndicator, ListRow } = window.Still;
+function Brand() {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-brand" }, /* @__PURE__ */ React.createElement("span", { className: "tpl-brand__mark" }, "A"), /* @__PURE__ */ React.createElement("span", { className: "label-l" }, "Apex Academy"));
+}
+function Phone() {
+  const [n, setN] = React.useState("98765 43210");
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-phone" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-pad", style: { paddingTop: 32 } }, /* @__PURE__ */ React.createElement(Brand, null), /* @__PURE__ */ React.createElement("h1", { className: "headline", style: { margin: "48px 0 8px" } }, "Sign in"), /* @__PURE__ */ React.createElement("p", { className: "body-l ink2", style: { margin: "0 0 32px" } }, "We'll send a 6-digit code to your phone."), /* @__PURE__ */ React.createElement(TextField, { label: "Phone number", prefix: "+91", type: "tel", inputMode: "numeric", value: n, onChange: setN }), /* @__PURE__ */ React.createElement("p", { className: "body-s ink2 tpl-legal" }, "By continuing you agree to the ", /* @__PURE__ */ React.createElement("a", null, "Terms"), " and ", /* @__PURE__ */ React.createElement("a", null, "Privacy policy"), "."))), /* @__PURE__ */ React.createElement(ActionBar, null, /* @__PURE__ */ React.createElement(Button, { fullWidth: true }, "Send code")));
+}
+function Otp({ wrong }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-phone" }, /* @__PURE__ */ React.createElement(TopBar, { title: "", onBack: () => {
+  } }), /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-pad", style: { paddingTop: 8 } }, /* @__PURE__ */ React.createElement("h1", { className: "headline", style: { margin: "0 0 8px" } }, "Enter the code"), /* @__PURE__ */ React.createElement("p", { className: "body-l ink2", style: { margin: "0 0 32px" } }, "Sent to +91 98765 43210. ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-link label" }, "Change")), /* @__PURE__ */ React.createElement(
+    OtpField,
+    {
+      label: "6-digit code",
+      defaultValue: wrong ? "482915" : "4829",
+      error: wrong ? "That code doesn't match. Check the SMS and try again." : void 0,
+      helper: wrong ? void 0 : "We fill it in when the SMS arrives."
+    }
+  ), /* @__PURE__ */ React.createElement("div", { style: { height: 24 } }), /* @__PURE__ */ React.createElement(ResendCode, { seconds: wrong ? 0 : 24 }))), /* @__PURE__ */ React.createElement(ActionBar, null, /* @__PURE__ */ React.createElement(Button, { fullWidth: true, disabled: !wrong }, "Verify")));
+}
+function Setup() {
+  const [v, setV] = React.useState("jee");
+  const opts = [["jee", "JEE Main & Advanced", "Engineering"], ["neet", "NEET UG", "Medical"], ["cuet", "CUET UG", "Central universities"], ["boards", "Class 12 boards", "CBSE, State boards"], ["other", "Something else", "Tell us later"]];
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-phone" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-pad", style: { paddingTop: 24 } }, /* @__PURE__ */ React.createElement(StepIndicator, { steps: ["Your exam", "Your class", "Language"], current: 1 }), /* @__PURE__ */ React.createElement("h1", { className: "headline", style: { margin: "24px 0 8px" } }, "What are you preparing for?"), /* @__PURE__ */ React.createElement("p", { className: "body-l ink2", style: { margin: "0 0 20px" } }, "We'll show the right courses first. You can change this later."), /* @__PURE__ */ React.createElement("div", { role: "radiogroup", "aria-label": "Exam" }, opts.map(([k, t, s]) => /* @__PURE__ */ React.createElement(ListRow, { key: k, control: "radio", name: "exam", value: k, checked: v === k, onCheckedChange: () => setV(k), title: t, subtitle: s }))))), /* @__PURE__ */ React.createElement(ActionBar, null, /* @__PURE__ */ React.createElement(Button, { variant: "text" }, "Skip"), /* @__PURE__ */ React.createElement(Button, null, "Continue")));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-stage", style: { gridTemplateColumns: "repeat(4, 360px)" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Phone number \u2014 one field, one button"), /* @__PURE__ */ React.createElement(Phone, null)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Code \u2014 auto-filled from SMS, resend after 30 s"), /* @__PURE__ */ React.createElement(Otp, null)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Wrong code \u2014 says what to do"), /* @__PURE__ */ React.createElement(Otp, { wrong: true })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "First-time setup \u2014 three short steps, skippable"), /* @__PURE__ */ React.createElement(Setup, null)));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.tpl-stage{display:grid;grid-template-columns:360px 1024px;gap:40px;align-items:start}
+.tpl-phone{position:relative;width:360px;height:780px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.tpl-tablet{position:relative;width:1024px;height:780px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex}
+.tpl-scroll{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tpl-scroll::-webkit-scrollbar{display:none}
+.tpl-pad{padding:28px var(--margin-screen) 0}
+.tpl-tpad{--page-margin:var(--margin-expanded);padding:40px var(--margin-expanded) 0}
+.tpl-greet{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tpl-gap-lg{height:var(--space-10)}.tpl-gap-md{height:var(--space-6)}
+.tpl-quick{display:flex;justify-content:space-between}
+.tpl-two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px}
+.tpl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ink2{color:var(--ink-secondary)}
+.tpl-phone .st-bottomnav{flex:none}
+.tpl-tablet .st-rail{flex:none;height:100%}
+.tpl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.tpl-count{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.tpl-sort{display:inline-flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit}
+.tpl-listing{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:24px}
+.tpl-filters{position:sticky;top:0;align-self:start}
+.tpl-filters .st-btn--text{margin-left:calc(-1 * var(--space-3))}
+.tpl-chead{display:grid;gap:12px}
+.tpl-teacher{display:flex;align-items:center;gap:8px}
+.ink3{color:var(--ink-tertiary)}
+.tpl-actionbar{flex:none;padding:12px var(--margin-screen) 20px;background:var(--surface);box-shadow:0 -1px 0 var(--border-subtle)}
+.tpl-detail{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;margin-top:8px}
+.tpl-detail__side{display:grid;gap:20px;align-content:start;position:sticky;top:0;align-self:start}
+.tpl-buy{display:grid;gap:12px;padding:20px;border-radius:var(--radius-lg);background:var(--surface-secondary)}
+.tpl-statusbar{flex:none;height:24px;background:#000}
+.tpl-fullbleed{flex:none}
+.tpl-fullbleed .st-player{border-radius:0}
+.tpl-lside{padding:24px 24px 40px;box-shadow:inset 1px 0 0 var(--border-subtle);--page-margin:24px;align-self:start;position:sticky;top:0}
+.tpl-land{width:780px;height:360px;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:grid;place-items:center}
+.tpl-land .st-player{width:640px;border-radius:0}
+.tpl-four{display:grid;grid-template-columns:repeat(4,360px);gap:32px}
+.tpl-testbar{flex:none;display:flex;align-items:center;gap:4px;padding:8px 8px 8px 8px;background:var(--surface)}
+.tpl-testbar__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:4px}
+.tpl-testbar--wide{padding:12px 24px 12px 28px;box-shadow:inset 0 -1px 0 var(--border-subtle)}
+.tpl-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px}
+.tpl-fact{display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.tpl-rules{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-body)}
+.tpl-sum{display:grid;gap:4px;color:var(--ink-secondary)}.tpl-sum b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.tpl-score{display:flex;align-items:center;gap:20px;margin-top:20px}
+.tpl-qcol{max-width:var(--reading-width);margin:0 auto;padding:24px 40px 40px}
+.tpl-palside{padding:24px;box-shadow:inset 1px 0 0 var(--border-subtle);overflow:auto}
+.tpl-tbar{flex:none;display:flex;gap:12px;align-items:center;padding:12px 24px;box-shadow:inset 0 1px 0 var(--border-subtle);background:var(--surface)}
+.tpl-phone .st-overlay--inline{border-radius:28px}
+.tpl-qrow{display:flex;align-items:center;gap:12px}.tpl-qrow .st-qhead{flex:1}
+.tpl-revlist{padding:24px;box-shadow:inset -1px 0 0 var(--border-subtle);overflow:auto;--page-margin:24px}
+.tpl-brand{display:flex;align-items:center;gap:12px}
+.tpl-brand__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:18px}
+.tpl-legal{margin:16px 0 0}
+.tpl-legal a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+</style>

@@ -1,0 +1,85 @@
+<!-- @dsCard group="Templates" height=880 width=1640 subtitle="App states — offline, needs internet, error, update" -->
+<div id="root"></div>
+<script>
+const cover = (a, b, shape) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="160" height="90" fill="url(#g)"/>${shape || ""}</svg>`);
+const C1 = cover("#4f74b3", "#243a63", '<circle cx="118" cy="30" r="18" fill="#fff" opacity=".18"/><path d="M20 70 L60 40 L90 62 L120 48 L140 70Z" fill="#fff" opacity=".14"/>');
+const C2 = cover("#5f8c7f", "#294a42", '<rect x="96" y="18" width="40" height="54" rx="4" fill="#fff" opacity=".16"/>');
+const C3 = cover("#a07548", "#4d3220", '<circle cx="40" cy="45" r="22" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>');
+const NAV = [
+  { value: "home", label: "Home", icon: "house" },
+  { value: "courses", label: "Courses", icon: "book-open" },
+  { value: "tests", label: "Tests", icon: "exam", badge: 1 },
+  { value: "doubts", label: "Doubts", icon: "chats-circle", badge: true },
+  { value: "you", label: "You", icon: "user-circle" }
+];
+const { TopBar, BottomNav, ConnectionBanner, SystemState, ContinueCard, LessonRow, SectionHeader, ListRow } = window.Still;
+function Banner({ status }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-phone" }, /* @__PURE__ */ React.createElement(TopBar, { title: "Home", actions: [{ icon: "bell", label: "Notifications" }] }), /* @__PURE__ */ React.createElement(ConnectionBanner, { status }), /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll" }, /* @__PURE__ */ React.createElement("div", { className: "tpl-pad", style: { paddingTop: 20 } }, /* @__PURE__ */ React.createElement("p", { className: "title-s", style: { margin: "0 0 8px" } }, "Downloaded"), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Velocity and speed", meta: "Complete Physics \xB7 18 min", download: { state: "done" }, thumbnail: { src: C1, duration: "18:42", width: 96 }, offline: status === "offline" }), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "SN1 and SN2", meta: "Organic Chemistry \xB7 31 min", download: { state: "done" }, thumbnail: { src: C3, duration: "31:05", width: 96 }, offline: status === "offline" }), /* @__PURE__ */ React.createElement("p", { className: "title-s", style: { margin: "24px 0 8px" } }, "Continue"), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Equations of motion", meta: "Complete Physics \xB7 19 min", thumbnail: { src: C2, duration: "19:02", width: 96 }, offline: status === "offline" }), /* @__PURE__ */ React.createElement(LessonRow, { type: "test", title: "Kinematics test", meta: "20 questions", offline: status === "offline" }))), /* @__PURE__ */ React.createElement(BottomNav, { items: NAV, value: "home" }));
+}
+function Full({ kind, code, back = true }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-phone" }, back ? /* @__PURE__ */ React.createElement(TopBar, { title: "", onBack: () => {
+  } }) : /* @__PURE__ */ React.createElement("div", { style: { height: 56 } }), /* @__PURE__ */ React.createElement("div", { className: "tpl-scroll", style: { display: "grid", alignContent: "center", paddingBottom: 80 } }, /* @__PURE__ */ React.createElement("div", { className: "tpl-pad", style: { paddingTop: 0 } }, /* @__PURE__ */ React.createElement(SystemState, { kind, code }))));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "tpl-stage", style: { gridTemplateColumns: "repeat(4, 360px)" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Offline \u2014 a line, not a wall; downloads still play"), /* @__PURE__ */ React.createElement(Banner, { status: "offline" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Needs the internet \u2014 one way out to downloads"), /* @__PURE__ */ React.createElement(Full, { kind: "offline" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Our fault \u2014 say so, keep progress, show a code"), /* @__PURE__ */ React.createElement(Full, { kind: "error", code: "5XX-2417" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Update required \u2014 the only blocking screen"), /* @__PURE__ */ React.createElement(Full, { kind: "update", back: false })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.tpl-stage{display:grid;grid-template-columns:360px 1024px;gap:40px;align-items:start}
+.tpl-phone{position:relative;width:360px;height:780px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.tpl-tablet{position:relative;width:1024px;height:780px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex}
+.tpl-scroll{flex:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.tpl-scroll::-webkit-scrollbar{display:none}
+.tpl-pad{padding:28px var(--margin-screen) 0}
+.tpl-tpad{--page-margin:var(--margin-expanded);padding:40px var(--margin-expanded) 0}
+.tpl-greet{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tpl-gap-lg{height:var(--space-10)}.tpl-gap-md{height:var(--space-6)}
+.tpl-quick{display:flex;justify-content:space-between}
+.tpl-two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px}
+.tpl-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ink2{color:var(--ink-secondary)}
+.tpl-phone .st-bottomnav{flex:none}
+.tpl-tablet .st-rail{flex:none;height:100%}
+.tpl-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.tpl-count{display:flex;align-items:center;justify-content:space-between;margin:16px 0 12px}
+.tpl-sort{display:inline-flex;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit}
+.tpl-listing{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:24px}
+.tpl-filters{position:sticky;top:0;align-self:start}
+.tpl-filters .st-btn--text{margin-left:calc(-1 * var(--space-3))}
+.tpl-chead{display:grid;gap:12px}
+.tpl-teacher{display:flex;align-items:center;gap:8px}
+.ink3{color:var(--ink-tertiary)}
+.tpl-actionbar{flex:none;padding:12px var(--margin-screen) 20px;background:var(--surface);box-shadow:0 -1px 0 var(--border-subtle)}
+.tpl-detail{display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;margin-top:8px}
+.tpl-detail__side{display:grid;gap:20px;align-content:start;position:sticky;top:0;align-self:start}
+.tpl-buy{display:grid;gap:12px;padding:20px;border-radius:var(--radius-lg);background:var(--surface-secondary)}
+.tpl-statusbar{flex:none;height:24px;background:#000}
+.tpl-fullbleed{flex:none}
+.tpl-fullbleed .st-player{border-radius:0}
+.tpl-lside{padding:24px 24px 40px;box-shadow:inset 1px 0 0 var(--border-subtle);--page-margin:24px;align-self:start;position:sticky;top:0}
+.tpl-land{width:780px;height:360px;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:grid;place-items:center}
+.tpl-land .st-player{width:640px;border-radius:0}
+.tpl-four{display:grid;grid-template-columns:repeat(4,360px);gap:32px}
+.tpl-testbar{flex:none;display:flex;align-items:center;gap:4px;padding:8px 8px 8px 8px;background:var(--surface)}
+.tpl-testbar__t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:4px}
+.tpl-testbar--wide{padding:12px 24px 12px 28px;box-shadow:inset 0 -1px 0 var(--border-subtle)}
+.tpl-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:24px}
+.tpl-fact{display:grid;gap:2px;font-variant-numeric:tabular-nums}
+.tpl-rules{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--ink-body)}
+.tpl-sum{display:grid;gap:4px;color:var(--ink-secondary)}.tpl-sum b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.tpl-score{display:flex;align-items:center;gap:20px;margin-top:20px}
+.tpl-qcol{max-width:var(--reading-width);margin:0 auto;padding:24px 40px 40px}
+.tpl-palside{padding:24px;box-shadow:inset 1px 0 0 var(--border-subtle);overflow:auto}
+.tpl-tbar{flex:none;display:flex;gap:12px;align-items:center;padding:12px 24px;box-shadow:inset 0 1px 0 var(--border-subtle);background:var(--surface)}
+.tpl-phone .st-overlay--inline{border-radius:28px}
+.tpl-qrow{display:flex;align-items:center;gap:12px}.tpl-qrow .st-qhead{flex:1}
+.tpl-revlist{padding:24px;box-shadow:inset -1px 0 0 var(--border-subtle);overflow:auto;--page-margin:24px}
+</style>

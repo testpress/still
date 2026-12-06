@@ -1,0 +1,19 @@
+<!-- @dsCard group="Selection" height=290 width=720 subtitle="States; use RadioGroup for a list" -->
+<div id="root"></div>
+<script>
+const { Radio } = window.Still;
+function Demo() {
+  const [v, setV] = React.useState("b");
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "States"), /* @__PURE__ */ React.createElement(Radio, { label: "Unselected", name: "s1" }), /* @__PURE__ */ React.createElement(Radio, { label: "Selected", name: "s2", checked: true }), /* @__PURE__ */ React.createElement(Radio, { label: "Disabled", name: "s3", disabled: true }), /* @__PURE__ */ React.createElement(Radio, { label: "Disabled, selected", name: "s4", checked: true, disabled: true })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Single radios in a custom layout \u2014 same name, one choice"), [["a", "Pay in full", "\u20B924,000 once"], ["b", "Pay in 3 parts", "\u20B98,000 now, then monthly"]].map(([k, l, d]) => /* @__PURE__ */ React.createElement(Radio, { key: k, name: "plan", value: k, label: l, description: d, checked: v === k, onChange: setV }))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

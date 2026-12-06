@@ -1,0 +1,74 @@
+<!-- @dsCard group="Foundations" height=980 width=1120 subtitle="One brand colour in, every accent token out — live, both themes" -->
+<div id="root">
+  <div class="intro">
+    <p class="title-m">Institutional theming</p>
+    <p class="body ink2">Pick any brand colour. The flag on marked questions (<code>highlight</code>) is macaw yellow, unless the brand is itself yellow-orange — then it becomes a deep shade of the brand. <code>Still.theme.derive()</code> computes every accent token for light and dark with one formula, and <code>Still.theme.check()</code> verifies each contrast pair it promises.</p>
+  </div>
+  <div class="controls">
+    <label class="pick"><input type="color" id="pick" value="#1f5fd1"><span class="label" id="hex">#1f5fd1</span></label>
+    <div class="presets" id="presets"></div>
+  </div>
+  <div class="panels">
+    <section class="panel" data-theme="light" id="p-light"></section>
+    <section class="panel" data-theme="dark" id="p-dark"></section>
+  </div>
+  <div class="checks" id="checks"></div>
+</div>
+<script>
+(function(){
+var T=window.Still&&window.Still.theme; if(!T){document.getElementById('root').insertAdjacentHTML('beforeend','<p class="body">Theme module not loaded.</p>');return}
+var presets=[['Testpress','#1f5fd1'],['Vidya Academy','#f28c28'],['Greenfield','#2e8b57'],['St. Agnes','#8c1d40'],['Coastline','#0e7c86'],['Sunrise (yellow)','#ffd400'],['Violet Prep','#6a1b9a']];
+var keys=['accent','accent-pressed','on-accent','surface-accent','surface-accent-strong','surface-accent-pressed','accent-ink','highlight','on-highlight'];
+var FLAG='<span class="st-scell__flag" aria-hidden="true"><svg class="st-icon" width="9" height="9" viewBox="0 0 256 256" fill="currentColor"><path d="M232,56V176a8,8,0,0,1-2.76,6c-15.28,13.23-29.89,18-43.82,18-18.91,0-36.57-8.74-53-16.85C105.87,170,82.79,158.61,56,179.77V224a8,8,0,0,1-16,0V56a8,8,0,0,1,2.77-6h0c36-31.18,68.31-15.21,96.79-1.12C167,62.46,190.79,74.2,218.76,50A8,8,0,0,1,232,56Z"/></svg></span>';
+var pe=document.getElementById('presets');
+presets.forEach(function(p){var b=document.createElement('button');b.className='st-chip label';b.type='button';b.innerHTML='<i style="width:12px;height:12px;border-radius:999px;background:'+p[1]+'"></i><span>'+p[0]+'</span>';b.onclick=function(){set(p[1])};pe.appendChild(b)});
+function panel(el,name,t){
+  Object.keys(t).forEach(function(k){el.style.setProperty('--'+k,t[k])});
+  el.innerHTML='<p class="title-s">'+name+'</p>'+
+  '<div class="sw">'+keys.map(function(k){return '<div class="s"><i style="background:'+t[k]+'"></i><span class="k">'+k+'</span><span class="h">'+t[k]+'</span></div>'}).join('')+'</div>'+
+  '<div class="demo">'+
+   '<div class="row"><button class="st-btn st-btn--primary st-btn--lg" type="button"><span class="st-btn__face"><span>Start test</span></span></button>'+
+   '<button class="st-btn st-btn--tonal st-btn--lg" type="button"><span class="st-btn__face"><span>Download</span></span></button></div>'+
+   '<div class="row"><span class="tile"></span><span class="tile"></span><span class="tile sel"></span><span class="st-pill st-pill--accent label-s">In progress</span><span class="st-chip label is-selected">Physics</span></div>'+
+   '<div class="row qrow"><span class="st-scell is-answered">4</span><span class="st-scell is-seen is-marked">5'+FLAG+'</span><span class="st-scell is-answered is-marked">7'+FLAG+'</span><span class="st-scell is-current">9</span><span class="body-s ink3">Marked for review · <code>highlight</code></span></div>'+
+   '<div class="st-progress"><div class="st-progress__track"><span class="st-progress__fill" style="width:62%"></span></div></div>'+
+   '<p class="body"><span class="lnk">See all lessons</span> · <span class="ink3">a link in accent</span></p>'+
+  '</div>';
+}
+function set(hex){
+  var t=T.derive(hex);
+  document.getElementById('pick').value=hex;document.getElementById('hex').textContent=hex;
+  panel(document.getElementById('p-light'),'Light',t.light);
+  panel(document.getElementById('p-dark'),'Dark',t.dark);
+  var r=T.check(t);
+  document.getElementById('checks').innerHTML='<p class="title-s">Contrast the formula guarantees</p><div class="list">'+r.map(function(x){return '<div class="c"><span class="st-pill '+(x.pass?'st-pill--success':'st-pill--danger')+' label-s">'+(x.pass?'Pass':'Fail')+'</span><span class="body-s ink2">'+x.name+'</span><span class="label-s">'+x.ratio.toFixed(2)+' : 1 <span class="ink3">(min '+x.min+')</span></span></div>'}).join('')+'</div>';
+}
+document.getElementById('pick').addEventListener('input',function(e){set(e.target.value)});
+set('#1f5fd1');
+})();
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} .ink3{color:var(--ink-tertiary)}
+code{font-family:inherit;font-weight:500;color:var(--accent-ink)}
+.intro{max-width:720px;display:grid;gap:var(--space-2);margin-bottom:var(--space-8)}
+.controls{display:flex;gap:var(--space-6);align-items:center;flex-wrap:wrap;margin-bottom:var(--space-8)}
+.pick{display:flex;align-items:center;gap:var(--space-3);cursor:pointer}
+.pick input{width:48px;height:48px;border:0;padding:0;background:none;cursor:pointer}
+.presets{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)}
+.panel{background:var(--surface);color:var(--ink);border-radius:var(--radius-lg);padding:var(--space-6);display:grid;gap:var(--space-5);outline:1px solid var(--border-subtle)}
+.sw{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2) var(--space-4)}
+.s{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:var(--space-2)}
+.s i{width:24px;height:24px;border-radius:var(--radius-sm);outline:1px solid var(--border-subtle)}
+.k{font-size:12px;line-height:16px;font-weight:500} .h{font-size:12px;line-height:16px;color:var(--ink-tertiary)}
+.demo{display:grid;gap:var(--space-4)}
+.row{display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.tile{width:40px;height:40px;border-radius:var(--radius-md);background:var(--surface-accent)}
+.tile.sel{background:var(--surface-accent-strong)}
+.lnk{color:var(--accent);font-weight:500}
+.checks{margin-top:var(--space-8);display:grid;gap:var(--space-3)}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-8)}
+.c{display:grid;grid-template-columns:52px 1fr auto;gap:var(--space-3);align-items:center}
+</style>

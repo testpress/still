@@ -1,0 +1,60 @@
+<!-- @dsCard group="Foundations" height=560 width=1120 subtitle="Shadows mean floating above the scroll plane" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Elevation</p><p class="body ink2">Four levels. Everything that scrolls with the page is flat. A shadow appears only when something floats above that content, and its strength tells you how far it floats.</p></div>
+  <div class="row">
+    <div class="col">
+      <div class="stage">
+        <div class="content"><b class="bar w60"></b><b class="bar w40 lt"></b><div class="flat"><b class="bar w50"></b><b class="bar w70 lt"></b></div><b class="bar w60"></b><b class="bar w30 lt"></b></div>
+      </div>
+      <p class="label">elevation-0</p><p class="body-s ink2">Sections, rows, blocks, tiles. Flat — grouping comes from space and surface.</p>
+    </div>
+    <div class="col">
+      <div class="stage">
+        <div class="content"><b class="bar w60"></b><b class="bar w40 lt"></b><b class="bar w70"></b><b class="bar w30 lt"></b><b class="bar w50"></b><b class="bar w40 lt"></b></div>
+        <div class="pill"><span class="sq"></span><span class="label">Ask a doubt</span></div>
+      </div>
+      <p class="label">elevation-1</p><p class="body-s ink2">Floating action pill; sticky header once content scrolls beneath it.</p>
+    </div>
+    <div class="col">
+      <div class="stage">
+        <div class="content"><b class="bar w60"></b><b class="bar w40 lt"></b><b class="bar w70"></b><b class="bar w30 lt"></b></div>
+        <div class="scrim"></div>
+        <div class="sheet"><div class="grab"></div><b class="bar w50"></b><b class="bar w70 lt"></b><b class="bar w40 lt"></b></div>
+      </div>
+      <p class="label">elevation-2 + scrim</p><p class="body-s ink2">Bottom sheets. Shadow is cast upward; top corners use radius-xl.</p>
+    </div>
+    <div class="col">
+      <div class="stage">
+        <div class="content"><b class="bar w60"></b><b class="bar w40 lt"></b><b class="bar w70"></b><b class="bar w30 lt"></b><b class="bar w50"></b></div>
+        <div class="scrim"></div>
+        <div class="dialog"><b class="bar w70"></b><b class="bar w90 lt"></b><b class="bar w60 lt"></b><div class="acts"><span></span><span class="p"></span></div></div>
+      </div>
+      <p class="label">elevation-3 + scrim</p><p class="body-s ink2">Dialogs and menus — the only layer that floats mid-screen.</p>
+    </div>
+  </div>
+  <p class="rule body-s">Never use a shadow to make in-flow content “pop”, and never combine a shadow with a border.</p>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)}
+.intro{max-width:640px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-8)}
+.col{display:grid;gap:var(--space-1);align-content:start}
+.stage{position:relative;height:240px;border-radius:var(--radius-lg);background:var(--surface);outline:1px dashed var(--border-default);outline-offset:-1px;overflow:hidden;margin-bottom:var(--space-3)}
+.content{padding:var(--space-5);display:grid;gap:var(--space-3)}
+.bar{display:block;height:9px;border-radius:var(--radius-full);background:var(--ink);opacity:.8}
+.bar.lt{background:var(--ink-tertiary);opacity:.45;height:7px}
+.w30{width:30%}.w40{width:40%}.w50{width:50%}.w60{width:60%}.w70{width:70%}.w90{width:90%}
+.flat{background:var(--surface-secondary);border-radius:var(--radius-md);padding:var(--space-4);display:grid;gap:var(--space-2);box-shadow:var(--elevation-0)}
+.pill{position:absolute;left:50%;bottom:var(--space-5);transform:translateX(-50%);display:flex;align-items:center;gap:var(--space-2);background:var(--surface-accent);color:var(--accent-ink);padding:0 var(--space-5);height:48px;border-radius:var(--radius-full);box-shadow:var(--elevation-1);white-space:nowrap}
+.sq{width:16px;height:16px;border-radius:4px;border:2px solid var(--accent-ink);box-sizing:border-box}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--surface-raised);border-radius:var(--radius-xl) var(--radius-xl) 0 0;box-shadow:var(--elevation-2);padding:var(--space-3) var(--space-5) 0;box-sizing:border-box;display:grid;gap:var(--space-3);align-content:start}
+.grab{width:32px;height:4px;border-radius:var(--radius-full);background:var(--surface-tertiary);justify-self:center;margin-bottom:var(--space-1)}
+.dialog{position:absolute;left:var(--space-5);right:var(--space-5);top:50%;transform:translateY(-50%);background:var(--surface-raised);border-radius:var(--radius-xl);box-shadow:var(--elevation-3);padding:var(--space-5);display:grid;gap:var(--space-3)}
+.acts{display:flex;justify-content:flex-end;gap:var(--space-2);margin-top:var(--space-2)}
+.acts span{width:56px;height:28px;border-radius:var(--radius-sm);background:var(--surface-secondary)}
+.acts .p{background:var(--accent);box-shadow:inset 0 -2px 0 var(--accent-pressed)}
+.rule{margin-top:var(--space-8);color:var(--ink-secondary)}
+</style>

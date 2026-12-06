@@ -1,0 +1,18 @@
+<!-- @dsCard group="Feedback" height=360 width=880 -->
+<div id="root"></div>
+<script>
+const { EmptyState, Button } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols" }, /* @__PURE__ */ React.createElement(EmptyState, { icon: "download-simple", title: "No downloads yet", body: "Download lessons and notes to watch and read without internet.", action: /* @__PURE__ */ React.createElement(Button, { size: "md", variant: "tonal", icon: "book-open" }, "Browse courses") }), /* @__PURE__ */ React.createElement(EmptyState, { icon: "wifi-slash", title: "You're offline", body: "Your downloads still work. Everything else will load when you're back online.", action: /* @__PURE__ */ React.createElement(Button, { size: "md", variant: "secondary", icon: "arrow-clockwise" }, "Try again") }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

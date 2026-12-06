@@ -1,0 +1,27 @@
+<!-- @dsCard group="Overlays" height=580 width=400 -->
+<div id="root"></div>
+<script>
+const { Dialog, Button } = window.Still;
+function Demo() {
+  const [open, setOpen] = React.useState(false);
+  return /* @__PURE__ */ React.createElement("div", { style: { padding: 20 } }, /* @__PURE__ */ React.createElement("div", { className: "stage" }, /* @__PURE__ */ React.createElement(Dialog, { inline: true, title: "Submit test?", actions: [
+    /* @__PURE__ */ React.createElement(Button, { key: "c", variant: "text", size: "md" }, "Keep going"),
+    /* @__PURE__ */ React.createElement(Button, { key: "s", size: "md" }, "Submit")
+  ] }, "You have 6 unanswered questions. You can't change answers after submitting.")), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 16 } }, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", onClick: () => setOpen(true) }, "Try it \u2014 Escape or Keep going closes")), /* @__PURE__ */ React.createElement(Dialog, { open, onClose: () => setOpen(false), title: "Submit test?", actions: [
+    /* @__PURE__ */ React.createElement(Button, { key: "c", variant: "text", size: "md", onClick: () => setOpen(false) }, "Keep going"),
+    /* @__PURE__ */ React.createElement(Button, { key: "s", size: "md", onClick: () => setOpen(false) }, "Submit")
+  ] }, "You have 6 unanswered questions. You can't change answers after submitting."));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+#root{padding:0}
+.stage{position:relative;height:460px;width:360px;overflow:hidden;background:var(--surface)}
+</style>

@@ -1,0 +1,59 @@
+<!-- @dsCard group="Foundations" height=630 width=1120 subtitle="Size, weight step and ink carry the hierarchy — never bold" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Typography in hierarchy</p><p class="body ink2">Satoshi Regular and Medium only. Each level is separated by a clear size jump plus a change of ink, so the order of reading is obvious at a glance.</p></div>
+  <div class="wrap">
+    <div class="spec">
+      <div class="ln"><p class="headline">Your progress</p><span class="ann">headline · 30/36 · 400 · ink</span></div>
+      <div class="sp8"></div>
+      <div class="ln"><p class="display tab">72<span class="unit">%</span></p><span class="ann">display · 40/44 · 500 · ink</span></div>
+      <div class="ln"><p class="body ink2">Average score across 14 tests</p><span class="ann">body · 14/20 · ink-secondary</span></div>
+      <div class="sp40"></div>
+      <div class="ln"><p class="title-l">Continue learning</p><span class="ann">title-l · 22/28 · 500</span></div>
+      <div class="sp16"></div>
+      <div class="ln"><p class="title-s">Kinematics in one dimension</p><span class="ann">title-s · 16/22 · 500 · ink</span></div>
+      <div class="sp4"></div>
+      <div class="ln"><p class="body ink2">Physics · Lesson 6 of 12</p><span class="ann">body · ink-secondary</span></div>
+      <div class="sp2"></div>
+      <div class="ln"><p class="body-s ink3">Last opened 2 December</p><span class="ann">body-s · 13/18 · ink-tertiary</span></div>
+      <div class="sp24"></div>
+      <div class="ln"><p class="body-l read">A particle moving with uniform acceleration covers 20 m in the first 2 seconds and 60 m in the next 2 seconds.</p><span class="ann">body-l · 16/24 · reading</span></div>
+      <div class="sp24"></div>
+      <div class="ln"><div class="acts"><span class="btn label-l">Resume lesson</span><span class="lnk label">See all</span><span class="pill label-s">New</span></div><span class="ann">label-l · label · label-s</span></div>
+    </div>
+    <div class="rules">
+      <p class="title-s">Pairing rules</p>
+      <ol class="body ink2">
+        <li><b>Skip a step</b> between adjacent levels: a <code>title-s</code> row never sits directly under a <code>title-m</code> heading.</li>
+        <li><b>Change ink as you go down</b>: ink → ink-secondary → ink-tertiary. Two adjacent lines never share both size and ink.</li>
+        <li><b>Medium for what you act on</b>: titles, labels, numbers. Regular for what you read.</li>
+        <li><b>One display figure</b> per screen, in tabular numerals.</li>
+        <li><b>Sentence case</b>, no all-caps, no letter-spaced overlines.</li>
+      </ol>
+      <div class="weights">
+        <div><p class="w4">Aa</p><p class="body-s ink3">Regular 400</p></div>
+        <div><p class="w5">Aa</p><p class="body-s ink3">Medium 500</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} .ink3{color:var(--ink-tertiary)}
+code{font-family:inherit;font-weight:500;color:var(--ink)} b{font-weight:500;color:var(--ink)}
+.intro{max-width:640px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.wrap{display:grid;grid-template-columns:1fr 340px;gap:var(--space-16)}
+.ln{display:grid;grid-template-columns:360px 1fr;align-items:baseline;gap:var(--space-8)}
+.ann{font-size:12px;line-height:16px;color:var(--accent-ink);font-weight:500;border-top:1px dashed var(--surface-accent-strong);padding-top:var(--space-1)}
+.tab{font-variant-numeric:tabular-nums} .unit{color:var(--ink-tertiary)}
+.read{max-width:360px}
+.sp2{height:2px}.sp4{height:4px}.sp8{height:8px}.sp16{height:16px}.sp24{height:24px}.sp40{height:40px}
+.acts{display:flex;align-items:center;gap:var(--space-4)}
+.btn{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-md);height:48px;padding:0 var(--space-6) var(--ledge);box-sizing:border-box;display:inline-grid;place-items:center;box-shadow:inset 0 calc(-1 * var(--ledge)) 0 var(--accent-pressed)}
+.lnk{color:var(--accent)}
+.pill{background:var(--surface-accent);color:var(--accent-ink);padding:var(--space-1) var(--space-2);border-radius:var(--radius-full)}
+.rules{display:grid;gap:var(--space-4);align-content:start}
+ol{margin:0;padding-left:20px;display:grid;gap:var(--space-3)}
+.weights{display:flex;gap:var(--space-10);margin-top:var(--space-4)}
+.w4,.w5{font-size:56px;line-height:60px}.w4{font-weight:400}.w5{font-weight:500}
+</style>

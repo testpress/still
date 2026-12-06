@@ -1,0 +1,25 @@
+<!-- @dsCard group="Learning" height=1420 width=800 subtitle="Four schemes: still (our own), NTA, Bluebook (SAT), review list (GRE / GMAT)" -->
+<div id="root"></div>
+<script>
+const { QuestionPalette, BottomSheet, Button, Tabs } = window.Still;
+const S = ["answered", "answered", "unanswered", "answered", "marked", "answered", "answered-marked", "answered", "unanswered", "answered", "answered", "answered", "marked", "answered", "unvisited", "unvisited", "unvisited", "unvisited", "unvisited", "unvisited"];
+function Sheet({ title, scheme, cap, short }) {
+  const [cur, setCur] = React.useState(9);
+  return /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, cap), /* @__PURE__ */ React.createElement("div", { className: "stage" }, /* @__PURE__ */ React.createElement(BottomSheet, { inline: true, title, onClose: () => {
+  }, footer: /* @__PURE__ */ React.createElement(Button, null, "Submit test") }, /* @__PURE__ */ React.createElement(QuestionPalette, { scheme, states: short ? S.slice(0, 12) : S, current: cur, onJump: setCur }))));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(2, 360px)", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement(Sheet, { scheme: "still", title: "All questions", cap: "still \u2014 our own, for students who pick it in settings" }), /* @__PURE__ */ React.createElement(Sheet, { scheme: "nta", title: "All questions", cap: "nta (default) \u2014 NTA \xB7 JEE \xB7 NEET \xB7 CUET \xB7 IBPS \xB7 SBI \xB7 GATE \xB7 CAT" }), /* @__PURE__ */ React.createElement(Sheet, { scheme: "bluebook", title: "Section 1, Module 1", cap: "bluebook \u2014 SAT / PSAT (College Board)" }), /* @__PURE__ */ React.createElement(Sheet, { scheme: "review", title: "Review", cap: "review \u2014 GRE / GMAT style list", short: true }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.stage{position:relative;height:640px;width:360px;overflow:hidden;background:var(--surface);border-radius:16px;box-shadow:inset 0 0 0 1px var(--border-subtle)}
+</style>

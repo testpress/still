@@ -1,0 +1,18 @@
+<!-- @dsCard group="Feedback" height=120 width=440 -->
+<div id="root"></div>
+<script>
+const { ProgressRing } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-row", style: { gap: 32, alignItems: "center" } }, /* @__PURE__ */ React.createElement(ProgressRing, { value: 45, size: 64, stroke: 4, label: "Course 45% complete" }, /* @__PURE__ */ React.createElement("span", { className: "label" }, "45%")), /* @__PURE__ */ React.createElement(ProgressRing, { value: 100, size: 64, stroke: 4, tone: "success", label: "Complete" }, /* @__PURE__ */ React.createElement("span", { className: "label" }, "Done")), /* @__PURE__ */ React.createElement(ProgressRing, { value: 70, size: 40, label: "70%" }), /* @__PURE__ */ React.createElement(ProgressRing, { value: 30, size: 24, stroke: 2.5, label: "Downloading 30%" }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

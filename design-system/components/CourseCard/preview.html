@@ -1,0 +1,31 @@
+<!-- @dsCard group="Content" height=560 width=880 subtitle="In a row on Home, in a grid in the store" -->
+<div id="root"></div>
+<script>
+const { CourseCard, ContinueCard, CardRow, SectionHeader, StatusPill } = window.Still;
+const cover = (a, b, shape) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="160" height="90" fill="url(#g)"/>${shape}</svg>`);
+const C1 = cover("#4f74b3", "#243a63", '<circle cx="118" cy="30" r="18" fill="#fff" opacity=".18"/><path d="M20 70 L60 40 L90 62 L120 48 L140 70Z" fill="#fff" opacity=".14"/>');
+const C2 = cover("#5f8c7f", "#294a42", '<rect x="96" y="18" width="40" height="54" rx="4" fill="#fff" opacity=".16"/><rect x="104" y="28" width="24" height="3" fill="#fff" opacity=".4"/>');
+const C3 = cover("#a07548", "#4d3220", '<circle cx="40" cy="45" r="22" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/><circle cx="40" cy="45" r="6" fill="#fff" opacity=".3"/>');
+const C4 = cover("#7d6aa8", "#352a57", '<path d="M100 66 q20 -44 40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>');
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { className: "pv-phone", style: { overflow: "hidden", margin: "0 calc(-1 * var(--margin-screen))", padding: "0 var(--margin-screen)", width: "auto", maxWidth: 400 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Home \u2014 continue card, then a row of enrolled courses"), /* @__PURE__ */ React.createElement(ContinueCard, { image: C2, title: "Motion in a straight line", meta: "Physics \xB7 Lesson 6 of 12 \xB7 11 min left", progress: 40, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement("div", { style: { height: 32 } }), /* @__PURE__ */ React.createElement(SectionHeader, { title: "My courses", action: "See all" }), /* @__PURE__ */ React.createElement(CardRow, { label: "My courses" }, /* @__PURE__ */ React.createElement(CourseCard, { image: C1, title: "JEE Main 2027 \u2014 Physics complete course", meta: "Dr. Anitha Rao \xB7 48 lessons", progress: 45, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { image: C3, title: "Organic chemistry crash course", meta: "Karthik S \xB7 22 lessons", progress: 0, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { image: C4, title: "Maths: calculus foundations", meta: "Meera N \xB7 30 lessons", progress: 100, onClick: () => {
+  } }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Store \u2014 two-column grid with price"), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px 16px" } }, /* @__PURE__ */ React.createElement(CourseCard, { image: C1, badge: /* @__PURE__ */ React.createElement(StatusPill, { tone: "accent" }, "New"), title: "NEET 2027 Biology", meta: "Dr. Priya Menon", price: "\u20B94,999", wasPrice: "\u20B97,999", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { image: C3, title: "Chemistry problem practice \u2014 1,200 questions", meta: "Karthik S", price: "\u20B91,499", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { image: C4, badge: /* @__PURE__ */ React.createElement(StatusPill, { tone: "danger", icon: "video-camera" }, "Live"), title: "Weekend doubt clearing", meta: "Every Saturday", price: "Free", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { title: "Image didn't load", meta: "Fallback icon on the grey block", price: "\u20B9999", onClick: () => {
+  } }))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

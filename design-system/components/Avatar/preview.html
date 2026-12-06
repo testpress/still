@@ -1,0 +1,18 @@
+<!-- @dsCard group="Content" height=130 width=440 -->
+<div id="root"></div>
+<script>
+const { Avatar } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-row", style: { gap: 16 } }, /* @__PURE__ */ React.createElement(Avatar, { name: "Priya Raman", size: 32 }), /* @__PURE__ */ React.createElement(Avatar, { name: "Arjun Kumar", size: 40 }), /* @__PURE__ */ React.createElement(Avatar, { name: "Meena S", size: 56 }), /* @__PURE__ */ React.createElement(Avatar, { name: "Divya", size: 72 }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

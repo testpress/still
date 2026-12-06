@@ -1,0 +1,23 @@
+<!-- @dsCard group="Content" height=380 width=440 subtitle="Waiting, AI answered, teacher answered, solved" -->
+<div id="root"></div>
+<script>
+const { DoubtRow } = window.Still;
+const img = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#f3efe4"/><path d="M8 40 L20 18 L32 34 L40 26 L50 40" stroke="#6b5b3e" stroke-width="2" fill="none"/></svg>');
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { maxWidth: 360 } }, /* @__PURE__ */ React.createElement(DoubtRow, { title: "Why is the range the same for 30\xB0 and 60\xB0?", status: "answered", subject: "Physics", replies: 2, time: "1 h", unread: true, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(DoubtRow, { title: "Balancing this redox equation \u2014 I keep getting the electrons wrong", image: img, status: "ai", subject: "Chemistry", time: "3 h", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(DoubtRow, { title: "Limit of sin x / x \u2014 why does it equal 1?", status: "waiting", subject: "Maths", time: "Yesterday", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(DoubtRow, { title: "Average velocity zero for a round trip?", status: "solved", subject: "Physics", replies: 3, time: "Mon", onClick: () => {
+  } }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

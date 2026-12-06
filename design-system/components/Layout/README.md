@@ -1,0 +1,1 @@
+Specimen of layout across window classes: compact (phones, under 600px), medium (600–839px, tablet portrait and foldables) and expanded (840px and wider, tablet landscape). Same type, spacing and touch targets everywhere; wider windows gain columns, a `NavRail` and two panes. Reading text never exceeds `reading-width` (680px).

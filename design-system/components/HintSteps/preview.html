@@ -1,0 +1,33 @@
+<!-- @dsCard group="AI" height=460 width=440 subtitle="Nudge, method, answer — opened by choice" -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div id="root"></div>
+<script>
+const M = ({ tex }) => {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const go = () => window.katex ? katex.render(tex, ref.current, { throwOnError: false }) : setTimeout(go, 50);
+    go();
+  }, [tex]);
+  return /* @__PURE__ */ React.createElement("span", { ref }, tex);
+};
+const { HintSteps } = window.Still;
+const H = [
+  { content: /* @__PURE__ */ React.createElement("p", null, "The speed isn't steady. Which equation handles changing speed?") },
+  { content: /* @__PURE__ */ React.createElement("p", null, "Use ", /* @__PURE__ */ React.createElement(M, { tex: "s = ut + \\tfrac12 at^2" }), " with ", /* @__PURE__ */ React.createElement(M, { tex: "u = 0" }), ".") },
+  { content: /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement(M, { tex: "s = \\tfrac12 (2)(4)^2 = 16\\,\\text{m}" })) }
+];
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24, maxWidth: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Nothing opened \u2014 tap to try it live"), /* @__PURE__ */ React.createElement(HintSteps, { hints: H }), /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "All opened \u2014 the answer is marked as the answer"), /* @__PURE__ */ React.createElement(HintSteps, { hints: H, opened: 3 }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

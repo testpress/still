@@ -1,0 +1,24 @@
+<!-- @dsCard group="Overlays" height=330 width=720 subtitle="Overflow actions behind ⋮" -->
+<div id="root"></div>
+<script>
+const { Menu } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Open \u2014 icons optional, destructive last after a divider"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "flex-end", maxWidth: 320 } }, /* @__PURE__ */ React.createElement(Menu, { defaultOpen: true, items: [
+    { icon: "download-simple", label: "Download" },
+    { icon: "share-network", label: "Share" },
+    { icon: "flag", label: "Report a problem" },
+    { divider: true },
+    { icon: "trash", label: "Remove from my courses", tone: "danger" }
+  ] }))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Closed \u2014 tap \u22EE; Escape or a tap outside closes; \u2191 \u2193 move"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", justifyContent: "flex-end", maxWidth: 320 } }, /* @__PURE__ */ React.createElement(Menu, { items: [{ label: "Sort by newest" }, { label: "Sort by name" }, { label: "Hide completed", disabled: true }] }))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

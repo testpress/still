@@ -1,0 +1,1 @@
+Specimen of the four elevation levels. In-flow content is always `elevation-0`; shadows appear only on things that float above the scroll plane (floating pill, sheets, dialogs). Never pair a shadow with a border.

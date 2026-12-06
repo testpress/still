@@ -1,0 +1,83 @@
+<!-- @dsCard group="Foundations" height=810 width=1120 subtitle="4-point grid, 20px margins, space as the separator" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Spacing and rhythm</p><p class="body ink2">Every value is a 4-point step. Horizontal margins are fixed at 20px; vertical rhythm is set by a small set of named gaps, and the gap between groups is always at least twice the gap within them.</p></div>
+  <div class="wrap">
+    <div class="frame">
+<div class="mg l"></div><div class="mg rr"></div>
+<div class="in">
+<div class="gap" style="height:48px"><span>space-12 · 48</span></div>
+<b class="hl"></b>
+<div class="gap" style="height:40px"><span>space-10 · 40</span></div>
+<div class="qa"><div class="q"><div class="t"></div><b class="cap"></b></div><div class="q"><div class="t"></div><b class="cap"></b></div><div class="q"><div class="t"></div><b class="cap"></b></div><div class="q"><div class="t"></div><b class="cap"></b></div></div>
+<div class="gap" style="height:40px"><span>space-10 · 40</span></div>
+<b class="hd"></b>
+<div class="gap" style="height:16px"><span>space-4 · 16</span></div>
+<div class="scroller"><div class="c"></div><div class="c"></div><div class="c"></div></div>
+<div class="gap" style="height:40px"><span>space-10 · 40</span></div>
+<b class="hd" style="width:40%"></b>
+<div class="gap" style="height:16px"><span>space-4 · 16</span></div>
+<div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:60%"></b><b class="bar lt" style="width:35%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:45%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:65%"></b><b class="bar lt" style="width:30%"></b></div></div>
+</div>
+<div class="mlab"><span>20</span><span>margin-screen</span><span>20</span></div>
+</div>
+    <div class="side">
+      <p class="title-s">Within vs between</p>
+      <div class="ladder">
+        <div class="lr"><span class="blk" style="width:4px"></span><span class="label">4</span><span class="body-s ink2">Title to its secondary line</span></div>
+        <div class="lr"><span class="blk" style="width:8px"></span><span class="label">8</span><span class="body-s ink2">Tile to caption, chip to chip</span></div>
+        <div class="lr"><span class="blk" style="width:12px"></span><span class="label">12</span><span class="body-s ink2">Avatar or icon to text</span></div>
+        <div class="lr"><span class="blk" style="width:16px"></span><span class="label">16</span><span class="body-s ink2">Heading to content; block padding</span></div>
+        <div class="lr"><span class="blk" style="width:20px"></span><span class="label">20</span><span class="body-s ink2">Screen margin; sheet padding</span></div>
+        <div class="lr sep"><span class="blk b" style="width:24px"></span><span class="label">24</span><span class="body-s ink2">Between groups in a section</span></div>
+        <div class="lr"><span class="blk b" style="width:40px"></span><span class="label">40</span><span class="body-s ink2">Between sections — the main separator</span></div>
+        <div class="lr"><span class="blk b" style="width:48px"></span><span class="label">48</span><span class="body-s ink2">Above the first section</span></div>
+        <div class="lr"><span class="blk b" style="width:64px"></span><span class="label">64</span><span class="body-s ink2">End of scroll above the bottom nav</span></div>
+      </div>
+      <p class="body-s ink3 foot">Light steps group. Dark steps separate.</p>
+      <p class="title-s h2">Edges</p>
+      <ul class="body ink2">
+        <li>Headings, rows and the first item of a scroller align to the 20px margin.</li>
+        <li>Horizontal scrollers bleed off the right edge to show there is more.</li>
+        <li>Quick actions: four 64px tiles, spread across the content width.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} .ink3{color:var(--ink-tertiary)}
+.intro{max-width:640px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.wrap{display:grid;grid-template-columns:auto 1fr;gap:var(--space-16);padding-left:110px}
+.frame{position:relative;width:360px;border-radius:var(--radius-xl);outline:1px dashed var(--border-default);outline-offset:-1px;padding-bottom:var(--space-10)}
+.mg{position:absolute;top:0;bottom:0;width:20px;background:var(--surface-accent)}
+.mg.l{left:0;border-radius:var(--radius-xl) 0 0 var(--radius-xl)} .mg.rr{right:0;border-radius:0 var(--radius-xl) var(--radius-xl) 0}
+.in{position:relative;padding:0 20px}
+.mlab{position:absolute;bottom:var(--space-3);left:0;right:0;display:flex;justify-content:space-between;font-size:11px;line-height:14px;color:var(--accent-ink);font-weight:500}
+.mlab span:first-child,.mlab span:last-child{width:20px;text-align:center}
+.hl{display:block;height:20px;width:55%;border-radius:var(--radius-full);background:var(--ink)}
+.hd{display:block;height:13px;width:50%;border-radius:var(--radius-full);background:var(--ink)}
+.qa{display:flex;justify-content:space-between}
+.q{display:grid;gap:var(--space-2);justify-items:center}
+.t{width:64px;height:64px;border-radius:var(--radius-lg);background:var(--surface-accent-strong)}
+.cap{display:block;height:6px;width:44px;border-radius:var(--radius-full);background:var(--ink-tertiary);opacity:.5}
+.scroller{display:flex;gap:var(--space-3);margin-right:-20px;overflow:hidden}
+.c{flex:none;width:200px;height:96px;border-radius:var(--radius-lg);background:var(--surface-secondary)}
+.r{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0}
+.av{width:36px;height:36px;border-radius:var(--radius-full);background:var(--surface-secondary);flex:none}
+.tx{flex:1;display:grid;gap:var(--space-1)}
+.bar{display:block;height:8px;border-radius:var(--radius-full);background:var(--ink);opacity:.75}
+.bar.lt{background:var(--ink-tertiary);opacity:.45;height:6px}
+.gap{position:relative}
+.gap::before{content:"";position:absolute;left:-40px;top:0;bottom:0;width:6px;border:1px solid var(--accent);border-left:none;box-sizing:border-box}
+.gap span{position:absolute;left:-150px;width:100px;text-align:right;top:50%;transform:translateY(-50%);font-size:11px;line-height:14px;color:var(--accent-ink);font-weight:500;white-space:nowrap}
+.side{display:grid;gap:var(--space-4);align-content:start;max-width:380px}
+.ladder{display:grid;gap:var(--space-2)}
+.lr{display:grid;grid-template-columns:72px 28px 1fr;align-items:center;gap:var(--space-2)}
+.lr.sep{margin-top:var(--space-3)}
+.blk{height:16px;background:var(--surface-accent-strong);border-radius:2px}
+.blk.b{background:var(--accent)}
+.foot{margin-top:var(--space-1)}
+.h2{margin-top:var(--space-6)}
+ul{margin:0;padding-left:20px;display:grid;gap:var(--space-2)}
+</style>

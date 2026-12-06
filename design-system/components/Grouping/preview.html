@@ -1,0 +1,48 @@
+<!-- @dsCard group="Foundations" height=1340 width=1120 subtitle="Spacing first, surfaces second, borders last" -->
+<div id="root">
+  <div class="intro"><p class="title-m">Grouping and composition</p><p class="body ink2">To separate or group content, try these in order and stop at the first that works. Most of a screen should never need step two.</p></div>
+  <div class="tiers">
+    <div class="tier"><p class="num">1</p><p class="title-s">Space</p><p class="body ink2">More space between groups than within them. Rows 16 apart, sections 40 apart — at least a 2× step.</p><div class="phone"><b class="hd" style="width:45%"></b><div class="gap g16"><span>16</span></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:60%"></b><b class="bar lt" style="width:35%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:45%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:65%"></b><b class="bar lt" style="width:30%"></b></div></div>
+<div class="gap g40"><span>40</span></div><b class="hd" style="width:35%"></b><div class="gap g16"><span>16</span></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:55%"></b><b class="bar lt" style="width:40%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:70%"></b><b class="bar lt" style="width:30%"></b></div></div></div></div>
+    <div class="tier"><p class="num">2</p><p class="title-s">Surface</p><p class="body ink2">When items must read as one object, put them on <code>surface-secondary</code>. Inside it, separate with space or a hairline — no outer border.</p><div class="phone"><b class="hd" style="width:45%"></b><div class="gap g16"><span>16</span></div>
+<div class="blk"><div class="r"><div class="tx"><b class="bar" style="width:55%"></b><b class="bar lt" style="width:35%"></b></div></div><div class="split"></div><div class="r"><div class="tx"><b class="bar" style="width:45%"></b><b class="bar lt" style="width:30%"></b></div></div></div>
+<div class="gap g40"><span>40</span></div><b class="hd" style="width:35%"></b><div class="gap g16"><span>16</span></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:55%"></b><b class="bar lt" style="width:40%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:70%"></b><b class="bar lt" style="width:30%"></b></div></div></div></div>
+    <div class="tier"><p class="num">3</p><p class="title-s">Border</p><p class="body ink2">Only for long, dense lists. A 1px <code>border-subtle</code> between rows, inset to the text, never a box.</p><div class="phone"><b class="hd" style="width:45%"></b><div class="gap g16"><span>16</span></div>
+<div class="dense"><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:60%"></b><b class="bar lt" style="width:30%"></b></div></div><hr><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:30%"></b></div></div><hr><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:70%"></b><b class="bar lt" style="width:30%"></b></div></div><hr><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:45%"></b><b class="bar lt" style="width:30%"></b></div></div><hr><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:55%"></b><b class="bar lt" style="width:30%"></b></div></div><hr></div></div></div>
+  </div>
+  <div class="cmp">
+    <div class="side"><p class="tag avoid label-s">Avoid</p><p class="title-s">A card for every section</p><p class="body ink2">Borders and boxes on everything flatten the hierarchy: every group shouts equally and the screen feels crowded.</p><div class="phone"><div class="boxed"><b class="hd" style="width:40%"></b><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:60%"></b><b class="bar lt" style="width:35%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:40%"></b></div></div></div><div class="boxed"><b class="hd" style="width:40%"></b><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:60%"></b><b class="bar lt" style="width:35%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:40%"></b></div></div></div><div class="boxed"><b class="hd" style="width:30%"></b><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:55%"></b><b class="bar lt" style="width:40%"></b></div></div></div></div></div>
+    <div class="side"><p class="tag prefer label-s">Prefer</p><p class="title-s">The same content, grouped by space</p><p class="body ink2">Headings and gaps do the work. Surfaces are saved for the one group that genuinely is a single object.</p><div class="phone"><b class="hd" style="width:40%"></b><div class="sp16"></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:60%"></b><b class="bar lt" style="width:35%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:40%"></b></div></div><div class="sp40"></div><b class="hd" style="width:30%"></b><div class="sp16"></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:55%"></b><b class="bar lt" style="width:40%"></b></div></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:65%"></b><b class="bar lt" style="width:30%"></b></div></div><div class="sp40"></div><b class="hd" style="width:35%"></b><div class="sp16"></div><div class="r"><i class="av"></i><div class="tx"><b class="bar" style="width:50%"></b><b class="bar lt" style="width:45%"></b></div></div></div></div>
+  </div>
+</div>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-8) var(--space-8) var(--space-10)}
+p{margin:0} .ink2{color:var(--ink-secondary)} code{font-family:inherit;font-weight:500;color:var(--ink)}
+.intro{max-width:640px;display:grid;gap:var(--space-2);margin-bottom:var(--space-10)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-10)}
+.tier,.side{display:grid;gap:var(--space-2);align-content:start}
+.num{font-size:30px;line-height:36px;color:var(--ink-tertiary)}
+.phone{margin-top:var(--space-4);width:260px;padding:var(--space-6) var(--space-5);box-sizing:border-box;border-radius:var(--radius-xl);outline:1px dashed var(--border-default);outline-offset:-1px;min-height:330px}
+.hd{display:block;height:12px;border-radius:var(--radius-full);background:var(--ink)}
+.r{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0}
+.av{width:32px;height:32px;border-radius:var(--radius-full);background:var(--surface-secondary);flex:none}
+.tx{flex:1;display:grid;gap:var(--space-1)}
+.bar{display:block;height:8px;border-radius:var(--radius-full);background:var(--ink);opacity:.75}
+.bar.lt{background:var(--ink-tertiary);opacity:.45;height:6px}
+.gap{position:relative;display:flex;align-items:center;justify-content:flex-end}
+.g16{height:16px} .g40{height:40px}
+.gap::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:4px;border:1px solid var(--accent);border-left:none;box-sizing:border-box;opacity:.7}
+.gap span{position:absolute;left:-40px;font-size:11px;line-height:14px;color:var(--accent-ink);font-weight:500;width:24px;text-align:right}
+.blk{background:var(--surface-secondary);border-radius:var(--radius-lg);padding:var(--space-2) var(--space-4)}
+.split{height:1px;background:var(--border-subtle);margin:0}
+.dense hr{border:0;height:1px;background:var(--border-subtle);margin:0 0 0 44px}
+.dense hr:last-child{display:none}
+.dense .r{padding:var(--space-3) 0}
+.cmp{margin-top:var(--space-12);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-10)}
+.tag{justify-self:start;padding:var(--space-1) var(--space-2);border-radius:var(--radius-full)}
+.avoid{background:var(--danger-subtle);color:var(--danger)} .prefer{background:var(--success-subtle);color:var(--success)}
+.boxed{border:1px solid var(--border-default);border-radius:var(--radius-lg);padding:var(--space-3);margin-bottom:var(--space-2);box-shadow:var(--elevation-1)}
+.boxed .hd{margin-bottom:var(--space-1)}
+.sp16{height:16px} .sp40{height:40px}
+</style>

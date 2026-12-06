@@ -1,0 +1,20 @@
+<!-- @dsCard group="Content" height=270 width=440 -->
+<div id="root"></div>
+<script>
+const { QuickAction } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("div", { className: "qa" }, /* @__PURE__ */ React.createElement(QuickAction, { icon: "play-circle", label: "Live classes", badge: "2" }), /* @__PURE__ */ React.createElement(QuickAction, { icon: "exam", label: "Practice tests" }), /* @__PURE__ */ React.createElement(QuickAction, { icon: "notebook", label: "Study notes" }), /* @__PURE__ */ React.createElement(QuickAction, { icon: "currency-inr", label: "Pay fees" })), /* @__PURE__ */ React.createElement("div", { className: "qa" }, /* @__PURE__ */ React.createElement(QuickAction, { icon: "calendar-blank", label: "Timetable" }), /* @__PURE__ */ React.createElement(QuickAction, { icon: "chart-line-up", label: "Reports" }), /* @__PURE__ */ React.createElement(QuickAction, { icon: "certificate", label: "Certificates" }), /* @__PURE__ */ React.createElement(QuickAction, { icon: "question", label: "Help" })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.qa{display:flex;justify-content:space-between;margin-bottom:var(--space-6)}
+.qa:last-child{margin-bottom:0}
+</style>

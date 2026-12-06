@@ -1,0 +1,26 @@
+<!-- @dsCard group="AI" height=440 width=440 subtitle="Empty, typing, streaming, out of questions" -->
+<div id="root"></div>
+<script>
+const { AiComposer } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24, maxWidth: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Empty \u2014 camera and mic"), /* @__PURE__ */ React.createElement(AiComposer, { onPhoto: () => {
+  }, onVoice: () => {
+  }, hint: "3 questions left today" }), /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Typing \u2014 Send appears"), /* @__PURE__ */ React.createElement(AiComposer, { onPhoto: () => {
+  }, onVoice: () => {
+  }, value: "Why is the range maximum at 45\xB0?", onChange: () => {
+  } }), /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "While an answer is streaming \u2014 Stop"), /* @__PURE__ */ React.createElement(AiComposer, { onPhoto: () => {
+  }, busy: true, onStop: () => {
+  } }), /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Out of questions"), /* @__PURE__ */ React.createElement(AiComposer, { onPhoto: () => {
+  }, disabled: true, hint: "You've used today's 10 questions. More tomorrow, or ask a teacher." }));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

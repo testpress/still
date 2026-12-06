@@ -1,0 +1,47 @@
+<!-- @dsCard group="AI" height=760 width=800 subtitle="Thinking, streaming, done, error" -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<div id="root"></div>
+<script>
+const M = ({ tex, d }) => {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const go = () => window.katex ? katex.render(tex, ref.current, { throwOnError: false, displayMode: !!d }) : setTimeout(go, 50);
+    go();
+  }, [tex]);
+  return d ? /* @__PURE__ */ React.createElement("div", { ref }, tex) : /* @__PURE__ */ React.createElement("span", { ref }, tex);
+};
+const { AiAnswer, Button } = window.Still;
+const SRC = [{ kind: "video", title: "Equations of motion", meta: "12:30" }, { kind: "note", title: "Your notes \xB7 Kinematics", meta: "p. 3" }];
+function Done() {
+  return /* @__PURE__ */ React.createElement(
+    AiAnswer,
+    {
+      title: "Why your answer was wrong",
+      sources: SRC,
+      prompts: ["Explain simpler", "Similar question"],
+      footer: /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", icon: "chalkboard-teacher" }, "Ask a teacher")
+    },
+    /* @__PURE__ */ React.createElement("p", null, "You used ", /* @__PURE__ */ React.createElement(M, { tex: "s = at" }), ". That treats the speed as if it were already ", /* @__PURE__ */ React.createElement(M, { tex: "2\\,\\text{m/s}" }), " from the start, but the particle starts from rest and speeds up."),
+    /* @__PURE__ */ React.createElement("p", null, "With constant acceleration, use ", /* @__PURE__ */ React.createElement(M, { tex: "s = ut + \\tfrac12 at^2" }), ", which gives ", /* @__PURE__ */ React.createElement("b", null, "25 m"), ".")
+  );
+}
+function Live() {
+  const [st, setSt] = React.useState("streaming");
+  return /* @__PURE__ */ React.createElement(AiAnswer, { title: "Why your answer was wrong", status: st, onStop: () => setSt("stopped") }, /* @__PURE__ */ React.createElement("p", null, "You used ", /* @__PURE__ */ React.createElement(M, { tex: "s = at" }), ". That treats the speed as if it were already"));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "360px 360px", gap: 32, alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Done \u2014 sources, follow-ups, feedback, teacher handoff"), /* @__PURE__ */ React.createElement(Done, null)), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24 } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Thinking \u2014 says what it's doing"), /* @__PURE__ */ React.createElement(AiAnswer, { title: "Why your answer was wrong", status: "thinking", thinkingText: "Reading your answer and Lesson 4\u2026" })), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Streaming \u2014 Stop is always there"), /* @__PURE__ */ React.createElement(Live, null)), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Error \u2014 plain words, one way out"), /* @__PURE__ */ React.createElement(AiAnswer, { title: "Why your answer was wrong", status: "error", onRetry: () => {
+  } }))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>
