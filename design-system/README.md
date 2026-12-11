@@ -378,7 +378,7 @@ Components live in `components/` (React 18, global `window.Still`, styles in `co
 - **Navigation:** `TopBar`, `BottomNav` (phones), `NavRail` (600px and wider), `Tabs` / `TabPanel`, `SegmentedControl`.
 - **Content:** `SectionHeader`, `ListRow` (with `Thumbnail`), `ListRowSkeleton` / `Skeleton`, `QuickAction`, `Card`, `CourseCard`, `ContinueCard`, `CardRow`, `Media`, `Avatar`.
 - **Selection and input:** `Chip`, `Switch`, `Checkbox`, `Radio` / `RadioGroup`, `SearchField`, `SearchBar` / `SearchSuggestions` / `Highlight` / `ChipRow`, `TextField`, `OtpField`, `SelectField`.
-- **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `ResultSummary`, `DateStrip`, `ScheduleRow`.
+- **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `ResultSummary`, `DateStrip`, `ScheduleRow`, `ExamCalculator` (only where the real exam has one — CAT basic, GATE scientific).
 - **Uploads:** `PhotoUpload` — answer sheets and doubt photos; saved on the phone first, never lost.
 - **Batches:** `BatchSwitcher` — only for students in two or more batches.
 - **More content:** `Banners` (Home promos — swipe, no auto-play), `NoticeRow` (the notice board), `Disclosure` (FAQs and sections that open).

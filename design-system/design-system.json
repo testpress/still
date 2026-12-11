@@ -116,7 +116,8 @@
         "text-aa.svg",
         "shield-check.svg",
         "headset.svg",
-        "sun.svg"
+        "sun.svg",
+        "calculator.svg"
       ],
       "files": {
         "arrow-left.svg": {
@@ -494,9 +495,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-11T11:58:53Z",
+    "at": "2026-12-11T13:39:20Z",
     "via": "Cowork",
-    "note": "New: Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout."
+    "note": "New: ExamCalculator (CAT basic, GATE scientific), Mock test template, calculator icon."
   },
   "layout": "files",
   "libraries": [

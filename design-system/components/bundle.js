@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}]} */
 /* still. by Testpress. Icons: Phosphor Icons (MIT). */
 (() => {
   var __defProp = Object.defineProperty;
@@ -9,6 +9,7 @@
 
   // ../ds/project/components/src/icons-data.js
   var ICONS = {
+    "calculator": "M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z",
     "sun": "M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z",
     "headset": "M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z",
     "shield-check": "M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z",
@@ -2204,6 +2205,254 @@
     });
   };
 
+  // ../ds/project/components/src/calculator.jsx
+  var FN = {
+    sin: (x, d) => Math.sin(d ? x * Math.PI / 180 : x),
+    cos: (x, d) => Math.cos(d ? x * Math.PI / 180 : x),
+    tan: (x, d) => Math.tan(d ? x * Math.PI / 180 : x),
+    asin: (x, d) => d ? Math.asin(x) * 180 / Math.PI : Math.asin(x),
+    acos: (x, d) => d ? Math.acos(x) * 180 / Math.PI : Math.acos(x),
+    atan: (x, d) => d ? Math.atan(x) * 180 / Math.PI : Math.atan(x),
+    log: (x) => Math.log10(x),
+    ln: (x) => Math.log(x),
+    sqrt: (x) => Math.sqrt(x),
+    cbrt: (x) => Math.cbrt(x),
+    abs: (x) => Math.abs(x)
+  };
+  function fact(n) {
+    if (n < 0 || !Number.isInteger(n) || n > 170) return NaN;
+    let r = 1;
+    for (let i = 2; i <= n; i++) r *= i;
+    return r;
+  }
+  function evaluate(src, deg = true) {
+    const s = src.replace(/\s+/g, "");
+    let i = 0;
+    const peek = () => s[i];
+    const eat = (t) => {
+      if (s.startsWith(t, i)) {
+        i += t.length;
+        return true;
+      }
+      return false;
+    };
+    function expr() {
+      let v2 = term();
+      for (; ; ) {
+        if (eat("+")) v2 += term();
+        else if (eat("-")) v2 -= term();
+        else return v2;
+      }
+    }
+    function term() {
+      let v2 = unary();
+      for (; ; ) {
+        if (eat("*")) v2 *= unary();
+        else if (eat("/")) v2 /= unary();
+        else if (eat("mod")) v2 %= unary();
+        else return v2;
+      }
+    }
+    function unary() {
+      if (eat("-")) return -unary();
+      if (eat("+")) return unary();
+      return power();
+    }
+    function power() {
+      const b = post();
+      if (eat("^")) return Math.pow(b, unary());
+      return b;
+    }
+    function post() {
+      let v2 = prim();
+      while (eat("!")) v2 = fact(v2);
+      return v2;
+    }
+    function prim() {
+      if (eat("(")) {
+        const v2 = expr();
+        eat(")");
+        return v2;
+      }
+      if (eat("pi")) return Math.PI;
+      for (const f of Object.keys(FN).sort((a, b) => b.length - a.length)) if (s.startsWith(f + "(", i)) {
+        i += f.length + 1;
+        const v2 = expr();
+        eat(")");
+        return FN[f](v2, deg);
+      }
+      if (eat("e")) return Math.E;
+      const m = /^\d*\.?\d+(?:E[+-]?\d+)?|^\d+\./.exec(s.slice(i));
+      if (m) {
+        i += m[0].length;
+        return parseFloat(m[0]);
+      }
+      throw new Error("syntax");
+    }
+    const v = expr();
+    if (i < s.length) throw new Error("syntax");
+    return v;
+  }
+  function fmtCalc(v) {
+    if (!Number.isFinite(v)) return "Math error";
+    if (Math.abs(v) < 1e-12) return "0";
+    const a = Math.abs(v);
+    if (a >= 1e15 || a < 1e-9) return v.toExponential(9).replace(/\.?0+e/, "e");
+    return String(parseFloat(v.toPrecision(14)));
+  }
+  function useBasic() {
+    const [st, set] = React.useState({ cur: "0", acc: null, op: null, wait: false, mem: 0, line: "" });
+    const ap = (a, op, b) => op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : a / b;
+    const sym = { "+": "+", "-": "\u2212", "*": "\xD7", "/": "\xF7" };
+    const press = (k) => set((s) => {
+      const n = parseFloat(s.cur);
+      if (s.cur === "Math error" && k !== "C") return s;
+      if (/^\d$/.test(k)) return s.wait || s.cur === "0" ? { ...s, cur: k, wait: false } : s.cur.replace(/[-.]/g, "").length >= 15 ? s : { ...s, cur: s.cur + k };
+      if (k === ".") return s.wait ? { ...s, cur: "0.", wait: false } : s.cur.includes(".") ? s : { ...s, cur: s.cur + "." };
+      if (k === "back") return s.wait ? s : { ...s, cur: s.cur.length > 1 && !(s.cur.length === 2 && s.cur[0] === "-") ? s.cur.slice(0, -1) : "0" };
+      if (k === "C") return { ...s, cur: "0", acc: null, op: null, wait: false, line: "" };
+      if (k === "neg") return { ...s, cur: s.cur === "0" ? "0" : s.cur.startsWith("-") ? s.cur.slice(1) : "-" + s.cur };
+      if (k === "sqrt") return { ...s, cur: fmtCalc(Math.sqrt(n)), wait: true };
+      if (k === "inv") return { ...s, cur: fmtCalc(1 / n), wait: true };
+      if (k === "%") return { ...s, cur: fmtCalc(s.acc != null ? s.acc * n / 100 : n / 100), wait: true };
+      if (k in sym) {
+        const acc = s.acc != null && s.op && !s.wait ? ap(s.acc, s.op, n) : s.acc != null && s.wait ? s.acc : n;
+        return { ...s, acc, op: k, wait: true, cur: fmtCalc(acc), line: `${fmtCalc(acc)} ${sym[k]}` };
+      }
+      if (k === "=") {
+        if (!s.op) return { ...s, wait: true };
+        const r = ap(s.acc, s.op, n);
+        return { ...s, cur: fmtCalc(r), acc: null, op: null, wait: true, line: `${fmtCalc(s.acc)} ${sym[s.op]} ${fmtCalc(n)} =` };
+      }
+      if (k === "MC") return { ...s, mem: 0 };
+      if (k === "MR") return { ...s, cur: fmtCalc(s.mem), wait: true };
+      if (k === "MS") return { ...s, mem: n, wait: true };
+      if (k === "M+") return { ...s, mem: s.mem + n, wait: true };
+      if (k === "M-") return { ...s, mem: s.mem - n, wait: true };
+      return s;
+    });
+    return { value: st.cur, line: st.line, mem: st.mem !== 0, press };
+  }
+  var SCI_IN = {
+    sin: ["sin(", "sin("],
+    cos: ["cos(", "cos("],
+    tan: ["tan(", "tan("],
+    asin: ["asin(", "sin\u207B\xB9("],
+    acos: ["acos(", "cos\u207B\xB9("],
+    atan: ["atan(", "tan\u207B\xB9("],
+    log: ["log(", "log("],
+    ln: ["ln(", "ln("],
+    ten: ["10^(", "10^("],
+    exp: ["e^(", "e^("],
+    sq: ["^2", "\xB2"],
+    pow: ["^", "^"],
+    sqrt: ["sqrt(", "\u221A("],
+    cbrt: ["cbrt(", "\u221B("],
+    fact: ["!", "!"],
+    "(": ["(", "("],
+    ")": [")", ")"],
+    pi: ["pi", "\u03C0"],
+    e: ["e", "e"],
+    mod: ["mod", " mod "],
+    inv: ["^(-1)", "\u207B\xB9"],
+    "+": ["+", " + "],
+    "-": ["-", " \u2212 "],
+    "*": ["*", " \xD7 "],
+    "/": ["/", " \xF7 "],
+    ".": [".", "."]
+  };
+  function useScientific() {
+    const [st, set] = React.useState({ toks: [], result: "0", done: false, deg: true, mem: 0, line: "" });
+    const value = (s) => {
+      try {
+        const open = s.toks.filter((t) => t[0].endsWith("(")).length - s.toks.filter((t) => t[0] === ")").length;
+        return evaluate(s.toks.map((t) => t[0]).join("") + ")".repeat(Math.max(0, open)), s.deg);
+      } catch (e) {
+        return NaN;
+      }
+    };
+    const press = (k) => set((s) => {
+      if (k === "deg" || k === "rad") return { ...s, deg: k === "deg" };
+      if (k === "C") return { ...s, toks: [], result: "0", done: false, line: "" };
+      if (k === "back") return s.done ? s : { ...s, toks: s.toks.slice(0, -1) };
+      if (k === "MC") return { ...s, mem: 0 };
+      const cur = s.done ? parseFloat(s.result) : value(s);
+      if (k === "MS" || k === "M+" || k === "M-") {
+        if (!Number.isFinite(cur)) return s;
+        return { ...s, mem: k === "MS" ? cur : k === "M+" ? s.mem + cur : s.mem - cur };
+      }
+      if (k === "MR") {
+        const t2 = [fmtCalc(s.mem).replace("e", "E"), fmtCalc(s.mem)];
+        return s.done ? { ...s, toks: [t2], done: false, line: "" } : { ...s, toks: [...s.toks, t2] };
+      }
+      if (k === "=") {
+        const v = value(s);
+        const shown = s.toks.map((t2) => t2[1]).join("");
+        return { ...s, result: fmtCalc(v), done: true, line: shown ? `${shown} =` : "" };
+      }
+      if (k === "neg") {
+        if (!s.toks.length) return { ...s, toks: [["-", "\u2212"]] };
+        return { ...s, toks: [["-(", "\u2212("], ...s.toks, [")", ")"]] };
+      }
+      const isDigit = /^\d$/.test(k);
+      const t = isDigit ? [k, k] : SCI_IN[k];
+      if (!t) return s;
+      const continues = ["+", "-", "*", "/", "mod", "pow", "sq", "fact", "inv"].includes(k);
+      if (s.done) {
+        const ans = s.result === "Math error" ? [] : [[s.result.replace("e", "E"), s.result]];
+        return { ...s, toks: continues ? [...ans, t] : [t], done: false, line: "" };
+      }
+      return { ...s, toks: [...s.toks, t] };
+    });
+    const expr = st.toks.map((t) => t[1]).join("");
+    return { value: st.done ? st.result : expr || "0", line: st.done ? st.line : "", mem: st.mem !== 0, deg: st.deg, press, typing: !st.done && !!expr };
+  }
+  var BASIC = [
+    [["MC", "MC", "Clear memory"], ["MR", "MR", "Recall memory"], ["MS", "MS", "Store in memory"], ["M+", "M+", "Add to memory"], ["M-", "M\u2212", "Subtract from memory"]],
+    [["back", "\u2190", "Backspace", 2], ["C", "C", "Clear"], ["neg", "\xB1", "Change sign"], ["sqrt", "\u221A", "Square root"]],
+    [["7"], ["8"], ["9"], ["/", "\xF7", "Divide"], ["%", "%", "Percent"]],
+    [["4"], ["5"], ["6"], ["*", "\xD7", "Multiply"], ["inv", "1/x", "Reciprocal"]],
+    [["1"], ["2"], ["3"], ["-", "\u2212", "Minus"], ["=", "=", "Equals", 1, 2]],
+    [["0", "0", "0", 2], [".", ".", "Point"], ["+", "+", "Plus"]]
+  ];
+  var SCI = [
+    [["MC", "MC", "Clear memory"], ["MR", "MR", "Recall memory"], ["MS", "MS", "Store in memory"], ["M+", "M+", "Add to memory"], ["M-", "M\u2212", "Subtract from memory"]],
+    [["sin", "sin", "Sine"], ["cos", "cos", "Cosine"], ["tan", "tan", "Tangent"], ["log", "log", "Log base 10"], ["ln", "ln", "Natural log"]],
+    [["asin", "sin\u207B\xB9", "Inverse sine"], ["acos", "cos\u207B\xB9", "Inverse cosine"], ["atan", "tan\u207B\xB9", "Inverse tangent"], ["ten", "10\u02E3", "10 to the power"], ["exp", "e\u02E3", "e to the power"]],
+    [["sq", "x\xB2", "Square"], ["pow", "x\u02B8", "Power"], ["sqrt", "\u221A", "Square root"], ["cbrt", "\u221B", "Cube root"], ["fact", "n!", "Factorial"]],
+    [["(", "(", "Open bracket"], [")", ")", "Close bracket"], ["pi", "\u03C0", "Pi"], ["e", "e", "e"], ["mod", "mod", "Remainder"]],
+    [["7"], ["8"], ["9"], ["back", "\u2190", "Backspace"], ["C", "C", "Clear"]],
+    [["4"], ["5"], ["6"], ["/", "\xF7", "Divide"], ["*", "\xD7", "Multiply"]],
+    [["1"], ["2"], ["3"], ["-", "\u2212", "Minus"], ["+", "+", "Plus"]],
+    [["0"], [".", ".", "Point"], ["neg", "\xB1", "Change sign"], ["inv", "1/x", "Reciprocal"], ["=", "=", "Equals"]]
+  ];
+  var KEYMAP = { Enter: "=", "=": "=", Backspace: "back", Escape: "C", Delete: "C", "+": "+", "-": "-", "*": "*", x: "*", "/": "/", ".": ".", "%": "%", "(": "(", ")": ")", "^": "pow", "!": "fact" };
+  function ExamCalculator({ kind = "basic", onClose, title = "Calculator", className }) {
+    const basic = useBasic();
+    const sci = useScientific();
+    const c = kind === "scientific" ? sci : basic;
+    const rows = kind === "scientific" ? SCI : BASIC;
+    const onKey = (e) => {
+      const k = /^\d$/.test(e.key) ? e.key : KEYMAP[e.key];
+      if (k && (kind === "scientific" || !["(", ")", "pow", "fact"].includes(k))) {
+        e.preventDefault();
+        c.press(k);
+      }
+    };
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-calc", `st-calc--${kind}`, className), role: "group", "aria-label": title, tabIndex: -1, onKeyDown: onKey }, onClose || kind === "scientific" ? /* @__PURE__ */ React.createElement("div", { className: "st-calc__head" }, kind === "scientific" ? /* @__PURE__ */ React.createElement("div", { className: "st-calc__angle", role: "radiogroup", "aria-label": "Angle unit" }, ["deg", "rad"].map((u) => /* @__PURE__ */ React.createElement("button", { key: u, type: "button", role: "radio", "aria-checked": u === "deg" === sci.deg, className: cx("label-s", u === "deg" === sci.deg && "is-on"), onClick: () => sci.press(u) }, u === "deg" ? "Deg" : "Rad"))) : /* @__PURE__ */ React.createElement("span", { className: "label" }, title), onClose ? /* @__PURE__ */ React.createElement(IconButton, { icon: "x", label: "Close calculator", onClick: onClose }) : null) : null, /* @__PURE__ */ React.createElement("div", { className: "st-calc__display", "aria-live": "polite" }, /* @__PURE__ */ React.createElement("span", { className: "st-calc__line body-s" }, c.mem ? /* @__PURE__ */ React.createElement("b", { className: "st-calc__m", title: "Memory holds a number" }, "M") : null, /* @__PURE__ */ React.createElement("span", null, c.line)), /* @__PURE__ */ React.createElement("output", { className: cx("st-calc__value", c.typing ? "title-s" : "title-l", c.value === "Math error" && "is-error") }, c.value)), /* @__PURE__ */ React.createElement("div", { className: "st-calc__keys" }, rows.flat().map(([k, label = k, aria, cs = 1, rs = 1]) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: k,
+        type: "button",
+        "aria-label": aria || label,
+        onClick: () => c.press(k),
+        className: cx("st-calc__key", /^\d$/.test(k) || k === "." ? "is-num title-s" : k === "=" ? "is-eq title-m" : /^M/.test(k) ? "is-mem label-s" : "is-fn label-l"),
+        style: cs > 1 || rs > 1 ? { gridColumn: `span ${cs}`, gridRow: `span ${rs}` } : void 0
+      },
+      label
+    ))));
+  }
+
   // ../ds/project/components/src/more.jsx
   function Banners({ items = [], ratio = "video", label = "Offers", className }) {
     const track = React.useRef(null);
@@ -2783,7 +3032,7 @@
   }
 
   // ../ds/project/components/src/index.jsx
-  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, useScrolled, theme: theme_exports };
+  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, useScrolled, theme: theme_exports };
   if (typeof document !== "undefined") document.addEventListener("touchstart", () => {
   }, { passive: true });
 })();

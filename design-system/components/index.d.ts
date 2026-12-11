@@ -749,3 +749,6 @@ export interface DateFieldProps { label?: string; type?: 'date' | 'time'; value?
 export declare const DateField: React.FC<DateFieldProps>;
 export interface CalloutProps { tone?: 'info' | 'success' | 'warning' | 'danger'; title?: string; children?: React.ReactNode; action?: string; onAction?: () => void; onClose?: () => void; className?: string; }
 export declare const Callout: React.FC<CalloutProps>;
+
+export interface ExamCalculatorProps { kind?: 'basic' | 'scientific'; onClose?: () => void; title?: string; className?: string; }
+export declare const ExamCalculator: React.FC<ExamCalculatorProps>;
