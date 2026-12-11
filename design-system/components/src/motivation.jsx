@@ -1,6 +1,8 @@
 import { cx } from './util.js';
 import { Icon } from './Icon.jsx';
 import { Avatar } from './content.jsx';
+import { Button } from './actions.jsx';
+import { PatternSurface } from './patterns.jsx';
 
 const n = (v) => (typeof v === 'number' ? v.toLocaleString('en-IN') : v);
 
@@ -88,6 +90,49 @@ export function Streak({ days = 0, best, week = [], todayDone, goal = 'Watch a l
         })}
       </ol>
       {atRisk ? <p className="body-s st-streak__goal">{goal}</p> : null}
+    </div>
+  );
+}
+
+/* ───────────────────────────── Onboarding ───────────────────────────── */
+
+/**
+ * First-launch slides: what this app does for you, in three screens at most. Skip is always there.
+ * Art is the institute's own pattern with one icon — no illustrations, no stock people.
+ * `slides`: [{ title, body, icon, pattern }].
+ */
+export function Onboarding({ slides = [], onDone, onSkip, start = 0, className }) {
+  const list = slides.slice(0, 3);
+  const track = React.useRef(null);
+  const [i, setI] = React.useState(start);
+  React.useLayoutEffect(() => { const el = track.current; if (el && start) el.scrollLeft = start * el.clientWidth; }, []);
+  const onScroll = () => { const el = track.current; if (el) setI(Math.round(el.scrollLeft / el.clientWidth)); };
+  const go = (n) => { const el = track.current; if (el) el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' }); setI(n); };
+  const last = i >= list.length - 1;
+  return (
+    <div className={cx('st-onb', className)} aria-roledescription="carousel" aria-label="Welcome">
+      <div className="st-onb__top">
+        {!last && onSkip ? <Button variant="text" size="md" onClick={onSkip}>Skip</Button> : null}
+      </div>
+      <div ref={track} className="st-onb__track" onScroll={onScroll}>
+        {list.map((s, n) => (
+          <section key={n} className="st-onb__slide" aria-roledescription="slide" aria-label={`${n + 1} of ${list.length}`} aria-hidden={n !== i}>
+            <PatternSurface pattern={s.pattern || 'study'} tone="soft" fade="center" className="st-onb__art">
+              {s.icon ? <span className="st-onb__icon"><Icon name={s.icon} size={40} /></span> : null}
+            </PatternSurface>
+            <div className="st-onb__text">
+              <h2 className="headline st-onb__title">{s.title}</h2>
+              {s.body ? <p className="body-l st-onb__body">{s.body}</p> : null}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div className="st-onb__foot">
+        <div className="st-banners__dots st-onb__dots">
+          {list.map((_, n) => <button key={n} type="button" className={cx('st-banners__dot', n === i && 'is-on')} aria-label={`Show ${n + 1} of ${list.length}`} aria-current={n === i ? 'true' : undefined} onClick={() => go(n)} />)}
+        </div>
+        <Button fullWidth onClick={() => (last ? onDone && onDone() : go(i + 1))}>{last ? 'Get started' : 'Next'}</Button>
+      </div>
     </div>
   );
 }
