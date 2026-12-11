@@ -1,0 +1,23 @@
+<!-- @dsCard group="Content" height=420 width=440 subtitle="FAQs and sections that open" -->
+<div id="root"></div>
+<script>
+const { Disclosure } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "title-m", style: { margin: "0 0 4px" } }, "Questions"), /* @__PURE__ */ React.createElement(Disclosure, { title: "Can I watch classes offline?", defaultOpen: true }, /* @__PURE__ */ React.createElement("p", null, "Yes. Download any lesson on Wi-Fi and watch it without internet for as long as your course is active.")), /* @__PURE__ */ React.createElement(Disclosure, { title: "What if I miss a live class?" }, /* @__PURE__ */ React.createElement("p", null, "The recording is ready within 2 hours, in the same chapter.")), /* @__PURE__ */ React.createElement(Disclosure, { title: "How many devices can I use?", subtitle: "Phone, tablet and computer" }, /* @__PURE__ */ React.createElement("p", null, "Two at a time. Sign out of an old phone from You \u2192 Devices.")), /* @__PURE__ */ React.createElement(Disclosure, { title: "Is there a refund?" }, /* @__PURE__ */ React.createElement("p", null, "Within 7 days of buying, if you have watched less than 10% of the course."))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>

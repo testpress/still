@@ -1,0 +1,27 @@
+<!-- @dsCard group="Inputs" height=420 width=440 subtitle="Date and time with the phone’s own picker" -->
+<div id="root"></div>
+<script>
+const { DateField } = window.Still;
+function Demo() {
+  const [d, setD] = React.useState("2027-05-02");
+  const [t, setT] = React.useState("16:30");
+  const [e, setE] = React.useState("");
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 340, gap: 20 } }, /* @__PURE__ */ React.createElement(DateField, { label: "Exam date", value: d, onChange: setD, min: "2026-12-11", helper: "We\u2019ll plan your revision backwards from this day." }), /* @__PURE__ */ React.createElement(DateField, { label: "Remind me at", type: "time", value: t, onChange: setT }), /* @__PURE__ */ React.createElement(DateField, { label: "Date of birth", value: e, onChange: setE, max: "2012-12-31" }), /* @__PURE__ */ React.createElement(DateField, { label: "Reschedule to", value: "2026-12-07", onChange: () => {
+  }, error: "Choose a day from today onwards." })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>

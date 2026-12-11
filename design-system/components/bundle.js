@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}]} */
 /* still. by Testpress. Icons: Phosphor Icons (MIT). */
 (() => {
   var __defProp = Object.defineProperty;
@@ -2204,6 +2204,136 @@
     });
   };
 
+  // ../ds/project/components/src/more.jsx
+  function Banners({ items = [], ratio = "video", label = "Offers", className }) {
+    const track = React.useRef(null);
+    const [i, setI] = React.useState(0);
+    const list = items.slice(0, 5);
+    if (!list.length) return null;
+    const onScroll = () => {
+      const el = track.current;
+      if (!el) return;
+      const w = el.firstChild ? el.firstChild.getBoundingClientRect().width : el.clientWidth;
+      setI(Math.max(0, Math.min(list.length - 1, Math.round(el.scrollLeft / (w + 12)))));
+    };
+    const go = (n) => {
+      const el = track.current;
+      if (el && el.children[n]) el.children[n].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+    };
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-banners", list.length === 1 && "is-single", className), "aria-roledescription": "carousel", "aria-label": label }, /* @__PURE__ */ React.createElement("div", { ref: track, className: "st-banners__track", onScroll }, list.map((b, n) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: n,
+        type: "button",
+        className: cx("st-banner", `st-banner--${ratio}`),
+        onClick: b.onClick,
+        "aria-roledescription": "slide",
+        "aria-label": `${n + 1} of ${list.length}: ${b.alt}`
+      },
+      b.src ? /* @__PURE__ */ React.createElement("img", { src: b.src, alt: "" }) : null
+    ))), list.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "st-banners__dots" }, list.map((_, n) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: n,
+        type: "button",
+        className: cx("st-banners__dot", n === i && "is-on"),
+        "aria-label": `Show ${n + 1} of ${list.length}`,
+        "aria-current": n === i ? "true" : void 0,
+        onClick: () => go(n)
+      }
+    ))) : null);
+  }
+  function NoticeRow({ title, body, from, time, attachments = 0, pinned, unread, onClick, className }) {
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-row st-notice", unread && "is-unread", className) }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-row__hit", onClick }, /* @__PURE__ */ React.createElement("span", { className: "st-row__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: "bell-simple", size: 22 })), /* @__PURE__ */ React.createElement("span", { className: "st-notice__text" }, pinned ? /* @__PURE__ */ React.createElement("span", { className: "st-notice__pin label-s" }, /* @__PURE__ */ React.createElement(Icon, { name: "push-pin", size: 14 }), "Pinned") : null, /* @__PURE__ */ React.createElement("span", { className: "st-notice__title body-l" }, title), body ? /* @__PURE__ */ React.createElement("span", { className: "st-notice__body body" }, body) : null, /* @__PURE__ */ React.createElement("span", { className: "st-notice__meta body-s" }, [from, time].filter(Boolean).join(" \xB7 "), attachments ? /* @__PURE__ */ React.createElement("span", { className: "st-notice__att" }, /* @__PURE__ */ React.createElement(Icon, { name: "paperclip", size: 14 }), attachments, /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, " attachment", attachments > 1 ? "s" : "")) : null)), unread ? /* @__PURE__ */ React.createElement("span", { className: "st-notif__dot", "aria-label": "Unread" }) : null));
+  }
+  function Disclosure({ title, subtitle, defaultOpen = false, open: o, onToggle, divider = true, children, className }) {
+    const [own, setOwn] = React.useState(defaultOpen);
+    const open = o != null ? o : own;
+    const id = React.useId();
+    const toggle = () => {
+      if (o === void 0) setOwn(!open);
+      if (onToggle) onToggle(!open);
+    };
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-disc", open && "is-open", divider && "st-disc--divider", className) }, /* @__PURE__ */ React.createElement("h3", { className: "st-disc__h" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-disc__head", "aria-expanded": open, "aria-controls": id, onClick: toggle }, /* @__PURE__ */ React.createElement("span", { className: "st-disc__text" }, /* @__PURE__ */ React.createElement("span", { className: "item" }, title), subtitle ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-disc__sub" }, subtitle) : null), /* @__PURE__ */ React.createElement(Icon, { name: "caret-down", size: 20, className: "st-disc__caret" }))), /* @__PURE__ */ React.createElement("div", { id, className: "st-disc__body body", hidden: !open }, children));
+  }
+  var WORDS = ["Poor", "Not good", "Okay", "Good", "Excellent"];
+  var LOW = ["Audio", "Video", "Too fast", "Too slow", "Hard to follow", "Started late"];
+  var HIGH = ["Clear explanation", "Good examples", "Answered doubts", "Right pace"];
+  function RatingPrompt({ question = "How was today\u2019s class?", subject, value: v, onChange, reasons, onSubmit, onSkip, done, doneNote, className }) {
+    const [own, setOwn] = React.useState(0);
+    const value = v != null ? v : own;
+    const [picked, setPicked] = React.useState([]);
+    const [note, setNote] = React.useState("");
+    const set = (n) => {
+      if (v === void 0) setOwn(n);
+      setPicked([]);
+      if (onChange) onChange(n);
+    };
+    const opts = reasons || (value && value <= 3 ? LOW : HIGH);
+    if (done) {
+      return /* @__PURE__ */ React.createElement("div", { className: cx("st-rate is-done", className), role: "status" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 28 }), /* @__PURE__ */ React.createElement("p", { className: "title-s" }, "Thanks \u2014 your teacher will see this"), doneNote ? /* @__PURE__ */ React.createElement("p", { className: "body" }, doneNote) : null);
+    }
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-rate", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-rate__q" }, /* @__PURE__ */ React.createElement("p", { className: "title-s" }, question), subject ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-rate__sub" }, subject) : null), /* @__PURE__ */ React.createElement("div", { className: "st-rate__stars", role: "radiogroup", "aria-label": question }, WORDS.map((w, n) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: w,
+        type: "button",
+        role: "radio",
+        "aria-checked": value === n + 1,
+        "aria-label": `${n + 1} \u2014 ${w}`,
+        className: cx("st-rate__star", n < value && "is-on"),
+        onClick: () => set(n + 1)
+      },
+      /* @__PURE__ */ React.createElement(Icon, { name: "star", weight: n < value ? "fill" : "regular", size: 36 })
+    ))), /* @__PURE__ */ React.createElement("p", { className: "label st-rate__word", "aria-live": "polite" }, value ? WORDS[value - 1] : "Tap a star"), value ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "st-rate__reasons" }, /* @__PURE__ */ React.createElement("p", { className: "body-s st-rate__sub" }, value <= 3 ? "What went wrong?" : "What went well?", " ", /* @__PURE__ */ React.createElement("span", null, "(optional)")), /* @__PURE__ */ React.createElement("div", { className: "st-rate__chips" }, opts.map((r) => /* @__PURE__ */ React.createElement(Chip, { key: r, selected: picked.includes(r), onClick: () => setPicked(picked.includes(r) ? picked.filter((x) => x !== r) : [...picked, r]) }, r)))), /* @__PURE__ */ React.createElement(TextField, { multiline: true, rows: 2, maxLength: 300, placeholder: "Anything else? (optional)", value: note, onChange: setNote })) : null, /* @__PURE__ */ React.createElement("div", { className: "st-rate__actions" }, onSkip ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", onClick: onSkip }, "Not now") : null, /* @__PURE__ */ React.createElement(Button, { variant: "primary", size: "md", disabled: !value, onClick: () => onSubmit && onSubmit({ rating: value, reasons: picked, comment: note }) }, "Send")));
+  }
+  var pad = (n) => String(n).padStart(2, "0");
+  function show(type, v) {
+    if (!v) return "";
+    if (type === "time") {
+      const [h, m] = v.split(":").map(Number);
+      return `${(h + 11) % 12 + 1}:${pad(m)} ${h < 12 ? "AM" : "PM"}`;
+    }
+    const [y, mo, d] = v.split("-").map(Number);
+    const dt = new Date(y, mo - 1, d);
+    return `${dt.toLocaleDateString("en-IN", { weekday: "short" })}, ${d} ${dt.toLocaleDateString("en-IN", { month: "short" })} ${y}`;
+  }
+  function DateField({ label, type = "date", value = "", onChange, min, max, placeholder, helper, error, disabled, className }) {
+    const id = React.useId();
+    const ref = React.useRef(null);
+    const help = error || helper;
+    const open = () => {
+      const el = ref.current;
+      if (!el || disabled) return;
+      try {
+        el.showPicker();
+      } catch (e) {
+        el.focus();
+        el.click();
+      }
+    };
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-field st-select st-datefield", error && "is-error", disabled && "is-disabled", className) }, label ? /* @__PURE__ */ React.createElement("label", { htmlFor: id, className: "st-field__label caption" }, label) : null, /* @__PURE__ */ React.createElement("div", { className: "st-field__box st-select__box", onClick: open }, /* @__PURE__ */ React.createElement(Icon, { name: type === "time" ? "clock" : "calendar-blank", size: 20 }), /* @__PURE__ */ React.createElement("span", { className: cx("st-select__value body-l", !value && "is-placeholder"), "aria-hidden": "true" }, value ? show(type, value) : placeholder || (type === "time" ? "Choose a time" : "Choose a date")), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        ref,
+        id,
+        type,
+        className: "st-datefield__native",
+        value,
+        min,
+        max,
+        disabled,
+        "aria-invalid": !!error || void 0,
+        "aria-describedby": help ? id + "-help" : void 0,
+        onChange: (e) => onChange && onChange(e.target.value)
+      }
+    )), help ? /* @__PURE__ */ React.createElement("p", { id: id + "-help", className: "st-field__help body-s" }, error ? /* @__PURE__ */ React.createElement(Icon, { name: "warning-circle", size: 16 }) : null, help) : null);
+  }
+  var TONE = { info: "info", success: "check-circle", warning: "warning-circle", danger: "x-circle" };
+  function Callout({ tone = "info", title, children, action, onAction, onClose, className }) {
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-callout", `st-callout--${tone}`, className), role: tone === "danger" || tone === "warning" ? "alert" : "status" }, /* @__PURE__ */ React.createElement(Icon, { name: TONE[tone], size: 22, className: "st-callout__icon" }), /* @__PURE__ */ React.createElement("div", { className: "st-callout__text" }, title ? /* @__PURE__ */ React.createElement("p", { className: "label-l st-callout__title" }, title) : null, children ? /* @__PURE__ */ React.createElement("div", { className: "body st-callout__body" }, children) : null, action ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", tone: tone === "danger" ? "danger" : void 0, onClick: onAction, className: "st-callout__action" }, action) : null), onClose ? /* @__PURE__ */ React.createElement(IconButton, { icon: "x", label: "Dismiss", onClick: onClose, className: "st-callout__close" }) : null);
+  }
+
   // ../ds/project/components/src/study.jsx
   function Reader({
     title,
@@ -2653,7 +2783,7 @@
   }
 
   // ../ds/project/components/src/index.jsx
-  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, useScrolled, theme: theme_exports };
+  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, useScrolled, theme: theme_exports };
   if (typeof document !== "undefined") document.addEventListener("touchstart", () => {
   }, { passive: true });
 })();

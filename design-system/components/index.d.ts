@@ -735,3 +735,17 @@ export declare const ScheduleRow: React.FC<ScheduleRowProps>;
 export interface Batch { id: string; name: string; detail?: string; ended?: boolean; }
 export interface BatchSwitcherProps { batches?: Batch[]; value?: string; onChange?: (id: string) => void; defaultOpen?: boolean; inline?: boolean; className?: string; }
 export declare const BatchSwitcher: React.FC<BatchSwitcherProps>;
+
+export interface BannerItem { src: string; alt: string; onClick?: () => void; }
+export interface BannersProps { items?: BannerItem[]; ratio?: 'video' | 'square' | 'cover'; label?: string; className?: string; }
+export declare const Banners: React.FC<BannersProps>;
+export interface NoticeRowProps { title: string; body?: string; from?: string; time?: string; attachments?: number; pinned?: boolean; unread?: boolean; onClick?: () => void; className?: string; }
+export declare const NoticeRow: React.FC<NoticeRowProps>;
+export interface DisclosureProps { title: React.ReactNode; subtitle?: string; defaultOpen?: boolean; open?: boolean; onToggle?: (open: boolean) => void; divider?: boolean; children?: React.ReactNode; className?: string; }
+export declare const Disclosure: React.FC<DisclosureProps>;
+export interface RatingPromptProps { question?: string; subject?: string; value?: number; onChange?: (value: number) => void; reasons?: string[]; onSubmit?: (r: { rating: number; reasons: string[]; comment: string }) => void; onSkip?: () => void; done?: boolean; doneNote?: string; className?: string; }
+export declare const RatingPrompt: React.FC<RatingPromptProps>;
+export interface DateFieldProps { label?: string; type?: 'date' | 'time'; value?: string; onChange?: (value: string) => void; min?: string; max?: string; placeholder?: string; helper?: string; error?: string; disabled?: boolean; className?: string; }
+export declare const DateField: React.FC<DateFieldProps>;
+export interface CalloutProps { tone?: 'info' | 'success' | 'warning' | 'danger'; title?: string; children?: React.ReactNode; action?: string; onAction?: () => void; onClose?: () => void; className?: string; }
+export declare const Callout: React.FC<CalloutProps>;

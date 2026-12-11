@@ -1,0 +1,26 @@
+const { Banners, SectionHeader, ListRow } = window.Still;
+const BANNERS = ["data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%230f3d91%22/%3E%0A%3Ccircle%20cx%3D%22560%22%20cy%3D%22300%22%20r%3D%22170%22%20fill%3D%22%233f7bff%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%2260%22%20r%3D%2290%22%20fill%3D%22%233f7bff%22%20opacity%3D%22.25%22/%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%2280%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%20opacity%3D%22.8%22%3EAPEX%20ACADEMY%20%C2%B7%20NEET%202027%3C/text%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22150%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ETarget%20batch%20%E2%80%94%3C/text%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22204%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3Eadmissions%20open%3C/text%3E%0A%3Crect%20x%3D%2240%22%20y%3D%22250%22%20width%3D%22166%22%20height%3D%2252%22%20rx%3D%2226%22%20fill%3D%22%23ffffff%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%22284%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%230f3d91%22%3EEnrol%20now%3C/text%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23f4ead7%22/%3E%0A%3Ccircle%20cx%3D%22560%22%20cy%3D%22300%22%20r%3D%22170%22%20fill%3D%22%23e3a33b%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%2260%22%20r%3D%2290%22%20fill%3D%22%23e3a33b%22%20opacity%3D%22.25%22/%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%2280%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%233b2a12%22%20opacity%3D%22.8%22%3ESCHOLARSHIP%20TEST%20%C2%B7%20SUN%2021%20DEC%3C/text%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22150%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%233b2a12%22%3EUp%20to%2090%25%20off%3C/text%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22204%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%233b2a12%22%3Eyour%20course%20fee%3C/text%3E%0A%3Crect%20x%3D%2240%22%20y%3D%22250%22%20width%3D%22222%22%20height%3D%2252%22%20rx%3D%2226%22%20fill%3D%22%233b2a12%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%22284%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23f4ead7%22%3ERegister%20free%3C/text%3E%3C/svg%3E", "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22360%22%3E%3Crect%20width%3D%22640%22%20height%3D%22360%22%20fill%3D%22%23123b2f%22/%3E%0A%3Ccircle%20cx%3D%22560%22%20cy%3D%22300%22%20r%3D%22170%22%20fill%3D%22%232f9e6f%22%20opacity%3D%22.35%22/%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%2260%22%20r%3D%2290%22%20fill%3D%22%232f9e6f%22%20opacity%3D%22.25%22/%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%2280%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23e9f7ef%22%20opacity%3D%22.8%22%3ECRASH%20COURSE%20%C2%B7%20STARTS%205%20JAN%3C/text%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22150%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23e9f7ef%22%3E40%20days.%3C/text%3E%0A%3Ctext%20x%3D%2240%22%20y%3D%22204%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2246%22%20font-weight%3D%22800%22%20fill%3D%22%23e9f7ef%22%3EFull%20syllabus.%3C/text%3E%0A%3Crect%20x%3D%2240%22%20y%3D%22250%22%20width%3D%22152%22%20height%3D%2252%22%20rx%3D%2226%22%20fill%3D%22%23e9f7ef%22/%3E%3Ctext%20x%3D%2260%22%20y%3D%22284%22%20font-family%3D%22Helvetica%2CArial%22%20font-size%3D%2222%22%20font-weight%3D%22700%22%20fill%3D%22%23123b2f%22%3ESee%20plan%3C/text%3E%3C/svg%3E"];
+
+function Phone({ items }) {
+  return (
+    <div className="sp-phone" style={{ height: 520 }}>
+      <div className="sp-pad" style={{ display: 'grid', gap: 20 }}>
+        <span className="headline">Home</span>
+        <Banners items={items} />
+        <div><SectionHeader title="Continue" />
+          <ListRow leadingIcon="play-circle" title="Rotational motion — part 3" subtitle="18 min left" onClick={() => {}} /></div>
+      </div>
+    </div>
+  );
+}
+function Demo() {
+  return (
+    <div className="sp">
+      <div className="sp-col"><p className="pv-cap">Three banners — the next one peeks; swipe or tap a dot</p>
+        <Phone items={BANNERS.map((src, i) => ({ src, alt: ['NEET 2027 target batch, admissions open', 'Scholarship test on Sunday 21 December, up to 90% off', 'Crash course starts 5 January'][i], onClick: () => {} }))} /></div>
+      <div className="sp-col"><p className="pv-cap">One banner — full width, no dots</p>
+        <Phone items={[{ src: BANNERS[1], alt: 'Scholarship test on Sunday 21 December, up to 90% off', onClick: () => {} }]} /></div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
