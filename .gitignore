@@ -8,3 +8,4 @@ design-system/fonts/*.woff2
 design-system/fonts/*.woff
 design-system/fonts/*.ttf
 design-system/fonts/*.otf
+__pycache__/

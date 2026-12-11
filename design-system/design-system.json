@@ -414,6 +414,39 @@
           "type": "image/svg+xml"
         }
       }
+    },
+    "Patterns": {
+      "name": "Patterns",
+      "tile": "s",
+      "order": [
+        "study.svg",
+        "science.svg",
+        "maths.svg",
+        "campus.svg",
+        "exam.svg",
+        "doodles.svg",
+        "dots.svg",
+        "grid.svg",
+        "graph.svg",
+        "ruled.svg",
+        "diagonal.svg",
+        "crosshatch.svg",
+        "plus.svg",
+        "math.svg",
+        "rings.svg",
+        "waves.svg",
+        "zigzag.svg",
+        "chevron.svg",
+        "triangles.svg",
+        "hexagons.svg",
+        "diamonds.svg",
+        "bricks.svg",
+        "checks.svg",
+        "bubbles.svg",
+        "confetti.svg",
+        "contours.svg",
+        "orbits.svg"
+      ]
     }
   },
   "blobs": {},
@@ -425,13 +458,14 @@
     "sections": []
   },
   "groups": [
-    "Icons"
+    "Icons",
+    "Patterns"
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-06T17:17:17Z",
+    "at": "2026-12-11T11:04:46Z",
     "via": "Cowork",
-    "note": "Start here: GettingStarted (developer handoff) and Accessibility pages; exports/ with Flutter, Compose and SwiftUI tokens and brand derive CLI; fixed body-m → body across new components."
+    "note": "Patterns: six scene patterns (study, science, maths, campus, exam, doodles) of scattered line drawings, alongside the 21 geometric ones."
   },
   "layout": "files",
   "libraries": [

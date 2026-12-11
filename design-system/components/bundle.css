@@ -1228,3 +1228,30 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-notif:has(> .st-notif__action) .st-row__hit { flex-basis: 100%; }
 .st-notif__action { margin-left: 52px; align-self: flex-start; }
 .st-stats__value.title-l { font-size: 20px; line-height: 26px; }
+
+/* ============ Patterns — texture from the accent, nothing else ============
+   The tile is a mask; the colour is a token. Fades keep text areas clean. */
+.st-pattern { position: relative; isolation: isolate; --pat-ink: var(--accent); --pat-alpha: 0.1; --pat-fade: linear-gradient(#000, #000); }
+.st-pattern::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: var(--pat-ink); opacity: var(--pat-alpha);
+  -webkit-mask-image: var(--pat-mask), var(--pat-fade); mask-image: var(--pat-mask), var(--pat-fade);
+  -webkit-mask-size: var(--pat-size), 100% 100%; mask-size: var(--pat-size), 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.st-pattern--soft { background: var(--surface-accent); color: var(--ink); --pat-alpha: 0.16; }
+.st-pattern--plain { background: var(--surface); color: var(--ink); --pat-alpha: 0.09; }
+.st-pattern--bold { background: var(--accent); color: var(--on-accent); --pat-ink: var(--on-accent); --pat-alpha: 0.16; }
+[data-theme="dark"] .st-pattern--soft, [data-theme="dark"].st-pattern--soft { --pat-alpha: 0.13; }
+[data-theme="dark"] .st-pattern--plain, [data-theme="dark"].st-pattern--plain { --pat-alpha: 0.08; }
+.st-pattern--fade-left { --pat-fade: linear-gradient(to right, transparent 15%, #000 85%); }
+.st-pattern--fade-right { --pat-fade: linear-gradient(to left, transparent 15%, #000 85%); }
+.st-pattern--fade-top { --pat-fade: linear-gradient(to bottom, transparent 10%, #000 90%); }
+.st-pattern--fade-bottom { --pat-fade: linear-gradient(to top, transparent 10%, #000 90%); }
+.st-pattern--fade-center { --pat-fade: radial-gradient(ellipse at center, transparent 25%, #000 80%); }
+.st-pattern--soft .st-avatar { background: var(--surface); box-shadow: 0 0 0 2px var(--surface); }
+/* Scenes are sparse line drawings — a touch more ink so they read at the same weight as the geometric ones */
+.st-pattern--scene.st-pattern--soft { --pat-alpha: 0.24; }
+.st-pattern--scene.st-pattern--plain { --pat-alpha: 0.13; }
+.st-pattern--scene.st-pattern--bold { --pat-alpha: 0.22; }
+[data-theme="dark"] .st-pattern--scene.st-pattern--soft, [data-theme="dark"].st-pattern--scene.st-pattern--soft { --pat-alpha: 0.2; }
+[data-theme="dark"] .st-pattern--scene.st-pattern--plain, [data-theme="dark"].st-pattern--scene.st-pattern--plain { --pat-alpha: 0.11; }

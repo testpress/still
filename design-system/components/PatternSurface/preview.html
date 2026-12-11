@@ -1,0 +1,59 @@
+<!-- @dsCard group="Foundations" height=1980 width=1240 subtitle="27 patterns from the accent — scenes, geometric, tones, fades, in use" -->
+<div id="root"></div>
+<script>
+const { PatternSurface, SegmentedControl, Avatar, ListRow, Icon, theme } = window.Still;
+const BRANDS = [["blue", "Default blue", "#1f5fd1"], ["green", "Green", "#0b7a55"], ["orange", "Orange", "#d9480f"], ["purple", "Purple", "#6a3fb5"]];
+function brandVars(hex) {
+  const mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const t = theme.derive(hex)[mode];
+  const o = {};
+  Object.entries(t).forEach(([k, v]) => {
+    o["--" + k] = v;
+  });
+  return o;
+}
+function Tile({ name }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "pp-tile" }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern: name, tone: "soft", className: "pp-swatch" }), /* @__PURE__ */ React.createElement("span", { className: "label" }, name));
+}
+function Drawer() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pp-drawer" }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern: "study", tone: "soft", fade: "bottom", className: "pp-drawer__head" }, /* @__PURE__ */ React.createElement(Avatar, { name: "Meera Krishnan", size: 56 }), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 2 } }, /* @__PURE__ */ React.createElement("span", { className: "title-m" }, "Meera Krishnan"), /* @__PURE__ */ React.createElement("span", { className: "body ink2" }, "+91 98765 43210"), /* @__PURE__ */ React.createElement("span", { className: "body-s ink2" }, "Apex Academy \xB7 NEET 2027"))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 20px" } }, /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "book-open", title: "My courses", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "download-simple", title: "Downloads", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "receipt", title: "Purchases", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "gear-six", title: "Settings", onClick: () => {
+  } })));
+}
+function Home() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pp-phone" }, /* @__PURE__ */ React.createElement("div", { style: { padding: "20px 20px 16px" } }, /* @__PURE__ */ React.createElement("span", { className: "headline" }, "Home")), /* @__PURE__ */ React.createElement(PatternSurface, { pattern: "graph", tone: "soft", fade: "left", className: "pp-band" }, /* @__PURE__ */ React.createElement("span", { className: "title-l" }, "Know your syllabus"), /* @__PURE__ */ React.createElement("span", { className: "body ink2" }, "Every chapter, mapped to NEET 2027.")), /* @__PURE__ */ React.createElement("div", { style: { padding: "24px 20px 0", display: "grid", gap: 12 } }, /* @__PURE__ */ React.createElement("span", { className: "title-l" }, "Test series"), /* @__PURE__ */ React.createElement(PatternSurface, { pattern: "exam", tone: "bold", fade: "left", scale: 0.7, className: "pp-promo" }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 2, flex: 1 } }, /* @__PURE__ */ React.createElement("span", { className: "label-s", style: { opacity: 0.85 } }, "NEET MAJOR TEST SERIES"), /* @__PURE__ */ React.createElement("span", { className: "title-s" }, "Full-syllabus tests, every Sunday")), /* @__PURE__ */ React.createElement("span", { className: "pp-arrow" }, /* @__PURE__ */ React.createElement(Icon, { name: "arrow-right", size: 20 })))));
+}
+function Demo() {
+  const [b, setB] = React.useState("blue");
+  const hex = BRANDS.find((x) => x[0] === b)[2];
+  return /* @__PURE__ */ React.createElement("div", { className: "pp", style: brandVars(hex) }, /* @__PURE__ */ React.createElement("div", { className: "pp-bar" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { margin: 0 } }, "Institute colour \u2014 every pattern follows it"), /* @__PURE__ */ React.createElement(SegmentedControl, { label: "Brand", value: b, onChange: setB, options: BRANDS.map(([v, l]) => ({ value: v, label: l })) })), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Scenes \u2014 study things, scattered \xB7 tone soft"), /* @__PURE__ */ React.createElement("div", { className: "pp-scenes" }, PatternSurface.scenes.map((n) => /* @__PURE__ */ React.createElement(Tile, { key: n, name: n })))), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Geometric \xB7 tone soft"), /* @__PURE__ */ React.createElement("div", { className: "pp-grid" }, PatternSurface.geometric.map((n) => /* @__PURE__ */ React.createElement(Tile, { key: n, name: n })))), /* @__PURE__ */ React.createElement("section", { className: "pp-row" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Tones \u2014 soft \xB7 plain \xB7 bold"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 12 } }, ["soft", "plain", "bold"].map((t) => /* @__PURE__ */ React.createElement(PatternSurface, { key: t, pattern: "science", tone: t, className: "pp-tone" }, /* @__PURE__ */ React.createElement("span", { className: "label" }, t))))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Fades \u2014 text side stays clean"), /* @__PURE__ */ React.createElement("div", { style: { display: "flex", gap: 12 } }, ["left", "right", "bottom", "center"].map((f) => /* @__PURE__ */ React.createElement(PatternSurface, { key: f, pattern: "dots", tone: "soft", fade: f, className: "pp-tone" }, /* @__PURE__ */ React.createElement("span", { className: "label" }, f)))))), /* @__PURE__ */ React.createElement("section", { className: "pp-row", style: { alignItems: "flex-start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "In use \u2014 drawer header"), /* @__PURE__ */ React.createElement(Drawer, null)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "In use \u2014 section band and promo strip"), /* @__PURE__ */ React.createElement(Home, null))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.pp{display:grid;gap:40px;color:var(--ink)}
+.ink2{color:var(--ink-secondary)}
+.pp-bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:20px 14px}
+.pp-tile{display:grid;gap:8px}
+.pp-swatch{height:104px;border-radius:var(--radius-lg)}
+.pp-row{display:flex;gap:56px;flex-wrap:wrap}
+.pp-tone{width:132px;height:88px;border-radius:var(--radius-lg);display:grid;place-items:end start;padding:12px}
+.pp-drawer{width:320px;height:520px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.1)}
+.pp-drawer__head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:72px 20px 20px}
+.pp-phone{width:360px;height:520px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.1)}
+.pp-band{display:grid;gap:4px;padding:28px 20px}
+.pp-promo{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 20px;border-radius:var(--radius-lg)}
+.pp-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--on-accent);color:var(--accent)}
+.pp-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px}
+.pp-scenes .pp-swatch{height:200px}
+</style>

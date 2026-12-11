@@ -336,6 +336,16 @@ Students learn on shared phones, patchy mobile data and trains. Assume the conne
 - **Retry on its own** when the connection returns.
 - **One blocking screen:** Update required. Everything else has a way back.
 
+## Patterns
+
+When a screen needs a little brand texture — a drawer header, a section band, a promo strip — use a `PatternSurface`, not an illustration.
+
+- **27 patterns, all from the accent:** six *scenes* — scattered line drawings of study things (study, science, maths, campus, exam, doodles) — and 21 geometric ones. Each is a black tile used as a mask; the institute's colour fills it. No new colours, ever.
+- **Three tones:** soft (accent tint), plain (white, faint), bold (accent ground).
+- **Fades keep text clean:** the pattern fades out on the side where text sits.
+- **One pattern per app** is a brand choice; **one patterned surface per screen** is the limit.
+- **Never behind learning content** — questions, solutions, tests, forms, chat or lists stay on plain surface.
+
 ## Imagery
 
 Images are content, not decoration. Course covers, lesson thumbnails and teacher photos — never stock filler or illustration for its own sake.
@@ -361,6 +371,7 @@ Components live in `components/` (React 18, global `window.Still`, styles in `co
 - **Overlays:** `BottomSheet`, `Dialog`, `Menu`, `InfoTip`.
 - **AI:** `AiMark`, `AiAnswer` (with `.Source`, `.Feedback`, `.Thinking`), `ChatMessage`, `AiComposer`, `Transcript`, `KeyMoments`, `InsightCard`, `HintSteps`.
 - **Live and doubts:** `LiveBadge`, `LiveCard`, `LiveChat`, `LivePoll`, `DoubtRow`; `VideoPlayer` has a `live` mode.
+- **Patterns:** `PatternSurface` (27 patterns — 6 scenes, 21 geometric; tones soft · plain · bold, fades).
 - **Notifications and account:** `NotificationRow`, `ListSection`, `ProfileHeader`, `StatRow`, `DeviceRow`.
 - **Offline and states:** `StorageMeter`, `ConnectionBanner`, `SystemState`; `LessonRow offline`; more `DownloadButton` states.
 - **Sign in and buying:** `ResendCode`, `PriceTag`, `PlanOption`, `CouponField`, `OrderSummary`, `ResultPanel`.
