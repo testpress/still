@@ -705,5 +705,5 @@ export interface DeviceRowProps { name: string; detail?: string; current?: boole
 /* ListRowProps also takes: detail?: React.ReactNode — current value on the right. */
 
 /* ---------- Patterns ---------- */
-export type PatternName = 'dots' | 'grid' | 'graph' | 'ruled' | 'diagonal' | 'crosshatch' | 'plus' | 'math' | 'rings' | 'waves' | 'zigzag' | 'chevron' | 'triangles' | 'hexagons' | 'diamonds' | 'bricks' | 'checks' | 'bubbles' | 'confetti' | 'contours' | 'orbits' | 'study' | 'science' | 'maths' | 'campus' | 'exam' | 'doodles';
+export type PatternName = 'dots' | 'grid' | 'graph' | 'ruled' | 'diagonal' | 'crosshatch' | 'plus' | 'math' | 'rings' | 'waves' | 'zigzag' | 'chevron' | 'triangles' | 'hexagons' | 'diamonds' | 'bricks' | 'checks' | 'bubbles' | 'confetti' | 'contours' | 'orbits' | 'study' | 'science' | 'maths' | 'campus' | 'exam' | 'doodles' | 'ripple' | 'blocks' | 'pixels' | 'network';
 export interface PatternSurfaceProps { pattern?: PatternName; tone?: 'soft' | 'plain' | 'bold'; fade?: 'none' | 'left' | 'right' | 'top' | 'bottom' | 'center'; scale?: number; as?: keyof JSX.IntrinsicElements; children?: React.ReactNode; className?: string; style?: React.CSSProperties; }

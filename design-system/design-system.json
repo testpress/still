@@ -425,6 +425,10 @@
         "campus.svg",
         "exam.svg",
         "doodles.svg",
+        "ripple.svg",
+        "blocks.svg",
+        "pixels.svg",
+        "network.svg",
         "dots.svg",
         "grid.svg",
         "graph.svg",
@@ -463,9 +467,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-11T11:04:46Z",
+    "at": "2026-12-11T11:18:13Z",
     "via": "Cowork",
-    "note": "Patterns: six scene patterns (study, science, maths, campus, exam, doodles) of scattered line drawings, alongside the 21 geometric ones."
+    "note": "Patterns: scenes redrawn — denser, richer drawings with fillers; denser knowledge network."
   },
   "layout": "files",
   "libraries": [

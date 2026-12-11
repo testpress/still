@@ -14,6 +14,16 @@ function Tile({ name }) {
     </div>
   );
 }
+function IdeaTile({ name }) {
+  const p = PatternSurface.info(name);
+  return (
+    <div className="pp-tile">
+      <PatternSurface pattern={name} tone="soft" className="pp-swatch" />
+      <span className="label">{p.label}</span>
+      <span className="body-s ink2">{p.meaning}</span>
+    </div>
+  );
+}
 function Drawer() {
   return (
     <div className="pp-drawer">
@@ -67,6 +77,10 @@ function Demo() {
       <section>
         <p className="pv-cap">Scenes — study things, scattered · tone soft</p>
         <div className="pp-scenes">{PatternSurface.scenes.map((n) => <Tile key={n} name={n} />)}</div>
+      </section>
+      <section>
+        <p className="pv-cap">Ideas — patterns that carry a meaning · tone soft</p>
+        <div className="pp-ideas">{PatternSurface.ideas.map((n) => <IdeaTile key={n} name={n} />)}</div>
       </section>
       <section>
         <p className="pv-cap">Geometric · tone soft</p>
