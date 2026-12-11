@@ -1499,3 +1499,42 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-calc__key:active { background: var(--surface-accent); }
 .st-calc__key.is-eq:active { background: var(--surface-accent-pressed); }
 .st-calc__key:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: 1px; }
+
+/* ── Leaderboard — no podium, no medals; you always see yourself ── */
+.st-lead { display: grid; gap: var(--space-1); }
+.st-lead__head { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--space-3); padding: 0 0 var(--space-1); color: var(--ink-tertiary); }
+.st-lead__head span:nth-child(2) { text-align: right; }
+.st-lead__list { list-style: none; margin: 0; padding: 0; }
+.st-lead__row { gap: var(--space-3); }
+.st-lead__rank { flex: none; width: 40px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.st-lead__rank.is-top { color: var(--ink); font-weight: 600; }
+.st-lead__row.is-you::before { background: var(--surface-accent); }
+.st-lead__row.is-you .st-lead__rank { color: var(--accent-ink); font-weight: 600; }
+.st-lead__you { margin-left: var(--space-2); padding: 1px var(--space-2); border-radius: var(--radius-full); background: var(--surface-accent-strong); color: var(--accent-ink); vertical-align: 1px; }
+.st-lead__score { flex: none; display: grid; justify-items: end; gap: 0; font-variant-numeric: tabular-nums; }
+.st-lead__change { display: inline-flex; align-items: center; gap: 1px; }
+.st-lead__change.is-up { color: var(--success); }
+.st-lead__change.is-down { color: var(--ink-tertiary); }
+.st-lead__gap { text-align: left; padding: 0 0 0 var(--space-3); color: var(--ink-tertiary); letter-spacing: 2px; line-height: 16px; }
+.st-lead__pinned { position: sticky; bottom: 0; background: var(--surface); }
+
+/* ── Streak — the flame fills when today is done ── */
+.st-streak { display: grid; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--surface-secondary); }
+.st-streak__top { display: flex; align-items: center; gap: var(--space-3); }
+.st-streak__flame { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--surface-tertiary); color: var(--ink-secondary); }
+.st-streak.is-done .st-streak__flame { background: var(--surface-accent-strong); color: var(--accent); }
+.st-streak__count { flex: 1; min-width: 0; }
+.st-streak__count p, .st-streak__best, .st-streak__goal { margin: 0; }
+.st-streak__count .title-l { font-variant-numeric: tabular-nums; }
+.st-streak__sub, .st-streak__goal { color: var(--ink-secondary); }
+.st-streak__best { flex: none; text-align: right; color: var(--ink-tertiary); }
+.st-streak__best b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.st-streak__week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.st-streak__day { display: grid; justify-items: center; gap: var(--space-1); color: var(--ink-tertiary); }
+.st-streak__dot { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-full); box-sizing: border-box; box-shadow: inset 0 0 0 1px var(--border-default); }
+.st-streak__day.is-done .st-streak__dot { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.st-streak__day.is-rest .st-streak__dot { background: var(--surface-tertiary); color: var(--ink-secondary); box-shadow: none; }
+.st-streak__day.is-missed .st-streak__dot { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.st-streak__day.is-future .st-streak__dot { box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.st-streak__day.is-today { color: var(--ink); }
+.st-streak__day.is-today:not(.is-done) .st-streak__dot { box-shadow: inset 0 0 0 2px var(--accent); }

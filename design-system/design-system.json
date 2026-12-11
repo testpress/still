@@ -117,7 +117,9 @@
         "shield-check.svg",
         "headset.svg",
         "sun.svg",
-        "calculator.svg"
+        "calculator.svg",
+        "fire-simple.svg",
+        "fire-simple-fill.svg"
       ],
       "files": {
         "arrow-left.svg": {
@@ -495,9 +497,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-11T13:39:20Z",
+    "at": "2026-12-11T13:54:58Z",
     "via": "Cowork",
-    "note": "New: ExamCalculator (CAT basic, GATE scientific), Mock test template, calculator icon."
+    "note": "New: Leaderboard, Streak; fire-simple icon."
   },
   "layout": "files",
   "libraries": [

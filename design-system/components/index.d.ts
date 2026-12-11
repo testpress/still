@@ -752,3 +752,10 @@ export declare const Callout: React.FC<CalloutProps>;
 
 export interface ExamCalculatorProps { kind?: 'basic' | 'scientific'; onClose?: () => void; title?: string; className?: string; }
 export declare const ExamCalculator: React.FC<ExamCalculatorProps>;
+
+export interface LeaderRow { rank: number; name: string; detail?: string; score: number | string; change?: number; you?: boolean; photo?: string; }
+export interface LeaderboardProps { rows?: LeaderRow[]; you?: LeaderRow; scoreLabel?: string; total?: number; className?: string; }
+export declare const Leaderboard: React.FC<LeaderboardProps> & { Row: React.FC<LeaderRow> };
+export type StreakDay = 'done' | 'rest' | 'missed' | 'today' | 'future';
+export interface StreakProps { days?: number; best?: number; week?: StreakDay[]; todayDone?: boolean; goal?: string; className?: string; }
+export declare const Streak: React.FC<StreakProps>;

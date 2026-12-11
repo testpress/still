@@ -381,6 +381,7 @@ Components live in `components/` (React 18, global `window.Still`, styles in `co
 - **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `ResultSummary`, `DateStrip`, `ScheduleRow`, `ExamCalculator` (only where the real exam has one — CAT basic, GATE scientific).
 - **Uploads:** `PhotoUpload` — answer sheets and doubt photos; saved on the phone first, never lost.
 - **Batches:** `BatchSwitcher` — only for students in two or more batches.
+- **Motivation:** `Leaderboard` (opens around you; no podium), `Streak` (the flame fills when today is done; rest days keep it).
 - **More content:** `Banners` (Home promos — swipe, no auto-play), `NoticeRow` (the notice board), `Disclosure` (FAQs and sections that open).
 - **Feedback and fields:** `Callout` (a message inside the page), `RatingPrompt` (rate a class), `DateField` (date and time with the phone's own picker).
 - **Feedback:** `StatusPill`, `ProgressBar`, `ProgressRing`, `StepIndicator`, `Snackbar`, `EmptyState`.

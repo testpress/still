@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}, {"name": "Leaderboard"}, {"name": "Streak"}]} */
 /* still. by Testpress. Icons: Phosphor Icons (MIT). */
 (() => {
   var __defProp = Object.defineProperty;
@@ -9,6 +9,8 @@
 
   // ../ds/project/components/src/icons-data.js
   var ICONS = {
+    "fire-simple-fill": "M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85Z",
+    "fire-simple": "M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85ZM128,216a72.08,72.08,0,0,1-72-72c0-22,8.09-44.79,24.06-67.84l26.37,25.58a8,8,0,0,0,13.09-3l22.27-61.07C164.21,58.08,200,97.91,200,144A72.08,72.08,0,0,1,128,216Z",
     "calculator": "M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z",
     "sun": "M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z",
     "headset": "M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z",
@@ -263,7 +265,7 @@
           return;
         }
         if (e.key !== "Tab") return;
-        const list = Array.from(el.querySelectorAll(FOCUSABLE)).filter((n) => n.offsetParent !== null);
+        const list = Array.from(el.querySelectorAll(FOCUSABLE)).filter((n2) => n2.offsetParent !== null);
         if (!list.length) {
           e.preventDefault();
           return;
@@ -430,18 +432,18 @@
     const onKeyDown = (e) => {
       const list = enabled();
       const i = list.indexOf(document.activeElement);
-      let n = null;
-      if (e.key === "ArrowDown") n = (i + 1) % list.length;
-      else if (e.key === "ArrowUp") n = (i - 1 + list.length) % list.length;
-      else if (e.key === "Home") n = 0;
-      else if (e.key === "End") n = list.length - 1;
+      let n2 = null;
+      if (e.key === "ArrowDown") n2 = (i + 1) % list.length;
+      else if (e.key === "ArrowUp") n2 = (i - 1 + list.length) % list.length;
+      else if (e.key === "Home") n2 = 0;
+      else if (e.key === "End") n2 = list.length - 1;
       else if (e.key === "Tab") {
         close(false);
         return;
       }
-      if (n === null) return;
+      if (n2 === null) return;
       e.preventDefault();
-      list[n].focus();
+      list[n2].focus();
     };
     return /* @__PURE__ */ React.createElement("span", { ref: anchor, className: cx("st-menu-anchor", className) }, /* @__PURE__ */ React.createElement(
       IconButton,
@@ -537,8 +539,8 @@
   function NavBadge({ badge, cls }) {
     if (!badge) return null;
     if (badge === true) return /* @__PURE__ */ React.createElement("span", { className: `${cls}__dot`, "aria-label": "New" });
-    const n = Number(badge);
-    return /* @__PURE__ */ React.createElement("span", { className: `st-navcount ${cls}__count`, "aria-label": `${n} new` }, n > 99 ? "99+" : n);
+    const n2 = Number(badge);
+    return /* @__PURE__ */ React.createElement("span", { className: `st-navcount ${cls}__count`, "aria-label": `${n2} new` }, n2 > 99 ? "99+" : n2);
   }
   function BottomNav({ items = [], value, onChange, className }) {
     return /* @__PURE__ */ React.createElement("nav", { className: cx("st-bottomnav", className), "aria-label": "Primary" }, items.map((it) => {
@@ -580,15 +582,15 @@
     const refs = React.useRef({});
     const onKeyDown = (e) => {
       const i = values.indexOf(value);
-      let n = null;
-      if (e.key === "ArrowRight") n = (i + 1) % values.length;
-      else if (e.key === "ArrowLeft") n = (i - 1 + values.length) % values.length;
-      else if (e.key === "Home") n = 0;
-      else if (e.key === "End") n = values.length - 1;
-      if (n === null) return;
+      let n2 = null;
+      if (e.key === "ArrowRight") n2 = (i + 1) % values.length;
+      else if (e.key === "ArrowLeft") n2 = (i - 1 + values.length) % values.length;
+      else if (e.key === "Home") n2 = 0;
+      else if (e.key === "End") n2 = values.length - 1;
+      if (n2 === null) return;
       e.preventDefault();
-      if (onChange) onChange(values[n]);
-      const el = refs.current[values[n]];
+      if (onChange) onChange(values[n2]);
+      const el = refs.current[values[n2]];
       if (el) el.focus();
     };
     return { refs, onKeyDown };
@@ -1037,8 +1039,8 @@
         "aria-describedby": help ? id + "-help" : void 0,
         onFocus: (e) => {
           setFocused(true);
-          const n = e.target.value.length;
-          e.target.setSelectionRange(n, n);
+          const n2 = e.target.value.length;
+          e.target.setSelectionRange(n2, n2);
         },
         onBlur: () => setFocused(false)
       }
@@ -1149,8 +1151,8 @@
   function AiFeedback({ value, onChange, onCopy, reasons = ["Wrong", "Not clear", "Not in my syllabus", "Too long"], className }) {
     const [v, setV] = React.useState(value || null);
     const [why, setWhy] = React.useState(null);
-    const set = (n) => {
-      const next = v === n ? null : n;
+    const set = (n2) => {
+      const next = v === n2 ? null : n2;
       setV(next);
       setWhy(null);
       if (onChange) onChange(next);
@@ -1272,9 +1274,9 @@
     const [inner, setInner] = React.useState(0);
     const opened = o !== void 0 ? o : inner;
     const open = () => {
-      const n = Math.min(opened + 1, hints.length);
-      if (o === void 0) setInner(n);
-      if (onOpen) onOpen(n);
+      const n2 = Math.min(opened + 1, hints.length);
+      if (o === void 0) setInner(n2);
+      if (onOpen) onOpen(n2);
     };
     const nextLabel = opened === hints.length - 1 ? answerLabel : opened === 0 ? "Get a hint" : "Next hint";
     return /* @__PURE__ */ React.createElement("section", { className: cx("st-hints", className) }, opened > 0 ? /* @__PURE__ */ React.createElement("ol", { className: "st-hints__list" }, hints.slice(0, opened).map((h, i) => /* @__PURE__ */ React.createElement("li", { key: i, className: cx("st-hint", i === hints.length - 1 && "is-answer") }, /* @__PURE__ */ React.createElement("p", { className: "label-s st-hint__label" }, h.label || (i === hints.length - 1 ? "Answer" : `Hint ${i + 1}`)), /* @__PURE__ */ React.createElement("div", { className: "st-content body-l" }, h.content)))) : null, /* @__PURE__ */ React.createElement("div", { className: "st-hints__foot" }, opened < hints.length ? /* @__PURE__ */ React.createElement(Button, { variant: "secondary", size: "md", icon: opened === hints.length - 1 ? "eye" : "lightbulb", onClick: open }, nextLabel) : /* @__PURE__ */ React.createElement("span", null), ai ? /* @__PURE__ */ React.createElement(AiMark, null, opened > 0 && opened < hints.length ? `${opened} of ${hints.length - 1} hints` : null) : null));
@@ -1635,7 +1637,7 @@
       counts[s] = (counts[s] || 0) + 1;
     });
     const word = Object.fromEntries(PALETTE_STATES);
-    const jump = (n) => onJump && onJump(n);
+    const jump = (n2) => onJump && onJump(n2);
     const gradedAll = states.length > 0 && states.every((x) => x.startsWith("correct") || x.startsWith("wrong") || !isAns(x));
     const isGraded = states.some((x) => x.startsWith("correct") || x.startsWith("wrong")) && gradedAll;
     if (scheme === "still" && isGraded) {
@@ -1643,24 +1645,24 @@
       const bad = states.filter((x) => x.startsWith("wrong")).length;
       const none = states.filter((x) => !isAns(x)).length;
       const mk = states.filter(isMark).length;
-      const pct = (n) => (states.length ? n / states.length * 100 : 0) + "%";
+      const pct = (n2) => (states.length ? n2 / states.length * 100 : 0) + "%";
       const flag = /* @__PURE__ */ React.createElement("span", { className: "st-scell__flag", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "flag", weight: "fill", size: 9 }));
       const look = (s) => s.startsWith("correct") ? "correct" : s.startsWith("wrong") ? "wrong" : "seen";
       const match = (s) => filter === "all" || (filter === "marked" ? isMark(s) : filter === "skipped" || filter === "unanswered" ? !isAns(s) : s.startsWith(filter));
       const word2 = { correct: "Correct", wrong: "Wrong", seen: "Not answered" };
       const key = [["correct", "Correct", ok], ["wrong", "Wrong", bad], ["seen", "Not answered", none], ["marked", "Marked", mk]];
-      return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--still is-graded", className) }, legend ? /* @__PURE__ */ React.createElement("div", { className: "st-spal__summary" }, /* @__PURE__ */ React.createElement("p", { className: "body-l st-palette__count" }, /* @__PURE__ */ React.createElement("b", null, ok), " of ", states.length, " correct"), /* @__PURE__ */ React.createElement("div", { className: "st-spal__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "is-correct", style: { width: pct(ok) } }), /* @__PURE__ */ React.createElement("span", { className: "is-wrong", style: { width: pct(bad) } })), /* @__PURE__ */ React.createElement("ul", { className: "st-spal__key" }, key.map(([k, label, n]) => /* @__PURE__ */ React.createElement("li", { key: k, className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: cx("st-scell st-scell--mini", k === "marked" ? "is-seen is-marked" : `is-${k}`), "aria-hidden": "true" }, k === "marked" ? flag : null), /* @__PURE__ */ React.createElement("span", { className: "st-spal__label" }, label), /* @__PURE__ */ React.createElement("b", null, n))))) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
-        const n = i + 1;
-        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n }, /* @__PURE__ */ React.createElement(
+      return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--still is-graded", className) }, legend ? /* @__PURE__ */ React.createElement("div", { className: "st-spal__summary" }, /* @__PURE__ */ React.createElement("p", { className: "body-l st-palette__count" }, /* @__PURE__ */ React.createElement("b", null, ok), " of ", states.length, " correct"), /* @__PURE__ */ React.createElement("div", { className: "st-spal__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "is-correct", style: { width: pct(ok) } }), /* @__PURE__ */ React.createElement("span", { className: "is-wrong", style: { width: pct(bad) } })), /* @__PURE__ */ React.createElement("ul", { className: "st-spal__key" }, key.map(([k, label, n2]) => /* @__PURE__ */ React.createElement("li", { key: k, className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: cx("st-scell st-scell--mini", k === "marked" ? "is-seen is-marked" : `is-${k}`), "aria-hidden": "true" }, k === "marked" ? flag : null), /* @__PURE__ */ React.createElement("span", { className: "st-spal__label" }, label), /* @__PURE__ */ React.createElement("b", null, n2))))) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
+        const n2 = i + 1;
+        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n2 }, /* @__PURE__ */ React.createElement(
           "button",
           {
             type: "button",
-            className: cx("st-scell", n === current ? "is-current" : `is-${look(s)}`, isMark(s) && "is-marked", n !== current && !match(s) && "is-dim"),
-            "aria-current": n === current ? "step" : void 0,
-            "aria-label": `Question ${n}, ${word2[look(s)]}${isMark(s) ? ", marked" : ""}`,
-            onClick: () => jump(n)
+            className: cx("st-scell", n2 === current ? "is-current" : `is-${look(s)}`, isMark(s) && "is-marked", n2 !== current && !match(s) && "is-dim"),
+            "aria-current": n2 === current ? "step" : void 0,
+            "aria-label": `Question ${n2}, ${word2[look(s)]}${isMark(s) ? ", marked" : ""}`,
+            onClick: () => jump(n2)
           },
-          n,
+          n2,
           isMark(s) ? flag : null
         ));
       })));
@@ -1670,7 +1672,7 @@
       const mk = states.filter(isMark).length;
       const seen = states.filter((s) => s === "unanswered" || s === "marked").length;
       const unseen = states.filter((s) => s === "unvisited").length;
-      const pct = (n) => (states.length ? n / states.length * 100 : 0) + "%";
+      const pct = (n2) => (states.length ? n2 / states.length * 100 : 0) + "%";
       const flag = /* @__PURE__ */ React.createElement("span", { className: "st-scell__flag", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "flag", weight: "fill", size: 9 }));
       const key = [
         ["answered", "Answered", ans],
@@ -1678,19 +1680,19 @@
         ["unvisited", "Not visited", unseen],
         ["marked", "Marked for review", mk]
       ];
-      return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--still", className) }, legend ? /* @__PURE__ */ React.createElement("div", { className: "st-spal__summary" }, /* @__PURE__ */ React.createElement("p", { className: "body-l st-palette__count" }, /* @__PURE__ */ React.createElement("b", null, ans), " of ", states.length, " answered"), /* @__PURE__ */ React.createElement("div", { className: "st-spal__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "is-answered", style: { width: pct(ans) } }), /* @__PURE__ */ React.createElement("span", { className: "is-seen", style: { width: pct(seen) } })), /* @__PURE__ */ React.createElement("ul", { className: "st-spal__key" }, key.map(([k, label, n]) => /* @__PURE__ */ React.createElement("li", { key: k, className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: cx("st-scell st-scell--mini", k === "marked" ? "is-seen" : `is-${k}`, k === "marked" && "is-marked"), "aria-hidden": "true" }, k === "marked" ? flag : null), /* @__PURE__ */ React.createElement("span", { className: "st-spal__label" }, label), /* @__PURE__ */ React.createElement("b", null, n))))) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
-        const n = i + 1;
+      return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--still", className) }, legend ? /* @__PURE__ */ React.createElement("div", { className: "st-spal__summary" }, /* @__PURE__ */ React.createElement("p", { className: "body-l st-palette__count" }, /* @__PURE__ */ React.createElement("b", null, ans), " of ", states.length, " answered"), /* @__PURE__ */ React.createElement("div", { className: "st-spal__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "is-answered", style: { width: pct(ans) } }), /* @__PURE__ */ React.createElement("span", { className: "is-seen", style: { width: pct(seen) } })), /* @__PURE__ */ React.createElement("ul", { className: "st-spal__key" }, key.map(([k, label, n2]) => /* @__PURE__ */ React.createElement("li", { key: k, className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: cx("st-scell st-scell--mini", k === "marked" ? "is-seen" : `is-${k}`, k === "marked" && "is-marked"), "aria-hidden": "true" }, k === "marked" ? flag : null), /* @__PURE__ */ React.createElement("span", { className: "st-spal__label" }, label), /* @__PURE__ */ React.createElement("b", null, n2))))) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
+        const n2 = i + 1;
         const look = isAns(s) ? "answered" : s === "unvisited" ? "unvisited" : "seen";
-        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n }, /* @__PURE__ */ React.createElement(
+        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n2 }, /* @__PURE__ */ React.createElement(
           "button",
           {
             type: "button",
-            className: cx("st-scell", `is-${look}`, isMark(s) && "is-marked", n === current && "is-current"),
-            "aria-current": n === current ? "step" : void 0,
-            "aria-label": `Question ${n}, ${word[s] || s}`,
-            onClick: () => jump(n)
+            className: cx("st-scell", `is-${look}`, isMark(s) && "is-marked", n2 === current && "is-current"),
+            "aria-current": n2 === current ? "step" : void 0,
+            "aria-label": `Question ${n2}, ${word[s] || s}`,
+            onClick: () => jump(n2)
           },
-          n,
+          n2,
           isMark(s) ? flag : null
         ));
       })));
@@ -1699,53 +1701,53 @@
       const graded = states.some((x) => x === "correct" || x === "wrong" || x === "correct-marked" || x === "wrong-marked");
       const status = (s) => s.startsWith("correct") ? "Correct" : s.startsWith("wrong") ? "Wrong" : isAns(s) ? "Answered" : s === "unvisited" ? "Not seen" : "Not answered";
       return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--review", className) }, legend ? graded ? /* @__PURE__ */ React.createElement("p", { className: "body-l st-palette__count" }, /* @__PURE__ */ React.createElement("b", null, states.filter((x) => x.startsWith("correct")).length), " correct \xB7 ", /* @__PURE__ */ React.createElement("b", null, states.filter((x) => x.startsWith("wrong")).length), " wrong \xB7 ", /* @__PURE__ */ React.createElement("b", null, states.filter((x) => !isAns(x)).length), " not answered") : /* @__PURE__ */ React.createElement("p", { className: "body-l st-palette__count" }, /* @__PURE__ */ React.createElement("b", null, states.filter(isAns).length), " of ", states.length, " answered \xB7 ", /* @__PURE__ */ React.createElement("b", null, states.filter(isMark).length), " marked") : null, /* @__PURE__ */ React.createElement("div", { className: "st-rlist", role: "list", "aria-label": "Questions" }, /* @__PURE__ */ React.createElement("div", { className: "st-rlist__head body-s", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", null, "Question"), /* @__PURE__ */ React.createElement("span", null, "Status"), /* @__PURE__ */ React.createElement("span", null, "Marked")), states.map((s, i) => {
-        const n = i + 1;
-        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n }, /* @__PURE__ */ React.createElement(
+        const n2 = i + 1;
+        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n2 }, /* @__PURE__ */ React.createElement(
           "button",
           {
             type: "button",
-            className: cx("st-rlist__row", n === current && "is-current", !isAns(s) && "is-open", s.startsWith("wrong") && "is-wrong", s.startsWith("correct") && "is-correct"),
-            "aria-current": n === current ? "step" : void 0,
-            "aria-label": `Question ${n}, ${status(s)}${isMark(s) ? ", marked" : ""}`,
-            onClick: () => jump(n)
+            className: cx("st-rlist__row", n2 === current && "is-current", !isAns(s) && "is-open", s.startsWith("wrong") && "is-wrong", s.startsWith("correct") && "is-correct"),
+            "aria-current": n2 === current ? "step" : void 0,
+            "aria-label": `Question ${n2}, ${status(s)}${isMark(s) ? ", marked" : ""}`,
+            onClick: () => jump(n2)
           },
-          /* @__PURE__ */ React.createElement("span", { className: "st-rlist__n label" }, n),
+          /* @__PURE__ */ React.createElement("span", { className: "st-rlist__n label" }, n2),
           /* @__PURE__ */ React.createElement("span", { className: "st-rlist__status body" }, status(s)),
           /* @__PURE__ */ React.createElement("span", { className: "st-rlist__mark" }, isMark(s) ? /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 18 }) : null)
         ));
       })));
     }
     if (scheme === "bluebook") {
-      const cell = (cls, n, s, cur) => /* @__PURE__ */ React.createElement("span", { className: cx("st-bcell", cls) }, cur ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__pin" }, /* @__PURE__ */ React.createElement(Icon, { name: "map-pin-fill", size: 14 })) : null, n, s && isMark(s) ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 12 })) : null);
+      const cell = (cls, n2, s, cur) => /* @__PURE__ */ React.createElement("span", { className: cx("st-bcell", cls) }, cur ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__pin" }, /* @__PURE__ */ React.createElement(Icon, { name: "map-pin-fill", size: 14 })) : null, n2, s && isMark(s) ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 12 })) : null);
       return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--bluebook", className) }, legend ? /* @__PURE__ */ React.createElement("ul", { className: "st-palette__legend st-palette__legend--row" }, /* @__PURE__ */ React.createElement("li", { className: "body-s" }, /* @__PURE__ */ React.createElement(Icon, { name: "map-pin-fill", size: 16, className: "st-bcell__pinkey" }), "Current"), /* @__PURE__ */ React.createElement("li", { className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: "st-bkey is-open", "aria-hidden": "true" }), "Unanswered"), /* @__PURE__ */ React.createElement("li", { className: "body-s" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 16, className: "st-bcell__markkey" }), "For review")) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
-        const n = i + 1;
-        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n }, /* @__PURE__ */ React.createElement(
+        const n2 = i + 1;
+        return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n2 }, /* @__PURE__ */ React.createElement(
           "button",
           {
             type: "button",
-            className: cx("st-bbtn", n === current && "is-current"),
-            "aria-current": n === current ? "step" : void 0,
-            "aria-label": `Question ${n}, ${isAns(s) ? "answered" : "unanswered"}${isMark(s) ? ", for review" : ""}`,
-            onClick: () => jump(n)
+            className: cx("st-bbtn", n2 === current && "is-current"),
+            "aria-current": n2 === current ? "step" : void 0,
+            "aria-label": `Question ${n2}, ${isAns(s) ? "answered" : "unanswered"}${isMark(s) ? ", for review" : ""}`,
+            onClick: () => jump(n2)
           },
-          cell(isAns(s) ? "is-answered" : "is-open", n, s, n === current)
+          cell(isAns(s) ? "is-answered" : "is-open", n2, s, n2 === current)
         ));
       })));
     }
     const tick = /* @__PURE__ */ React.createElement("span", { className: "st-qcell__tick", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "check", size: 9 }));
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette", className) }, legend ? /* @__PURE__ */ React.createElement("ul", { className: "st-palette__legend" }, PALETTE_STATES.map(([k, label]) => /* @__PURE__ */ React.createElement("li", { key: k, className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: cx("st-qcell st-qcell--mini", `is-${k}`), "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(QShape, { state: k }), /* @__PURE__ */ React.createElement("span", { className: "st-qcell__n" }, counts[k] || 0), k === "answered-marked" ? tick : null), /* @__PURE__ */ React.createElement("span", null, label)))) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
-      const n = i + 1;
-      return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n }, /* @__PURE__ */ React.createElement(
+      const n2 = i + 1;
+      return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n2 }, /* @__PURE__ */ React.createElement(
         "button",
         {
           type: "button",
-          className: cx("st-qcell", `is-${s}`, n === current && "is-current"),
-          "aria-current": n === current ? "step" : void 0,
-          "aria-label": `Question ${n}, ${word[s] || s}`,
-          onClick: () => jump(n)
+          className: cx("st-qcell", `is-${s}`, n2 === current && "is-current"),
+          "aria-current": n2 === current ? "step" : void 0,
+          "aria-label": `Question ${n2}, ${word[s] || s}`,
+          onClick: () => jump(n2)
         },
         /* @__PURE__ */ React.createElement(QShape, { state: s }),
-        /* @__PURE__ */ React.createElement("span", { className: "st-qcell__n" }, n),
+        /* @__PURE__ */ React.createElement("span", { className: "st-qcell__n" }, n2),
         s === "answered-marked" ? tick : null
       ));
     })));
@@ -1873,10 +1875,10 @@
       if (src) return void 0;
       if (!playing) return void 0;
       const id = setInterval(() => setT((x) => {
-        const n = Math.min(dur, x + 0.25 * speed);
-        setBuffered((b) => Math.max(b, Math.min(dur, n + 90)));
-        if (n >= dur) setPlaying(false);
-        return n;
+        const n2 = Math.min(dur, x + 0.25 * speed);
+        setBuffered((b) => Math.max(b, Math.min(dur, n2 + 90)));
+        if (n2 >= dur) setPlaying(false);
+        return n2;
       }), 250);
       return () => clearInterval(id);
     }, [playing, speed, src, dur]);
@@ -2205,6 +2207,28 @@
     });
   };
 
+  // ../ds/project/components/src/motivation.jsx
+  var n = (v) => typeof v === "number" ? v.toLocaleString("en-IN") : v;
+  function LeaderRow({ rank, name, detail, score, change, you, photo }) {
+    return /* @__PURE__ */ React.createElement("li", { className: cx("st-row st-lead__row", you && "is-you"), "aria-current": you ? "true" : void 0 }, /* @__PURE__ */ React.createElement("span", { className: cx("st-lead__rank", rank <= 3 && "is-top") }, n(rank)), /* @__PURE__ */ React.createElement(Avatar, { name, src: photo, size: 36 }), /* @__PURE__ */ React.createElement("span", { className: "st-row__text" }, /* @__PURE__ */ React.createElement("span", { className: "st-row__title item" }, name, you ? /* @__PURE__ */ React.createElement("span", { className: "st-lead__you label-s" }, "You") : null), detail ? /* @__PURE__ */ React.createElement("span", { className: "st-row__meta body-s" }, detail) : null), /* @__PURE__ */ React.createElement("span", { className: "st-lead__score" }, /* @__PURE__ */ React.createElement("span", { className: "label-l" }, n(score)), change ? /* @__PURE__ */ React.createElement("span", { className: cx("st-lead__change body-s", change > 0 ? "is-up" : "is-down") }, /* @__PURE__ */ React.createElement(Icon, { name: change > 0 ? "caret-up" : "caret-down", size: 14 }), Math.abs(change), /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, change > 0 ? " places up" : " places down")) : null));
+  }
+  function Leaderboard({ rows = [], you, scoreLabel = "Score", total, className }) {
+    const youIn = rows.some((r) => r.you);
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-lead", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-lead__head body-s" }, /* @__PURE__ */ React.createElement("span", null, "Rank"), /* @__PURE__ */ React.createElement("span", null, total ? `${n(total)} students` : ""), /* @__PURE__ */ React.createElement("span", null, scoreLabel)), /* @__PURE__ */ React.createElement("ol", { className: "st-lead__list" }, rows.map((r) => /* @__PURE__ */ React.createElement(LeaderRow, { key: r.rank + r.name, ...r }))), !youIn && you ? /* @__PURE__ */ React.createElement("ol", { className: "st-lead__list st-lead__pinned", "aria-label": "Your rank" }, /* @__PURE__ */ React.createElement("li", { className: "st-lead__gap", "aria-hidden": "true" }, "\xB7\xB7\xB7"), /* @__PURE__ */ React.createElement(LeaderRow, { ...you, you: true })) : null);
+  }
+  Leaderboard.Row = LeaderRow;
+  function Streak({ days = 0, best, week = [], todayDone, goal = "Watch a lesson or answer 10 questions", className }) {
+    const WD = ["M", "T", "W", "T", "F", "S", "S"];
+    const FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+    const WORD = { done: "studied", rest: "rest day", missed: "missed", today: todayDone ? "studied" : "not yet", future: "" };
+    const atRisk = days > 0 && !todayDone;
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-streak", todayDone && "is-done", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-streak__top" }, /* @__PURE__ */ React.createElement("span", { className: "st-streak__flame" }, /* @__PURE__ */ React.createElement(Icon, { name: "fire-simple", weight: todayDone ? "fill" : "regular", size: 28 })), /* @__PURE__ */ React.createElement("div", { className: "st-streak__count" }, /* @__PURE__ */ React.createElement("p", { className: "title-l" }, days, " ", days === 1 ? "day" : "days"), /* @__PURE__ */ React.createElement("p", { className: "body-s st-streak__sub" }, todayDone ? "Today is done" : days ? "Study today to keep it going" : "Start a streak today")), best ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-streak__best" }, "Best", /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("b", { className: "label-l" }, best)) : null), /* @__PURE__ */ React.createElement("ol", { className: "st-streak__week", "aria-label": "This week" }, WD.map((d, i) => {
+      const s = week[i] || "future";
+      const st = s === "today" && todayDone ? "done" : s;
+      return /* @__PURE__ */ React.createElement("li", { key: i, className: cx("st-streak__day", `is-${st}`, s === "today" && "is-today"), "aria-label": `${FULL[i]}${WORD[s] ? `: ${WORD[s]}` : ""}` }, /* @__PURE__ */ React.createElement("span", { className: "st-streak__dot" }, st === "done" ? /* @__PURE__ */ React.createElement(Icon, { name: "check", size: 14 }) : st === "rest" ? /* @__PURE__ */ React.createElement(Icon, { name: "minus", size: 14 }) : null), /* @__PURE__ */ React.createElement("span", { className: "label-s" }, d));
+    })), atRisk ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-streak__goal" }, goal) : null);
+  }
+
   // ../ds/project/components/src/calculator.jsx
   var FN = {
     sin: (x, d) => Math.sin(d ? x * Math.PI / 180 : x),
@@ -2219,10 +2243,10 @@
     cbrt: (x) => Math.cbrt(x),
     abs: (x) => Math.abs(x)
   };
-  function fact(n) {
-    if (n < 0 || !Number.isInteger(n) || n > 170) return NaN;
+  function fact(n2) {
+    if (n2 < 0 || !Number.isInteger(n2) || n2 > 170) return NaN;
     let r = 1;
-    for (let i = 2; i <= n; i++) r *= i;
+    for (let i = 2; i <= n2; i++) r *= i;
     return r;
   }
   function evaluate(src, deg = true) {
@@ -2305,30 +2329,30 @@
     const ap = (a, op, b) => op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : a / b;
     const sym = { "+": "+", "-": "\u2212", "*": "\xD7", "/": "\xF7" };
     const press = (k) => set((s) => {
-      const n = parseFloat(s.cur);
+      const n2 = parseFloat(s.cur);
       if (s.cur === "Math error" && k !== "C") return s;
       if (/^\d$/.test(k)) return s.wait || s.cur === "0" ? { ...s, cur: k, wait: false } : s.cur.replace(/[-.]/g, "").length >= 15 ? s : { ...s, cur: s.cur + k };
       if (k === ".") return s.wait ? { ...s, cur: "0.", wait: false } : s.cur.includes(".") ? s : { ...s, cur: s.cur + "." };
       if (k === "back") return s.wait ? s : { ...s, cur: s.cur.length > 1 && !(s.cur.length === 2 && s.cur[0] === "-") ? s.cur.slice(0, -1) : "0" };
       if (k === "C") return { ...s, cur: "0", acc: null, op: null, wait: false, line: "" };
       if (k === "neg") return { ...s, cur: s.cur === "0" ? "0" : s.cur.startsWith("-") ? s.cur.slice(1) : "-" + s.cur };
-      if (k === "sqrt") return { ...s, cur: fmtCalc(Math.sqrt(n)), wait: true };
-      if (k === "inv") return { ...s, cur: fmtCalc(1 / n), wait: true };
-      if (k === "%") return { ...s, cur: fmtCalc(s.acc != null ? s.acc * n / 100 : n / 100), wait: true };
+      if (k === "sqrt") return { ...s, cur: fmtCalc(Math.sqrt(n2)), wait: true };
+      if (k === "inv") return { ...s, cur: fmtCalc(1 / n2), wait: true };
+      if (k === "%") return { ...s, cur: fmtCalc(s.acc != null ? s.acc * n2 / 100 : n2 / 100), wait: true };
       if (k in sym) {
-        const acc = s.acc != null && s.op && !s.wait ? ap(s.acc, s.op, n) : s.acc != null && s.wait ? s.acc : n;
+        const acc = s.acc != null && s.op && !s.wait ? ap(s.acc, s.op, n2) : s.acc != null && s.wait ? s.acc : n2;
         return { ...s, acc, op: k, wait: true, cur: fmtCalc(acc), line: `${fmtCalc(acc)} ${sym[k]}` };
       }
       if (k === "=") {
         if (!s.op) return { ...s, wait: true };
-        const r = ap(s.acc, s.op, n);
-        return { ...s, cur: fmtCalc(r), acc: null, op: null, wait: true, line: `${fmtCalc(s.acc)} ${sym[s.op]} ${fmtCalc(n)} =` };
+        const r = ap(s.acc, s.op, n2);
+        return { ...s, cur: fmtCalc(r), acc: null, op: null, wait: true, line: `${fmtCalc(s.acc)} ${sym[s.op]} ${fmtCalc(n2)} =` };
       }
       if (k === "MC") return { ...s, mem: 0 };
       if (k === "MR") return { ...s, cur: fmtCalc(s.mem), wait: true };
-      if (k === "MS") return { ...s, mem: n, wait: true };
-      if (k === "M+") return { ...s, mem: s.mem + n, wait: true };
-      if (k === "M-") return { ...s, mem: s.mem - n, wait: true };
+      if (k === "MS") return { ...s, mem: n2, wait: true };
+      if (k === "M+") return { ...s, mem: s.mem + n2, wait: true };
+      if (k === "M-") return { ...s, mem: s.mem - n2, wait: true };
       return s;
     });
     return { value: st.cur, line: st.line, mem: st.mem !== 0, press };
@@ -2465,30 +2489,30 @@
       const w = el.firstChild ? el.firstChild.getBoundingClientRect().width : el.clientWidth;
       setI(Math.max(0, Math.min(list.length - 1, Math.round(el.scrollLeft / (w + 12)))));
     };
-    const go = (n) => {
+    const go = (n2) => {
       const el = track.current;
-      if (el && el.children[n]) el.children[n].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      if (el && el.children[n2]) el.children[n2].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
     };
-    return /* @__PURE__ */ React.createElement("section", { className: cx("st-banners", list.length === 1 && "is-single", className), "aria-roledescription": "carousel", "aria-label": label }, /* @__PURE__ */ React.createElement("div", { ref: track, className: "st-banners__track", onScroll }, list.map((b, n) => /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-banners", list.length === 1 && "is-single", className), "aria-roledescription": "carousel", "aria-label": label }, /* @__PURE__ */ React.createElement("div", { ref: track, className: "st-banners__track", onScroll }, list.map((b, n2) => /* @__PURE__ */ React.createElement(
       "button",
       {
-        key: n,
+        key: n2,
         type: "button",
         className: cx("st-banner", `st-banner--${ratio}`),
         onClick: b.onClick,
         "aria-roledescription": "slide",
-        "aria-label": `${n + 1} of ${list.length}: ${b.alt}`
+        "aria-label": `${n2 + 1} of ${list.length}: ${b.alt}`
       },
       b.src ? /* @__PURE__ */ React.createElement("img", { src: b.src, alt: "" }) : null
-    ))), list.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "st-banners__dots" }, list.map((_, n) => /* @__PURE__ */ React.createElement(
+    ))), list.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "st-banners__dots" }, list.map((_, n2) => /* @__PURE__ */ React.createElement(
       "button",
       {
-        key: n,
+        key: n2,
         type: "button",
-        className: cx("st-banners__dot", n === i && "is-on"),
-        "aria-label": `Show ${n + 1} of ${list.length}`,
-        "aria-current": n === i ? "true" : void 0,
-        onClick: () => go(n)
+        className: cx("st-banners__dot", n2 === i && "is-on"),
+        "aria-label": `Show ${n2 + 1} of ${list.length}`,
+        "aria-current": n2 === i ? "true" : void 0,
+        onClick: () => go(n2)
       }
     ))) : null);
   }
@@ -2513,30 +2537,30 @@
     const value = v != null ? v : own;
     const [picked, setPicked] = React.useState([]);
     const [note, setNote] = React.useState("");
-    const set = (n) => {
-      if (v === void 0) setOwn(n);
+    const set = (n2) => {
+      if (v === void 0) setOwn(n2);
       setPicked([]);
-      if (onChange) onChange(n);
+      if (onChange) onChange(n2);
     };
     const opts = reasons || (value && value <= 3 ? LOW : HIGH);
     if (done) {
       return /* @__PURE__ */ React.createElement("div", { className: cx("st-rate is-done", className), role: "status" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 28 }), /* @__PURE__ */ React.createElement("p", { className: "title-s" }, "Thanks \u2014 your teacher will see this"), doneNote ? /* @__PURE__ */ React.createElement("p", { className: "body" }, doneNote) : null);
     }
-    return /* @__PURE__ */ React.createElement("div", { className: cx("st-rate", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-rate__q" }, /* @__PURE__ */ React.createElement("p", { className: "title-s" }, question), subject ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-rate__sub" }, subject) : null), /* @__PURE__ */ React.createElement("div", { className: "st-rate__stars", role: "radiogroup", "aria-label": question }, WORDS.map((w, n) => /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-rate", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-rate__q" }, /* @__PURE__ */ React.createElement("p", { className: "title-s" }, question), subject ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-rate__sub" }, subject) : null), /* @__PURE__ */ React.createElement("div", { className: "st-rate__stars", role: "radiogroup", "aria-label": question }, WORDS.map((w, n2) => /* @__PURE__ */ React.createElement(
       "button",
       {
         key: w,
         type: "button",
         role: "radio",
-        "aria-checked": value === n + 1,
-        "aria-label": `${n + 1} \u2014 ${w}`,
-        className: cx("st-rate__star", n < value && "is-on"),
-        onClick: () => set(n + 1)
+        "aria-checked": value === n2 + 1,
+        "aria-label": `${n2 + 1} \u2014 ${w}`,
+        className: cx("st-rate__star", n2 < value && "is-on"),
+        onClick: () => set(n2 + 1)
       },
-      /* @__PURE__ */ React.createElement(Icon, { name: "star", weight: n < value ? "fill" : "regular", size: 36 })
+      /* @__PURE__ */ React.createElement(Icon, { name: "star", weight: n2 < value ? "fill" : "regular", size: 36 })
     ))), /* @__PURE__ */ React.createElement("p", { className: "label st-rate__word", "aria-live": "polite" }, value ? WORDS[value - 1] : "Tap a star"), value ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "st-rate__reasons" }, /* @__PURE__ */ React.createElement("p", { className: "body-s st-rate__sub" }, value <= 3 ? "What went wrong?" : "What went well?", " ", /* @__PURE__ */ React.createElement("span", null, "(optional)")), /* @__PURE__ */ React.createElement("div", { className: "st-rate__chips" }, opts.map((r) => /* @__PURE__ */ React.createElement(Chip, { key: r, selected: picked.includes(r), onClick: () => setPicked(picked.includes(r) ? picked.filter((x) => x !== r) : [...picked, r]) }, r)))), /* @__PURE__ */ React.createElement(TextField, { multiline: true, rows: 2, maxLength: 300, placeholder: "Anything else? (optional)", value: note, onChange: setNote })) : null, /* @__PURE__ */ React.createElement("div", { className: "st-rate__actions" }, onSkip ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", onClick: onSkip }, "Not now") : null, /* @__PURE__ */ React.createElement(Button, { variant: "primary", size: "md", disabled: !value, onClick: () => onSubmit && onSubmit({ rating: value, reasons: picked, comment: note }) }, "Send")));
   }
-  var pad = (n) => String(n).padStart(2, "0");
+  var pad = (n2) => String(n2).padStart(2, "0");
   function show(type, v) {
     if (!v) return "";
     if (type === "time") {
@@ -2605,7 +2629,7 @@
   }) {
     const [chromeOwn, setChrome] = React.useState(true);
     const chrome = chromeProp != null ? chromeProp : chromeOwn;
-    const n = total || pages.length;
+    const n2 = total || pages.length;
     const marked = bookmarks.includes(page);
     const scroller = React.useRef(null);
     const onScroll = () => {
@@ -2644,7 +2668,7 @@
         }
       },
       state === "offline" ? /* @__PURE__ */ React.createElement("div", { className: "st-reader__state" }, /* @__PURE__ */ React.createElement(Icon, { name: "wifi-slash", size: 32 }), /* @__PURE__ */ React.createElement("p", { className: "title-s" }, "Needs internet"), /* @__PURE__ */ React.createElement("p", { className: "body" }, "These notes aren\u2019t downloaded. Connect to open them, then download to read offline.")) : state === "loading" ? /* @__PURE__ */ React.createElement("div", { className: "st-reader__state" }, /* @__PURE__ */ React.createElement(ProgressRing, { value: 35, size: 40, label: "Opening" }), /* @__PURE__ */ React.createElement("p", { className: "body" }, "Opening\u2026")) : pages.map((p, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "st-reader__page", style: { width: `calc(${zoom * 100}% - ${zoom > 1 ? 0 : 32}px)` }, "aria-label": `Page ${firstPage + i}` }, /* @__PURE__ */ React.createElement("div", { className: "st-reader__paper", "data-theme": "light" }, typeof p === "string" ? /* @__PURE__ */ React.createElement("img", { src: p, alt: `Page ${firstPage + i}` }) : p), bookmarks.includes(firstPage + i) ? /* @__PURE__ */ React.createElement("span", { className: "st-reader__mark", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 20 })) : null))
-    ), state === "ready" ? /* @__PURE__ */ React.createElement("footer", { className: "st-reader__foot" }, /* @__PURE__ */ React.createElement("span", { className: "st-reader__pageno label", "aria-live": "polite" }, "Page ", page, " of ", n), /* @__PURE__ */ React.createElement("span", { className: "st-reader__track", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${page / Math.max(n, 1) * 100}%` } })), onZoom ? /* @__PURE__ */ React.createElement("span", { className: "st-reader__zoom" }, /* @__PURE__ */ React.createElement(IconButton, { icon: "minus", label: "Zoom out", onClick: () => onZoom(Math.max(1, +(zoom - 0.25).toFixed(2))), disabled: zoom <= 1 }), /* @__PURE__ */ React.createElement("span", { className: "label-s" }, Math.round(zoom * 100), "%"), /* @__PURE__ */ React.createElement(IconButton, { icon: "plus", label: "Zoom in", onClick: () => onZoom(Math.min(3, +(zoom + 0.25).toFixed(2))), disabled: zoom >= 3 })) : null) : null);
+    ), state === "ready" ? /* @__PURE__ */ React.createElement("footer", { className: "st-reader__foot" }, /* @__PURE__ */ React.createElement("span", { className: "st-reader__pageno label", "aria-live": "polite" }, "Page ", page, " of ", n2), /* @__PURE__ */ React.createElement("span", { className: "st-reader__track", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${page / Math.max(n2, 1) * 100}%` } })), onZoom ? /* @__PURE__ */ React.createElement("span", { className: "st-reader__zoom" }, /* @__PURE__ */ React.createElement(IconButton, { icon: "minus", label: "Zoom out", onClick: () => onZoom(Math.max(1, +(zoom - 0.25).toFixed(2))), disabled: zoom <= 1 }), /* @__PURE__ */ React.createElement("span", { className: "label-s" }, Math.round(zoom * 100), "%"), /* @__PURE__ */ React.createElement(IconButton, { icon: "plus", label: "Zoom in", onClick: () => onZoom(Math.min(3, +(zoom + 0.25).toFixed(2))), disabled: zoom >= 3 })) : null) : null);
   }
   Reader.Contents = function ReaderContents({ items = [], bookmarks = [], page, onJump, className }) {
     const current = [...items].reverse().find((c) => c.page <= page);
@@ -2697,7 +2721,7 @@
     })) : null);
   }
   var iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  var addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  var addDays = (d, n2) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n2);
   var weekStart = (d) => addDays(d, -((d.getDay() + 6) % 7));
   function DateStrip({ value, onChange, today = /* @__PURE__ */ new Date(), marks = {}, className }) {
     const [week, setWeek] = React.useState(weekStart(value || today));
@@ -2714,7 +2738,7 @@
       const k = iso(d);
       const on = value && iso(value) === k;
       const isToday = iso(today) === k;
-      const n = marks[k] || 0;
+      const n2 = marks[k] || 0;
       return /* @__PURE__ */ React.createElement(
         "button",
         {
@@ -2724,11 +2748,11 @@
           "aria-checked": !!on,
           className: cx("st-day", on && "is-on", isToday && "is-today"),
           onClick: () => onChange && onChange(d),
-          "aria-label": `${d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}${isToday ? ", today" : ""}${n ? `, ${n} scheduled` : ""}`
+          "aria-label": `${d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}${isToday ? ", today" : ""}${n2 ? `, ${n2} scheduled` : ""}`
         },
         /* @__PURE__ */ React.createElement("span", { className: "st-day__wd label-s" }, isToday ? "Today" : d.toLocaleDateString("en-IN", { weekday: "short" })),
         /* @__PURE__ */ React.createElement("span", { className: "st-day__n title-s" }, d.getDate()),
-        /* @__PURE__ */ React.createElement("span", { className: cx("st-day__dot", n && "has"), "aria-hidden": "true" })
+        /* @__PURE__ */ React.createElement("span", { className: cx("st-day__dot", n2 && "has"), "aria-hidden": "true" })
       );
     })));
   }
@@ -2793,7 +2817,7 @@
   var gb = (mb) => mb >= 1024 ? `${(mb / 1024).toFixed(1)} GB` : `${Math.round(mb)} MB`;
   function StorageMeter({ used = 0, free = 0, other, className }) {
     const total = used + free + (other || 0);
-    const p = (n) => (total ? n / total * 100 : 0) + "%";
+    const p = (n2) => (total ? n2 / total * 100 : 0) + "%";
     const low = free < 1024;
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-storage", low && "is-low", className) }, /* @__PURE__ */ React.createElement("p", { className: "st-storage__row" }, /* @__PURE__ */ React.createElement("span", { className: "label-l" }, gb(used), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-storage__soft" }, "in downloads")), /* @__PURE__ */ React.createElement("span", { className: "body st-storage__free" }, gb(free), " free")), /* @__PURE__ */ React.createElement("div", { className: "st-storage__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "is-used", style: { width: p(used) } }), other ? /* @__PURE__ */ React.createElement("span", { className: "is-other", style: { width: p(other) } }) : null), low ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-storage__warn" }, /* @__PURE__ */ React.createElement(Icon, { name: "warning-circle", size: 16 }), "Your phone is almost full. New downloads may fail.") : null);
   }
@@ -2822,7 +2846,7 @@
   }
 
   // ../ds/project/components/src/commerce.jsx
-  var inr = (n) => "\u20B9" + Number(n).toLocaleString("en-IN");
+  var inr = (n2) => "\u20B9" + Number(n2).toLocaleString("en-IN");
   function ResendCode({ seconds = 30, onResend, className }) {
     const [left, setLeft] = React.useState(seconds);
     React.useEffect(() => {
@@ -3032,7 +3056,7 @@
   }
 
   // ../ds/project/components/src/index.jsx
-  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, useScrolled, theme: theme_exports };
+  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, Leaderboard, Streak, useScrolled, theme: theme_exports };
   if (typeof document !== "undefined") document.addEventListener("touchstart", () => {
   }, { passive: true });
 })();
