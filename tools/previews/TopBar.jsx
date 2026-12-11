@@ -19,6 +19,8 @@ function Demo() {
       <div style={{ display: 'grid', gap: 24 }}>
         <div className="pv-phone"><p className="pv-cap">Standard — two actions</p>
           <TopBar title="Kinematics mock test" onBack={() => {}} actions={[{ icon: 'bookmark-simple', label: 'Bookmark' }, { icon: 'share-network', label: 'Share' }]} /></div>
+        <div className="pv-phone"><p className="pv-cap">With a badge — 3 new notifications</p>
+          <TopBar title="Home" actions={[{ icon: 'magnifying-glass', label: 'Search' }, { icon: 'bell', label: 'Notifications', badge: 3 }]} /></div>
         <div className="pv-phone"><p className="pv-cap">Four actions — the first stays, the rest go behind ⋮ (tap it)</p>
           <TopBar title="Laws of motion" onBack={() => {}} actions={[
             { icon: 'bookmark-simple', label: 'Bookmark' }, { icon: 'download-simple', label: 'Download' },

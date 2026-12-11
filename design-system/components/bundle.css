@@ -1588,3 +1588,10 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-certcard__bar { display: block; height: 4px; margin-top: var(--space-1); border-radius: var(--radius-full); background: var(--surface-tertiary); overflow: hidden; }
 .st-certcard__bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 .st-certcard__actions { display: flex; gap: var(--space-2); }
+
+/* ── Badges on icon buttons — a dot for "something new", a number for "this many". Red, always with words for screen readers. ── */
+.st-iconbtn.has-badge { position: relative; }
+.st-iconbtn__dot { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--danger); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+.st-iconbtn__count { position: absolute; top: 3px; left: calc(50% + 2px); min-width: 16px; height: 16px; padding: 0 var(--space-1); box-sizing: border-box; display: grid; place-items: center;
+  border-radius: var(--radius-full); background: var(--danger); color: var(--on-danger); font-size: 11px; line-height: 16px; font-weight: 500; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+.st-iconbtn--tonal .st-iconbtn__dot, .st-iconbtn--tonal .st-iconbtn__count { box-shadow: 0 0 0 2px var(--surface); }

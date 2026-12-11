@@ -198,7 +198,8 @@
       /* @__PURE__ */ React.createElement("span", { className: "st-btn__face" }, loading ? /* @__PURE__ */ React.createElement("span", { className: "st-btn__spinner", "aria-hidden": "true" }) : icon ? /* @__PURE__ */ React.createElement(Icon, { name: icon, size: iconSize }) : null, /* @__PURE__ */ React.createElement("span", null, children), iconEnd && !loading ? /* @__PURE__ */ React.createElement(Icon, { name: iconEnd, size: iconSize }) : null)
     );
   }
-  function IconButton({ icon, label, variant = "plain", size = "md", weight, selected, selectedIcon, haptics = true, disabled, onClick, className, ...rest }) {
+  var badgeLabel = (label, badge) => !badge ? label : badge === true ? `${label}, new` : `${label}, ${Number(badge) > 99 ? "99+" : badge} new`;
+  function IconButton({ icon, label, variant = "plain", size = "md", weight, selected, selectedIcon, badge, haptics = true, disabled, onClick, className, ...rest }) {
     const isToggle = selected !== void 0;
     const name = isToggle && selected && selectedIcon ? selectedIcon : icon;
     const w = weight || (isToggle && selected && !selectedIcon ? "fill" : void 0);
@@ -215,15 +216,16 @@
       "button",
       {
         type: "button",
-        "aria-label": label,
+        "aria-label": badgeLabel(label, badge),
         title: label,
         disabled,
         onClick: handleClick,
         "aria-pressed": isToggle ? !!selected : void 0,
-        className: cx("st-iconbtn", `st-iconbtn--${variant}`, `st-iconbtn--${size}`, isToggle && selected && "is-selected", className),
+        className: cx("st-iconbtn", `st-iconbtn--${variant}`, `st-iconbtn--${size}`, isToggle && selected && "is-selected", badge && "has-badge", className),
         ...rest
       },
-      /* @__PURE__ */ React.createElement(Icon, { key: selected ? "on" : "off", name, weight: w, size: size === "lg" ? 24 : 22 })
+      /* @__PURE__ */ React.createElement(Icon, { key: selected ? "on" : "off", name, weight: w, size: size === "lg" ? 24 : 22 }),
+      badge ? badge === true ? /* @__PURE__ */ React.createElement("span", { className: "st-iconbtn__dot", "aria-hidden": "true" }) : /* @__PURE__ */ React.createElement("span", { className: "st-iconbtn__count", "aria-hidden": "true" }, Number(badge) > 99 ? "99+" : badge) : null
     );
   }
   function ActionPill({ icon, children, onClick, className, ...rest }) {
@@ -534,7 +536,7 @@
     const shown = actions.length > 2 ? actions.slice(0, 1) : actions;
     const overflow = actions.length > 2 ? actions.slice(1) : [];
     const large = variant === "large";
-    const bar = /* @__PURE__ */ React.createElement("header", { className: cx("st-topbar", `st-topbar--${variant}`, sticky && "st-topbar--sticky", scrolled && "is-scrolled", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-topbar__bar" }, onBack ? /* @__PURE__ */ React.createElement(IconButton, { icon: "arrow-left", label: backLabel, onClick: onBack }) : /* @__PURE__ */ React.createElement("span", { className: "st-topbar__spacer" }), large ? /* @__PURE__ */ React.createElement("span", { className: "st-topbar__title st-topbar__title--mini title-m", "aria-hidden": !scrolled }, title) : /* @__PURE__ */ React.createElement("h1", { className: "st-topbar__title title-m" }, title), /* @__PURE__ */ React.createElement("div", { className: "st-topbar__actions" }, shown.map((a, i) => /* @__PURE__ */ React.createElement(IconButton, { key: i, icon: a.icon, label: a.label, onClick: a.onClick, selected: a.selected })), overflow.length ? /* @__PURE__ */ React.createElement(Menu, { items: overflow }) : null)));
+    const bar = /* @__PURE__ */ React.createElement("header", { className: cx("st-topbar", `st-topbar--${variant}`, sticky && "st-topbar--sticky", scrolled && "is-scrolled", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-topbar__bar" }, onBack ? /* @__PURE__ */ React.createElement(IconButton, { icon: "arrow-left", label: backLabel, onClick: onBack }) : /* @__PURE__ */ React.createElement("span", { className: "st-topbar__spacer" }), large ? /* @__PURE__ */ React.createElement("span", { className: "st-topbar__title st-topbar__title--mini title-m", "aria-hidden": !scrolled }, title) : /* @__PURE__ */ React.createElement("h1", { className: "st-topbar__title title-m" }, title), /* @__PURE__ */ React.createElement("div", { className: "st-topbar__actions" }, shown.map((a, i) => /* @__PURE__ */ React.createElement(IconButton, { key: i, icon: a.icon, label: a.label, onClick: a.onClick, selected: a.selected, badge: a.badge })), overflow.length ? /* @__PURE__ */ React.createElement(Menu, { items: overflow }) : null)));
     return large ? /* @__PURE__ */ React.createElement(React.Fragment, null, bar, /* @__PURE__ */ React.createElement("h1", { className: "st-topbar__headline headline" }, title)) : bar;
   }
   function NavBadge({ badge, cls }) {

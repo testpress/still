@@ -62,6 +62,8 @@ export interface IconButtonProps {
   selected?: boolean;
   /** A different icon for the on state, when the Fill version isn't right. */
   selectedIcon?: IconName;
+  /** true = a dot (something new); a number = a count (99+ above 99). Read out with the label. */
+  badge?: boolean | number;
   haptics?: boolean;
   disabled?: boolean;
   onClick?: () => void;
@@ -72,7 +74,7 @@ export interface ActionBarProps { children: ReactNode; }
 
 export interface ActionPillProps { icon?: IconName; onClick?: () => void; children: ReactNode; }
 
-export interface TopBarAction { icon: IconName; label: string; onClick?: () => void; }
+export interface TopBarAction { icon: IconName; label: string; onClick?: () => void; selected?: boolean; badge?: boolean | number; }
 export interface TopBarProps {
   title: string;
   /** Shows a back button when provided. */

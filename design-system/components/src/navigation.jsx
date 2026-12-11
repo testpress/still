@@ -36,7 +36,7 @@ export function TopBar({ title, onBack, backLabel = 'Back', actions = [], varian
           ? <span className="st-topbar__title st-topbar__title--mini title-m" aria-hidden={!scrolled}>{title}</span>
           : <h1 className="st-topbar__title title-m">{title}</h1>}
         <div className="st-topbar__actions">
-          {shown.map((a, i) => <IconButton key={i} icon={a.icon} label={a.label} onClick={a.onClick} selected={a.selected} />)}
+          {shown.map((a, i) => <IconButton key={i} icon={a.icon} label={a.label} onClick={a.onClick} selected={a.selected} badge={a.badge} />)}
           {overflow.length ? <Menu items={overflow} /> : null}
         </div>
       </div>

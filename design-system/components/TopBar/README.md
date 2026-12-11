@@ -7,3 +7,4 @@ The app bar at the top of a screen: back, title, actions. No border; a soft shad
 - **Two icons at most.** Pass three or more and the first stays as an icon while the rest go behind ⋮ (`Menu`) automatically. Order actions by how often they're used.
 - `scrolled`: `elevation-1` appears under the bar — never a border. Wire it with `useScrolled(scrollRef, 48)`, where 48 is roughly the headline's height.
 - `sticky` keeps the bar at the top (`layer-nav`). Sticky `Tabs` sit right under it.
+- **Badges:** an action can carry `badge` (a dot or a count), such as the bell on Home. Keep badged actions among the two shown, because a badge behind ⋮ can't be seen.

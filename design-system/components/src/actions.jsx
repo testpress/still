@@ -26,11 +26,15 @@ export function Button({ variant = 'primary', tone, size = 'lg', icon, iconEnd, 
   );
 }
 
+/** "Notifications, 3 new" / "Doubts, new" — the badge is read with the label, never alone. */
+const badgeLabel = (label, badge) => (!badge ? label : badge === true ? `${label}, new` : `${label}, ${Number(badge) > 99 ? '99+' : badge} new`);
+
 /**
  * Icon-only button. Always give it a label for assistive tech.
  * Pass `selected` to make it a toggle (bookmark, save offline): it switches to the Fill icon in accent and sets aria-pressed.
+ * `badge`: true for a dot (something new), a number for a count (99+ above 99). Screen readers hear it with the label.
  */
-export function IconButton({ icon, label, variant = 'plain', size = 'md', weight, selected, selectedIcon, haptics = true, disabled, onClick, className, ...rest }) {
+export function IconButton({ icon, label, variant = 'plain', size = 'md', weight, selected, selectedIcon, badge, haptics = true, disabled, onClick, className, ...rest }) {
   const isToggle = selected !== undefined;
   const name = isToggle && selected && selectedIcon ? selectedIcon : icon;
   const w = weight || (isToggle && selected && !selectedIcon ? 'fill' : undefined);
@@ -39,10 +43,12 @@ export function IconButton({ icon, label, variant = 'plain', size = 'md', weight
     if (onClick) onClick(e);
   };
   return (
-    <button type="button" aria-label={label} title={label} disabled={disabled} onClick={handleClick}
+    <button type="button" aria-label={badgeLabel(label, badge)} title={label} disabled={disabled} onClick={handleClick}
       aria-pressed={isToggle ? !!selected : undefined}
-      className={cx('st-iconbtn', `st-iconbtn--${variant}`, `st-iconbtn--${size}`, isToggle && selected && 'is-selected', className)} {...rest}>
+      className={cx('st-iconbtn', `st-iconbtn--${variant}`, `st-iconbtn--${size}`, isToggle && selected && 'is-selected', badge && 'has-badge', className)} {...rest}>
       <Icon key={selected ? 'on' : 'off'} name={name} weight={w} size={size === 'lg' ? 24 : 22} />
+      {badge ? (badge === true ? <span className="st-iconbtn__dot" aria-hidden="true" />
+        : <span className="st-iconbtn__count" aria-hidden="true">{Number(badge) > 99 ? '99+' : badge}</span>) : null}
     </button>
   );
 }

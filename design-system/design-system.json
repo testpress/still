@@ -498,9 +498,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-11T14:02:46Z",
+    "at": "2026-12-11T14:05:35Z",
     "via": "Cowork",
-    "note": "New: Certificate, CertificateCard; seal-check icon."
+    "note": "IconButton and TopBar actions take a badge (dot or count)."
   },
   "layout": "files",
   "libraries": [

@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=400 width=880 subtitle="Two icons at most; large title moves into the bar on scroll" -->
+<!-- @dsCard group="Navigation" height=480 width=880 subtitle="Two icons at most; large title moves into the bar on scroll" -->
 <div id="root"></div>
 <script>
 const { TopBar, ListRow, useScrolled } = window.Still;
@@ -10,7 +10,7 @@ function Scroller() {
 }
 function Demo() {
   return /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 24 } }, /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Standard \u2014 two actions"), /* @__PURE__ */ React.createElement(TopBar, { title: "Kinematics mock test", onBack: () => {
-  }, actions: [{ icon: "bookmark-simple", label: "Bookmark" }, { icon: "share-network", label: "Share" }] })), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Four actions \u2014 the first stays, the rest go behind \u22EE (tap it)"), /* @__PURE__ */ React.createElement(TopBar, { title: "Laws of motion", onBack: () => {
+  }, actions: [{ icon: "bookmark-simple", label: "Bookmark" }, { icon: "share-network", label: "Share" }] })), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "With a badge \u2014 3 new notifications"), /* @__PURE__ */ React.createElement(TopBar, { title: "Home", actions: [{ icon: "magnifying-glass", label: "Search" }, { icon: "bell", label: "Notifications", badge: 3 }] })), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Four actions \u2014 the first stays, the rest go behind \u22EE (tap it)"), /* @__PURE__ */ React.createElement(TopBar, { title: "Laws of motion", onBack: () => {
   }, actions: [
     { icon: "bookmark-simple", label: "Bookmark" },
     { icon: "download-simple", label: "Download" },

@@ -20,6 +20,12 @@ function Demo() {
         <IconButton icon="bookmark-simple" label="Bookmark" variant="tonal" selected={bm} onClick={() => setBm(!bm)} />
         <IconButton icon="bookmark-simple" label="Bookmark" variant="tonal" selected={bm2} onClick={() => setBm2(!bm2)} />
       </div></div>
+      <div><p className="pv-cap">Badges — a dot for "something new", a number for "this many" (99+ above 99)</p><div className="pv-row">
+        <IconButton icon="bell" label="Notifications" badge={3} />
+        <IconButton icon="chats-circle" label="Doubts" badge />
+        <IconButton icon="bell" label="Notifications" badge={128} />
+        <IconButton icon="bell" label="Notifications" variant="tonal" badge={12} />
+      </div></div>
     </div>
   );
 }
