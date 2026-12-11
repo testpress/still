@@ -1,9 +1,10 @@
-What a screen shows when it has nothing to show: no downloads yet, no search results, offline, no doubts asked.
+**EmptyState** is what a screen shows when there is no content: no downloads yet, no search results, offline, no doubts asked.
 
-**Provide** `title`; usually `icon`, `body` and one `action`.
+**Provide** `title`, usually with `icon`, `body` and one `action`.
 
-- A 64px `surface-secondary` tile with a 28px icon in `ink-secondary`, then the title in `title-m`, a short `body` in `ink-secondary` (max 300px wide), and one button. Centred, with generous space above.
-- **Say what happened, then what to do.** "No downloads yet" + "Download lessons and notes to watch without internet" + Browse courses.
-- One action, never two. Use `tonal` or `secondary` — an empty state isn't the place for the tactile primary.
-- No illustrations, no mascots, no jokes. The icon is the same Phosphor icon the feature uses elsewhere.
-- Offline: say what still works ("Your downloads still work") before asking them to retry.
+- Layout: a 64px `surface-secondary` tile with a 28px icon in `ink-secondary`, the title in `title-m`, a short `body` in `ink-secondary` (max 300px wide), and one button.
+- It is centred, with plenty of space above.
+- **Say what happened, then what to do:** "No downloads yet" + "Download lessons and notes to watch without internet" + Browse courses.
+- Use one action. Use `tonal` or `secondary`; an empty state doesn't use the tactile primary button.
+- No illustrations, mascots or jokes. Use the same Phosphor icon the feature uses elsewhere.
+- Offline: say what still works ("Your downloads still work") before asking the student to retry.

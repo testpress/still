@@ -1,9 +1,9 @@
-A fully round search input on `surface-secondary` — no outline at rest.
+**SearchField** is a fully round search input on `surface-secondary`, with no outline until it is focused.
 
-**Provide** `placeholder`, `value`, `onChange`; optionally `onClear`.
+**Provide** `placeholder`, `value` and `onChange`. Optional: `onClear`.
 
-- Placeholder names what's searchable: "Search courses, tests and notes".
-- On focus a 2px `accent` ring appears inside the edge.
-- Once there's text, a clear button (×, `ink-tertiary`, 48px target) appears at the end. Clearing keeps focus in the field so they can type again.
+- The placeholder names what can be searched: "Search courses, tests and notes".
+- On focus, a 2px `accent` ring appears inside the edge.
+- When there is text, a clear button (×, `ink-tertiary`, 48px target) appears at the end. Clearing keeps the focus in the field.
 - The keyboard shows a Search key (`enterKeyHint`).
-- Usually the first element under a large `TopBar`, with `margin-screen` either side.
+- It is usually the first element under a large `TopBar`, with `margin-screen` on both sides.

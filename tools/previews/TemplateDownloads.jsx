@@ -110,7 +110,7 @@ function Demo() {
     <div className="tpl-stage" style={{ gridTemplateColumns: 'repeat(4, 360px)' }}>
       <div><p className="pv-cap">Downloads — storage, progress, every state in words</p><Downloads /></div>
       <div><p className="pv-cap">First download — quality, size, Wi-Fi only</p><Quality /></div>
-      <div><p className="pv-cap">Offline — what still works stays tappable</p><Offline /></div>
+      <div><p className="pv-cap">Offline — downloaded lessons stay available</p><Offline /></div>
       <div><p className="pv-cap">Phone almost full — free up space safely</p><Manage /></div>
     </div>
   );

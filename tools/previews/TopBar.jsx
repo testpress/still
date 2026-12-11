@@ -26,7 +26,7 @@ function Demo() {
             { icon: 'bookmark-simple', label: 'Bookmark' }, { icon: 'download-simple', label: 'Download' },
             { icon: 'share-network', label: 'Share' }, { icon: 'flag', label: 'Report a problem' }]} /></div>
       </div>
-      <div className="pv-phone"><p className="pv-cap">Large — scroll the list: the title moves into the bar and a soft shadow appears</p><Scroller /></div>
+      <div className="pv-phone"><p className="pv-cap">Large — scroll the list: the title moves into the bar and a shadow appears</p><Scroller /></div>
     </div>
   );
 }

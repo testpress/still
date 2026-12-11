@@ -16,7 +16,7 @@ function Phone({ items }) {
 function Demo() {
   return (
     <div className="sp">
-      <div className="sp-col"><p className="pv-cap">Three banners — the next one peeks; swipe or tap a dot</p>
+      <div className="sp-col"><p className="pv-cap">Three banners — part of the next one is visible; swipe or tap a dot</p>
         <Phone items={BANNERS.map((src, i) => ({ src, alt: ['NEET 2027 target batch, admissions open', 'Scholarship test on Sunday 21 December, up to 90% off', 'Crash course starts 5 January'][i], onClick: () => {} }))} /></div>
       <div className="sp-col"><p className="pv-cap">One banner — full width, no dots</p>
         <Phone items={[{ src: BANNERS[1], alt: 'Scholarship test on Sunday 21 December, up to 90% off', onClick: () => {} }]} /></div>

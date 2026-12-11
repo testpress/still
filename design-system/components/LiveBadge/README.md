@@ -1,4 +1,5 @@
-**LiveBadge** — "● Live", optionally with a viewer count.
+**LiveBadge** shows "● Live", optionally with a viewer count.
 
-- The one place red means **now**, not wrong: a small `danger` dot with a slow pulse (off with reduced motion) on a `danger-subtle` pill. Never a red banner.
-- Only while the class is actually live. Upcoming and ended classes say their time in words.
+- It is the one place where red means "now" instead of an error: a small `danger` dot on a `danger-subtle` pill.
+- The dot pulses slowly; the pulse is off with reduced motion. Never use a red banner for live status.
+- Show it only while the class is live. Upcoming and ended classes show their time in words.

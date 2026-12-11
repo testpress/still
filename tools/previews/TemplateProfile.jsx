@@ -89,9 +89,9 @@ function Devices() {
 function Demo() {
   return (
     <div className="tpl-stage" style={{ gridTemplateColumns: 'repeat(4, 360px)' }}>
-      <div><p className="pv-cap">You — who, this week, everything personal</p><You /></div>
+      <div><p className="pv-cap">You — profile, this week, personal items</p><You /></div>
       <div><p className="pv-cap">Settings — grouped, current value on the right</p><Settings /></div>
-      <div><p className="pv-cap">Devices — the institute's limit, said plainly</p><Devices /></div>
+      <div><p className="pv-cap">Devices — the institute's device limit</p><Devices /></div>
       <div><p className="pv-cap">Sign out — say what goes and what stays</p><You dialog /></div>
     </div>
   );

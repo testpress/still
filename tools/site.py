@@ -16,6 +16,25 @@ REACT = ('https://unpkg.com/react@18.3.1/umd/react.production.min.js', 'https://
 # Satoshi isn't in the repo (licence) — the site loads it from Fontshare's own CSS API instead.
 FONT = 'https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap'
 ORDER = ['Start here', 'Foundations', 'Templates', 'Actions', 'Navigation', 'Content', 'Inputs', 'Learning', 'Live', 'Feedback', 'Overlays', 'Commerce', 'AI']
+SKIP = {'Cover'}
+# Human-readable page titles. Component names stay visible on each component page.
+TITLES = {
+    'GettingStarted': 'Getting started', 'Charts': 'Charts', 'Corners': 'Corner radii', 'Icon': 'Icons', 'Layout': 'Layout across window sizes',
+    'PatternSurface': 'Patterns', 'ScienceContent': 'Maths and science', 'Scripts': 'Indian scripts', 'SpacingRhythm': 'Spacing',
+    'Theming': 'Institutional theming', 'Transitions': 'Motion and transitions', 'TypeHierarchy': 'Type hierarchy',
+    'BottomNav': 'Bottom navigation', 'NavRail': 'Navigation rail', 'TemplateLive': 'Live class template',
+    'AiAnswer': 'AI answer', 'AiMark': 'AI mark', 'AiComposer': 'AI composer', 'OtpField': 'OTP field', 'KeyMoments': 'Key moments',
+    'TemplateAi': 'AI template', 'TemplateMockTest': 'Mock test template', 'TemplateCourseDetails': 'Course details template',
+    'TemplateSignIn': 'Sign-in template', 'TemplateStates': 'App states template', 'TemplateProfile': 'Profile and settings template',
+    'TemplateCheckout': 'Buying a course template', 'TemplateCourses': 'Course listing template', 'TemplateReview': 'Solutions review template',
+}
+
+def title_for(name):
+    if name in TITLES: return TITLES[name]
+    words = re.sub(r'(?<!^)([A-Z])', r' \1', name[8:] if name.startswith('Template') else name).split()
+    t = ' '.join([words[0]] + [w.lower() for w in words[1:]])
+    return t + ' template' if name.startswith('Template') else t
+
 BRANDS = [('#1f5fd1', 'Blue'), ('#0b7a55', 'Green'), ('#d9480f', 'Orange'), ('#6a3fb5', 'Purple'), ('#b3122e', 'Maroon')]
 
 def head(title, depth):
@@ -56,11 +75,14 @@ def main():
         m = re.search(r'@dsCard group="([^"]+)" height=(\d+) width=(\d+)(?: subtitle="([^"]*)")?', src)
         group, h, w, sub = (m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)) if m else ('Other', 600, 960, None)
         name = d.name
-        nice = ('Template · ' + re.sub(r'(?<!^)([A-Z])', r' \1', name[8:])) if name.startswith('Template') else name
+        if name in SKIP: continue
+        nice = title_for(name)
+        is_comp = not name.startswith('Template') and group not in ('Start here', 'Foundations')
         guide = (d / 'README.md').read_text() if (d / 'README.md').exists() else ''
         page = head(nice, 1) + bar(1, f'<span class="sx-crumb body">/ {html.escape(group)} / {html.escape(nice)}</span>')
         page += f'<main class="sx-main"><h1 class="headline">{html.escape(nice)}</h1>'
         if sub: page += f'<p class="body-l sx-sub">{html.escape(sub)}</p>'
+        if is_comp: page += f'<p class="body-s sx-code">Component: <code>{name}</code></p>'
         page += f'<div class="sx-stage" style="width:{w}px;min-height:{h}px">{src}</div>'
         if guide: page += f'<article class="sx-guide body">{md(guide)}</article>'
         page += '</main></body></html>'
@@ -72,8 +94,8 @@ def main():
     # Index
     groups = sorted({g for g, *_ in cards}, key=lambda g: (ORDER.index(g) if g in ORDER else 99, g))
     idx = head('Design system', 0) + bar(0) + '''<main class="sx-main"><h1 class="display">still.</h1>
-<p class="body-l sx-sub">Clarity through restraint. The mobile design system for Testpress white-label learning apps.
-Pick an institute colour and a theme above — every page follows.</p>
+<p class="body-l sx-sub">Clarity through restraint. The mobile design system for Testpress white-label learning apps.</p>
+<p class="body sx-sub">Use the controls at the top to choose an institute colour and a light or dark theme. Every page uses your choice.</p>
 <p class="body"><a class="sx-link" href="book.html">Read the brand book →</a></p>'''
     for g in groups:
         idx += f'<section class="sx-group"><h2 class="title-l">{html.escape(g)}</h2><ul class="sx-list">'
@@ -94,7 +116,7 @@ html,body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--
 .sx-ctl select,.sx-theme{font:inherit;color:var(--ink);background:var(--surface-secondary);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .sx-main{padding:40px 32px 80px;max-width:2400px}
 .sx-main h1{margin:0}
-.sx-sub{color:var(--ink-secondary);margin:8px 0 24px;max-width:720px}
+.sx-sub{color:var(--ink-secondary);margin:8px 0 24px;max-width:720px}\n.sx-code{color:var(--ink-tertiary);margin:-16px 0 24px}\n.sx-code code{font-size:.95em}
 .sx-link{color:var(--accent)}
 .sx-stage{position:relative;max-width:none;margin:8px 0 48px;padding:24px 20px;border-radius:16px;box-shadow:0 0 0 1px var(--border-subtle);overflow:auto}
 .sx-stage #root{padding:0}

@@ -1,12 +1,12 @@
-<!-- @dsCard group="Foundations" height=560 width=1120 subtitle="Shadows mean floating above the scroll plane" -->
+<!-- @dsCard group="Foundations" height=560 width=1120 subtitle="A shadow means the element floats above the scrolling content" -->
 <div id="root">
-  <div class="intro"><p class="title-m">Elevation</p><p class="body ink2">Four levels. Everything that scrolls with the page is flat. A shadow appears only when something floats above that content, and its strength tells you how far it floats.</p></div>
+  <div class="intro"><p class="title-m">Elevation</p><p class="body ink2">Four levels. Everything that scrolls with the page is flat. A shadow appears only when an element floats above that content; higher layers have stronger shadows.</p></div>
   <div class="row">
     <div class="col">
       <div class="stage">
         <div class="content"><b class="bar w60"></b><b class="bar w40 lt"></b><div class="flat"><b class="bar w50"></b><b class="bar w70 lt"></b></div><b class="bar w60"></b><b class="bar w30 lt"></b></div>
       </div>
-      <p class="label">elevation-0</p><p class="body-s ink2">Sections, rows, blocks, tiles. Flat — grouping comes from space and surface.</p>
+      <p class="label">elevation-0</p><p class="body-s ink2">Sections, rows, blocks, tiles. Flat; grouping comes from space and surface.</p>
     </div>
     <div class="col">
       <div class="stage">
@@ -29,10 +29,10 @@
         <div class="scrim"></div>
         <div class="dialog"><b class="bar w70"></b><b class="bar w90 lt"></b><b class="bar w60 lt"></b><div class="acts"><span></span><span class="p"></span></div></div>
       </div>
-      <p class="label">elevation-3 + scrim</p><p class="body-s ink2">Dialogs and menus — the only layer that floats mid-screen.</p>
+      <p class="label">elevation-3 + scrim</p><p class="body-s ink2">Dialogs and menus: the only layer that floats in the middle of the screen.</p>
     </div>
   </div>
-  <p class="rule body-s">Never use a shadow to make in-flow content “pop”, and never combine a shadow with a border.</p>
+  <p class="rule body-s">Never use a shadow to make in-flow content stand out, and never combine a shadow with a border.</p>
 </div>
 <style>
 html,body{margin:0;background:var(--surface)}

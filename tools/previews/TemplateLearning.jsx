@@ -105,7 +105,7 @@ function Demo() {
     <div className="tpl-stage" style={{ rowGap: 40 }}>
       <div><p className="pv-cap">Phone · portrait — video pinned edge to edge, lesson below</p><Phone /></div>
       <div><p className="pv-cap">Tablet · expanded — video and notes beside the chapter list</p><Tablet /></div>
-      <div style={{ gridColumn: '1 / -1' }}><p className="pv-cap">Phone · landscape — the video takes the whole screen; nothing else</p><Landscape /></div>
+      <div style={{ gridColumn: '1 / -1' }}><p className="pv-cap">Phone · landscape — the video fills the screen</p><Landscape /></div>
     </div>
   );
 }

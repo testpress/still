@@ -1,9 +1,9 @@
-**Disclosure** — a heading or question that opens to show more.
+**Disclosure** is a heading or question that expands to show more content.
 
-**Provide** `title`, `children`. Optional: `subtitle`, `defaultOpen`, or `open` + `onToggle`, and `divider` (on by default).
+**Provide** `title` and `children`. Optional: `subtitle`, `defaultOpen` (or `open` + `onToggle`), `divider` (on by default).
 
-- **For FAQs, syllabus units and "What's included"**, where most people want one or two answers, not all of them.
-- **Each opens on its own.** Opening one never closes another, so people can compare answers.
-- **The caret turns** when the section is open. The whole row is the button.
-- **Don't hide what everyone needs.** Price, dates and the main action stay visible, never inside a Disclosure.
-- Course chapters use `ChapterGroup`, which adds progress.
+- **Use it for FAQs, syllabus units and "What's included"**, where most readers need one or two answers, not all of them.
+- **Each section opens independently.** Opening one never closes another, so answers can be compared.
+- **The caret rotates** when the section is open. The whole row is the button.
+- **Don't hide essential information in it.** Price, dates and the main action stay visible.
+- For course chapters, use `ChapterGroup`, which adds progress.

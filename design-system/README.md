@@ -1,186 +1,220 @@
 **Clarity through restraint.** A design system by Testpress.
 
-*Quiet in appearance. Tactile in interaction.*
+still. is the design system for Testpress's white-labelled mobile LMS apps. Each institution sets its own accent colour; the layout, type, spacing and components are the same in every app.
 
-still. is the visual language of Testpress's white-labelled mobile LMS. Every institution sees its own colour, but the structure underneath is always the same: a quiet, white, typography-led interface where **space does the grouping**.
+The interface is white and typography-led, and spacing is the main way content is grouped.
 
-It covers foundations (colour and institutional theming, type, spacing, radii, surfaces, elevation, composition), the Phosphor icon set, and a React component library exposed as `window.Still`.
+It covers foundations (colour and institutional theming, type, spacing, radii, surfaces, elevation, composition), the Phosphor icon set, and a React component library.
+
+The components are exposed as `window.Still`.
 
 ## Start here
 
-- **Developers:** open *Start here → GettingStarted*. Tokens are the source of truth; native token files (Flutter, Compose, SwiftUI) and the institute-theming script are in `exports/`.
-- **Everyone:** *Start here → Accessibility* — contrast (measured), text size, touch, screen readers, and how to test.
+- **Developers:** open *Start here → Getting started*. Tokens are the source of truth.
+- Native token files (Flutter, Compose, SwiftUI) and the institute-theming script are in `exports/`.
+- **Everyone:** *Start here → Accessibility* covers measured contrast, text size, touch targets, screen readers and testing.
 
 ## The governing principle
 
 **Spacing first, surfaces second, borders last.**
 
-When two things need to be told apart, reach for these in order and stop at the first one that works:
+To separate two things, use these in order and stop at the first one that works:
 
-1. **Space.** Put more space *between* groups than *within* them. Most of a screen should be separated by nothing but `space-10` gaps on `surface`.
+1. **Space.** Put more space between groups than within them. Separate most of a screen with `space-10` gaps on `surface` and nothing else.
 2. **Surface.** If a set of items must read as one unit (a summary, a settings cluster, a selectable tile), place it on `surface-secondary` or `surface-accent` with `radius-lg`. No border.
-3. **Border.** Only when space and surface both fail — usually long, dense lists — add a 1px `border-subtle` hairline *between* rows. Never draw a box around a group.
+3. **Border.** Use a border only when space and surface are not enough, usually in long, dense lists. Add a 1px `border-subtle` line between rows.
+   Never draw a box around a group.
 
-Cards are allowed when they serve a purpose (a thing you can tap as a whole, a thing that holds state). They are never the default way to make a section.
+Use a card only when it has a purpose: an item that is tapped as a whole, or an item that holds state. Don't use cards as the default way to build a section.
 
 ## Content fundamentals
 
 - **Sentence case** everywhere: titles, buttons, tabs. "Continue learning", not "Continue Learning".
-- **Plain and direct**, second person: "Your tests", "You scored 72%". No exclamation marks in system copy.
-- **No emoji** in product UI. Status is a word ("Overdue", "Completed") plus colour, never colour alone.
-- **Numbers are Indian-formatted**: ₹1,20,000 · 2 December · 9:09 pm.
-- Keep labels short enough to fit two lines at `label` under a 64px tile.
+- **Plain and direct**, in the second person: "Your tests", "You scored 72%". No exclamation marks in system copy.
+- **No emoji** in product UI. Show status as a word ("Overdue", "Completed") plus colour, never colour alone.
+- **Indian number and date formats**: ₹1,20,000 · 2 December · 9:09 pm.
+- Keep labels short enough to fit two lines of `label` under a 64px tile.
 
 ## Colour
 
-The palette is almost entirely neutral. Colour is reserved for the institution's accent and for status.
+The palette is mostly neutral. Colour is used only for the institution's accent and for status.
 
-- Screen background is always `surface`: pure white in light, a cool near-black (#0f1216) in dark. Never tint the whole screen.
-- Cool neutral `surface-secondary` is the only grouping fill for neutral content; `surface-tertiary` is its pressed or nested state.
-- Text uses three inks: `ink` for what you read first, `ink-secondary` for what explains it, `ink-tertiary` for metadata. Don't introduce a fourth grey.
-- `ink-tertiary` is for small text on `surface`, `surface-secondary` and `surface-accent` only; on `surface-tertiary` use `ink-secondary`.
-- Status pairs: `success` / `success-subtle`, `warning` / `warning-subtle`, `danger` / `danger-subtle`. Status colours are fixed — they never follow the institution.
-- Destructive buttons add `danger-pressed` (ledge and pressed fill), `on-danger` (label on a danger fill: white in light, a deep red in dark — the same idea as `on-accent`) and `danger-subtle-pressed`.
-- Interactive outlines that are a control's only edge use `border-control` (3:1). Decorative outlines use `border-default`.
-- **One exception: the streak flame.** `flame-outer`, `flame-mid` and `flame-core` are real flame colours, used only by `Streak.Flame`. Fire has to look like fire. Never use them for text, buttons or anything else.
+- The screen background is always `surface`: white in light, a cool near-black (#0f1216) in dark. Never tint the whole screen.
+- `surface-secondary` (cool neutral) is the only grouping fill for neutral content. `surface-tertiary` is its pressed or nested state.
+- Text uses three inks: `ink` for primary text, `ink-secondary` for supporting text, `ink-tertiary` for metadata. Don't add a fourth grey.
+- Use `ink-tertiary` for small text on `surface`, `surface-secondary` and `surface-accent` only. On `surface-tertiary`, use `ink-secondary`.
+- Status pairs: `success` / `success-subtle`, `warning` / `warning-subtle`, `danger` / `danger-subtle`. Status colours are fixed and never follow the institution.
+- Destructive buttons add `danger-pressed` (ledge and pressed fill), `on-danger` and `danger-subtle-pressed`.
+- `on-danger` is the label colour on a danger fill: white in light, deep red in dark. It works the same way as `on-accent`.
+- An outline that is a control's only edge uses `border-control` (3:1). Decorative outlines use `border-default`.
+- **Exception: the streak flame.** `flame-outer`, `flame-mid` and `flame-core` are flame colours used only by `Streak.Flame`. Don't use them for text, buttons or anything else.
 
 ## Dark theme
 
-Dark is a selected palette, not an inversion. Every colour token has its own dark value, checked against the same contrast rules as light.
+Each colour token has its own dark value, chosen and checked against the same contrast rules as light. The dark theme is not an automatic inversion.
 
-- **Higher means lighter.** `surface` #0f1216 (the page) → `surface-secondary` #1a1e24 (groups) → `surface-raised` #22272e (sheets, dialogs). Shadows barely show on dark, so lightness carries elevation; shadows are deepened as a supporting cue. Never pure black — it smears on OLED screens while scrolling and makes white text glare.
-- **Inside a sheet**, grouped blocks on `surface-secondary` read as recessed wells — that is intended.
-- **Text** is off-white, never pure white. Headings and labels use `ink` (#eef1f5); reading paragraphs use `ink-body` (#d9dee6), a touch dimmer, so headings stay brightest and long text doesn't glare. `.st-content` applies it automatically.
-- **Colours are desaturated.** Vivid hues vibrate against dark backgrounds: the accent is a pastel with chroma ≤ 0.10 (OKLCH), status colours at about 0.105–0.125, and chart hues are eased by about 20%, each re-checked for contrast and colour-blind separation.
-- **Accent becomes a soft pastel** of the brand hue (L 0.80) with a **deep same-hue label** (`on-accent`, e.g. navy on light blue) — warm, crisp (≥ 7:1) and never muddy. The ledge (`accent-pressed`) is a mid-tone of the same hue.
-- **Outlined buttons stay unfilled** and switch to an `accent` label with a brighter outline (`ink-button`, `border-button`). A white label inside a faint outline reads as text on a dark screen; an accent label reads as an action.
-- **Status colours** are lighter and their subtle backgrounds are deep tints, so pills keep their meaning.
-- **Charts**: the categorical hues are re-stepped and desaturated for the dark surface and re-validated; `chart-neutral` gets darker so "you" still leads; the sequential ramp runs dark → light (low → high).
-- `surface-inverse` flips: snackbars and tooltips are light on a dark screen.
-- Follow the system setting by default; offer Light / Dark / System in settings.
+- **Higher surfaces are lighter:** `surface` #0f1216 (page) → `surface-secondary` #1a1e24 (groups) → `surface-raised` #22272e (sheets, dialogs).
+- Shadows are hard to see on dark backgrounds, so lightness indicates elevation; shadows are made deeper as a secondary cue.
+- Don't use pure black. It smears on OLED screens during scrolling and increases glare from white text.
+- **Inside a sheet**, grouped blocks on `surface-secondary` appear recessed. This is intended.
+- **Text** is off-white, never pure white. Headings and labels use `ink` (#eef1f5).
+- Reading paragraphs use `ink-body` (#d9dee6), slightly dimmer, to reduce glare in long text. `.st-content` applies it automatically.
+- **Colours are desaturated**, because saturated colours appear to vibrate on dark backgrounds.
+- The accent is a pastel with chroma ≤ 0.10 (OKLCH), status colours are about 0.105–0.125, and chart hues are reduced by about 20%. Each is re-checked for contrast and colour-blind separation.
+- **The accent is a pastel** of the brand hue (L 0.80). Its label, `on-accent`, is a deep shade of the same hue (for example, navy on light blue) at ≥ 7:1.
+- The ledge (`accent-pressed`) is a mid-tone of the same hue.
+- **Outlined buttons stay unfilled.** Their label switches to `accent` and the outline gets brighter (`ink-button`, `border-button`).
+- On a dark screen, a white label inside a faint outline looks like text; an accent label looks like an action.
+- **Status colours** are lighter, and their subtle backgrounds are deep tints, so status pills stay readable.
+- **Charts:** the categorical hues are re-stepped, desaturated and re-validated for the dark surface.
+- `chart-neutral` is darker so the student's own series stays dominant. The sequential ramp runs dark → light (low → high).
+- `surface-inverse` is reversed: snackbars and tooltips are light on a dark screen.
+- Follow the system setting by default, and offer Light / Dark / System in settings.
 
 ## Institutional theming
 
-An institution supplies **one brand colour**. A single formula derives every accent token for both themes; nobody picks them by hand. The formula ships as code — `Still.theme.derive(brand)` returns the tokens, `Still.theme.apply(brand)` writes them as CSS variables, and `Still.theme.check(tokens)` reports every contrast pair it guarantees. Native apps port the same steps.
+An institution supplies **one brand colour**. A single formula derives every accent token for both themes; none are picked by hand.
 
-All steps work in **OKLCH** on the brand's hue H; chroma is reduced automatically wherever a colour would fall outside sRGB. Lb and Cb are the brand's own lightness and chroma.
+The formula is code:
+
+- `Still.theme.derive(brand)` returns the tokens.
+- `Still.theme.apply(brand)` writes them as CSS variables.
+- `Still.theme.check(tokens)` reports every contrast pair it guarantees.
+- Native apps implement the same steps.
+
+All steps work in **OKLCH** on the brand's hue H. Chroma is reduced automatically wherever a colour would fall outside sRGB. Lb and Cb are the brand's own lightness and chroma.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `accent` | Brand, lightness lowered in 0.005 steps until **4.5:1 on `surface-secondary`** (so also on white and under white text). | **Soft pastel**: L 0.80, C ≤ 0.10. Glows on dark without vibrating. |
-| `on-accent` | White. | **Deep shade of the same hue**: L 0.27, C ≤ 0.11 — lowered further until ≥ 7:1 on the fill. Never neutral black. |
+| `accent` | Brand, with lightness lowered in 0.005 steps until **4.5:1 on `surface-secondary`** (so it also passes on white and under white text). | **Pastel**: L 0.80, C ≤ 0.10. |
+| `on-accent` | White. | **Deep shade of the same hue**: L 0.27, C ≤ 0.11, lowered further until ≥ 7:1 on the fill. Never neutral black. |
 | `accent-pressed` (ledge) | accent L − 0.07 (or + 0.07 if accent L < 0.35). | Mid-tone: L 0.71, C ≤ 0.11. |
 | `surface-accent` | L 0.965, C ≤ 0.025 | L 0.30, C ≤ 0.06 |
 | `surface-accent-strong` | L 0.925, C ≤ 0.05 | L 0.40, C ≤ 0.085 |
 | `surface-accent-pressed` | L 0.88, C ≤ 0.07 | L 0.46, C ≤ 0.095 |
 | `accent-ink` | L min(accent − 0.06, 0.42), accent's C | L 0.86, C ≤ 0.08 |
-| `chart-you` | = accent, lifted to L 0.45 if darker | L 0.68, C 0.10–0.14 (the pastel is too bright among chart hues) |
+| `chart-you` | = accent, raised to L 0.45 if darker | L 0.68, C 0.10–0.14 (the pastel is too bright among chart hues) |
 | `chart-seq-100…700` | L 0.95 → 0.34, C clamped 0.08–0.16, eased at the light end | L 0.25 → 0.85, C ≤ 0.14 |
-| `highlight` (marked for review) | **Macaw yellow** `#f2c41a` — unless the brand's hue is within 45° of it (orange, amber, gold, lime): then a deep shade of the brand, L 0.40. An institution may pass its own. | Macaw yellow, or a light tint of the brand, L 0.86 |
-| `on-highlight` | Whichever of a deep same-hue ink or white reads better on it (≥ 4.5:1) | Same rule |
+| `highlight` (marked for review) | **Macaw yellow** `#f2c41a`, unless the brand's hue is within 45° of it (orange, amber, gold, lime); then a deep shade of the brand, L 0.40. An institution may pass its own. | Macaw yellow, or a light tint of the brand, L 0.86 |
+| `on-highlight` | A deep same-hue ink or white, whichever has more contrast on it (≥ 4.5:1) | Same rule |
 
-**Guaranteed pairs** (checked for any brand colour — tested on blue, saffron, green, maroon, teal, yellow, purple, neon green, grey and black):
+**Guaranteed pairs.** These hold for any brand colour. They were tested on blue, saffron, green, maroon, teal, yellow, purple, neon green, grey and black.
 
 - Light: accent 4.5:1 on `surface-secondary`; white on accent 4.5:1; `accent-ink` 4.5:1 on every accent tint; `ink-tertiary` 4.5:1 on `surface-accent`.
 - Dark: `on-accent` ≥ 7:1 on the accent; accent 4.5:1 on the page; the ledge 3:1 on the page; `accent-ink` 4.5:1 on every accent tint.
 - Both: `on-highlight` 4.5:1 on `highlight`; dark `highlight` 3:1 on the page.
 
-**Why macaw yellow.** Blue with a bright yellow eye ring is the hyacinth macaw's palette — the yellow sits beside blue, purple, green, teal and most reds without fighting them. When the brand is itself yellow-orange, yellow would disappear into it, so the formula switches to the brand's own deep shade. Override with `Still.theme.derive(brand, { highlight: '#hex' })`.
+**Why yellow for `highlight`.** Yellow stays distinct next to blue, purple, green, teal and most reds. It is called macaw yellow after the colour of the hyacinth macaw's eye ring.
+
+When the brand is itself yellow-orange, yellow would not stand out from it, so the formula uses a deep shade of the brand instead.
+
+To override it, use `Still.theme.derive(brand, { highlight: '#hex' })`.
 
 Rules:
 
-- Only the accent tokens above, `highlight` / `on-highlight`, and `focus-ring` (which aliases `accent`) change per institution. Neutrals, inks and status colours never do.
-- Use the accent sparingly: one primary action per screen, links, active states, progress. A screen that is mostly accent has lost its hierarchy.
-- An institution whose brand is green or red still gets fixed status colours. Status is always labelled, so it cannot be confused with the accent.
-- Grey or black brands work (the formula yields a neutral accent) but lose the institutional feel — suggest the institution's secondary colour instead.
-- The institution's logo sits on `surface`; never place it on an accent fill.
+- Only these change per institution: the accent tokens above, `highlight` / `on-highlight`, and `focus-ring` (an alias of `accent`). Neutrals, inks and status colours never change.
+- Use the accent sparingly: one primary action per screen, links, active states, progress. If most of a screen is accent, the hierarchy is lost.
+- An institution whose brand is green or red still gets the fixed status colours. Status is always labelled, so it can't be confused with the accent.
+- Grey or black brands work (the formula produces a neutral accent), but the app then has little institutional colour. Suggest the institution's secondary colour instead.
+- Place the institution's logo on `surface`. Never place it on an accent fill.
 
 ## Charts
 
-Charts follow the same quiet rules as the rest of the interface: thin marks, horizontal grid lines only (`chart-grid`), one baseline (`chart-axis`), and every label in the text inks — never in the series colour.
+Charts follow the same rules as the rest of the interface: thin marks, horizontal grid lines only (`chart-grid`), and one baseline (`chart-axis`).
 
-**Colour by the job it does**
+All chart labels use the text inks, never the series colour.
 
-| Job | Tokens | Rule |
+**Choose colours by purpose**
+
+| Purpose | Tokens | Rule |
 | --- | --- | --- |
-| You vs others | `chart-you`, `chart-neutral` | The student's own data takes the institution accent; class average, topper or last attempt stays grey. The most common LMS chart — use this before reaching for categories. |
-| Categories (subjects, sections) | `chart-1` … `chart-6` | Assign in this fixed order, never cycled. The order keeps neighbours apart for colour-blind readers. More than six series → fold the rest into "Other" or split the chart. Scatter and dot plots: at most three. |
+| You vs others | `chart-you`, `chart-neutral` | The student's own data uses the institution accent; the class average, topper or last attempt stays grey. This is the most common LMS chart; consider it before using categories. |
+| Categories (subjects, sections) | `chart-1` … `chart-6` | Assign in this fixed order and never cycle. The order keeps neighbouring colours distinguishable for colour-blind readers. For more than six series, group the rest into "Other" or split the chart. Scatter and dot plots: three series at most. |
 | Magnitude (heatmaps, practice calendar) | `chart-seq-100` … `chart-seq-700` | One hue, light → dark, derived from the accent. Ordinal steps (tiers, levels) start at `chart-seq-300`. |
 | Change, above/below average | `chart-div-neg` … `chart-div-pos` | Orange ↔ blue with a grey midpoint. Never red ↔ green. |
-| Pass / fail, thresholds | `success`, `warning`, `danger` | Status colours keep their meaning — never used as "series 4". Always with an icon and a word. |
+| Pass / fail, thresholds | `success`, `warning`, `danger` | Status colours keep their meaning and are never used as an extra series. Always pair them with an icon and a word. |
 
 **Marks**
 
-- Bars: 18–26px wide, 4px rounded ends at the data edge only, square at the baseline; 2px gap between neighbouring bars and stacked segments.
-- Lines 2px; end-point markers 9px with a 2px `surface` ring. Label the last point directly ("You 74"), not every point.
-- Two or more series always get a legend above the chart; up to four are also labelled directly.
-- One y-axis per chart. Two measures with different scales are two charts.
-- Every chart has a hover/tap tooltip (`surface-inverse`, `radius-md`) and an accessible description; offer a table view for `chart-6` and `chart-neutral`, which sit below 3:1.
-- A single headline number is a stat (`display`), not a chart.
+- Bars: 18–26px wide, with 4px rounded ends at the data edge only and square at the baseline. 2px gap between neighbouring bars and stacked segments.
+- Lines: 2px. End-point markers: 9px with a 2px `surface` ring. Label the last point directly ("You 74"), not every point.
+- Two or more series always have a legend above the chart. Up to four series are also labelled directly.
+- One y-axis per chart. Two measures with different scales need two charts.
+- Every chart has a hover/tap tooltip (`surface-inverse`, `radius-md`) and an accessible description.
+- Offer a table view for `chart-6` and `chart-neutral`, which are below 3:1.
+- Show a single headline number as a stat (`display`), not as a chart.
 
 ## Typography
 
-One family: **Satoshi**, in Regular (400) and Medium (500). There is no bold — hierarchy comes from size, weight step and ink, not heaviness.
+One family: **Satoshi**, in Regular (400) and Medium (500). There is no bold. Hierarchy comes from size, the weight step and ink colour.
 
-- Screen titles use `headline` at regular weight; section headings use `title-l`.
+- Screen titles use `headline` at regular weight. Section headings use `title-l`.
 - A list row is `item` (Regular, in `ink`) over `body` (in `ink-secondary`), with `body-s` metadata in `ink-tertiary`. A single card or tile title uses `title-s` (Medium).
-- Reading content (lessons, questions) is `body-l`. Never set paragraphs below `body`.
-- **Medium (500) is for what you read as a name or act on**: headings, single card titles, button labels, chips, links, status pills, and the *active* item in navigation and segmented controls.
-- **Regular (400) for everything descriptive or repeated**: list-row titles (`item`), trailing amounts, body text, metadata, `caption` (quick-action captions, text-field labels), and *inactive* navigation and segment labels. Anything repeated across a grid stays Regular — eight Medium captions in a row read as noise.
-- Buttons use `label-l`; chips, links and active tabs use `label`; status pills use `body-s` size at Medium (13px/500) — the one repeated element that stays Medium, because it's a signal you scan for and thin coloured strokes lose their hue; badges use `label-s`; quick-action captions and field labels use `caption`.
-- `display` is for one hero figure per screen at most (a score, a rank, an amount). Use tabular figures for numbers that update.
-- Never pair two styles that differ by only one step on the same line of hierarchy; skip a step so the difference is obvious.
+- Reading content (lessons, questions) uses `body-l`. Never set paragraphs smaller than `body`.
+- **Medium (500)** is for names and things you act on: headings, single card titles, button labels, chips, links, status pills, and the *active* item in navigation and segmented controls.
+- **Regular (400)** is for descriptive or repeated text: list-row titles (`item`), trailing amounts, body text, metadata, `caption`, and *inactive* navigation and segment labels.
+- Anything repeated across a grid stays Regular, because a row of Medium captions is too heavy.
+- Buttons use `label-l`. Chips, links and active tabs use `label`. Badges use `label-s`. Quick-action captions and field labels use `caption`.
+- Status pills use `body-s` size at Medium (13px/500). They are the only repeated element in Medium, because they are scanned for and thin coloured strokes lose their hue.
+- Use `display` for at most one main figure per screen (a score, a rank, an amount). Use tabular figures for numbers that update.
+- Don't pair two styles that differ by only one step at the same level of hierarchy. Skip a step so the difference is clear.
 
 ### Indian scripts
 
-Satoshi covers Latin only. `--font-sans` continues with Noto Sans Devanagari, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi and Oriya, so every style falls back glyph by glyph to a face designed to sit beside it. Native apps use the platform's Noto faces on Android and the system Indian-script fonts on iOS.
+Satoshi covers Latin only. `--font-sans` continues with Noto Sans Devanagari, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi and Oriya.
+
+Each style falls back glyph by glyph to a Noto face designed for use with Latin text. Native apps use the platform's Noto faces on Android and the system Indian-script fonts on iOS.
 
 - Mark content with its language (`lang="hi"`, `"ta"`…), including user-generated text such as names and answers when the language is known.
-- **No letter-spacing** on Indian scripts: any tracking breaks the headline bar of Devanagari, Bengali and Gurmukhi and crowds conjuncts. The component styles reset it automatically for tagged content.
-- **Taller line heights** for marks above and below the line: body-l 28, body 24, body-s 22; titles and labels gain 4–8px. Applied automatically for tagged content.
-- Keep the same size and weight as Latin — don't enlarge Indian scripts to "match"; Noto is already drawn to Satoshi's proportions.
+- **No letter-spacing** on Indian scripts. Tracking breaks the headline bar of Devanagari, Bengali and Gurmukhi and crowds conjuncts. The component styles reset it for tagged content.
+- **Taller line heights** to fit marks above and below the line: body-l 28, body 24, body-s 22; titles and labels gain 4–8px. Applied automatically for tagged content.
+- Keep the same size and weight as Latin. Don't enlarge Indian scripts; Noto is already drawn to Satoshi's proportions.
 - Mixed rows are fine (English title, Hindi subtitle). Don't mix scripts within a single word or label.
-- Numbers stay in Western Arabic digits unless the institution asks for native digits.
+- Numbers use Western Arabic digits unless the institution asks for native digits.
 
 ### Text size settings
 
-Students may turn up the phone's text size. still. supports it fully.
+Students may increase the phone's text size. still. supports this.
 
 - Set every size in `sp` (Android) or with Dynamic Type (iOS) so it scales.
-- Support up to 200%. Above 130%, `display` and `headline` stop growing; reading text keeps scaling.
-- Containers grow with their text: buttons and fields get taller, rows wrap to more lines. Never clip or shrink text to fit.
+- Support up to 200%. Above 130%, `display` and `headline` stop growing; reading text continues to scale.
+- Containers grow with their text: buttons and fields get taller, and rows wrap to more lines. Never clip or shrink text to fit.
 - Primary button labels never truncate. At large sizes, side-by-side buttons stack vertically.
-- Bottom navigation labels stay one line; if they can't, hide labels and keep icons with accessible names.
+- Bottom navigation labels stay on one line. If they don't fit, hide the labels and keep the icons with accessible names.
 
 ### Maths and science
 
-Formulas are written in LaTeX and rendered with **KaTeX** (with the mhchem extension for chemistry). Wrap lessons, questions and explanations in `.st-content`.
+Write formulas in LaTeX and render them with **KaTeX** (with the mhchem extension for chemistry). Wrap lessons, questions and explanations in `.st-content`.
 
-- **All mathematics in LaTeX**, even a single variable. Variables italic; units, functions and chemical symbols upright.
-- KaTeX is scaled to `math-scale` (1.12em) so its x-height sits level with Satoshi.
-- **Number + unit** with a thin non-breaking space: `9.8\,\text{m/s}^2`. SI units; real minus, times and degree signs, never hyphens, "x" or "deg".
-- **Inline** maths for short expressions in a sentence; **display** maths for fractions, sums, matrices or more than one operator.
-- Display maths is left-aligned with the text, `space-4` above and below, and **scrolls sideways when too wide — never shrink it**.
-- **Figures** fill the reading column up to `figure-max-height` (320px) and open full screen on tap. Draw in `ink` and `accent`; grid lines in `border-subtle`; captions in `body-s`/`ink-tertiary`.
-- **Tables** (`.st-table`): header in `label`/`ink-secondary` with units in brackets, numbers right-aligned in tabular figures, `border-subtle` hairlines between rows.
-- In Indian-language questions, only the prose changes script; mathematics stays Latin.
-- Render with MathML output so screen readers can speak formulas; give every figure alt text that states what it shows.
+- **All mathematics in LaTeX**, even a single variable. Variables are italic; units, functions and chemical symbols are upright.
+- KaTeX is scaled to `math-scale` (1.12em) so its x-height matches Satoshi.
+- **Number + unit** with a thin non-breaking space: `9.8\,\text{m/s}^2`. Use SI units and real minus, times and degree signs, never hyphens, "x" or "deg".
+- Use **inline** maths for short expressions in a sentence. Use **display** maths for fractions, sums, matrices or more than one operator.
+- Display maths is left-aligned with the text, with `space-4` above and below. **When it is too wide, it scrolls sideways; never shrink it.**
+- **Figures** fill the reading column up to `figure-max-height` (320px) and open full screen on tap.
+- Draw figures in `ink` and `accent`, with grid lines in `border-subtle` and captions in `body-s`/`ink-tertiary`.
+- **Tables** (`.st-table`): header in `label`/`ink-secondary` with units in brackets, numbers right-aligned in tabular figures, `border-subtle` lines between rows.
+- In Indian-language questions, only the prose changes script; mathematics stays in Latin.
+- Render with MathML output so screen readers can read formulas aloud. Give every figure alt text that states what it shows.
 
 ## Spacing and layout
 
-Everything sits on a **4-point grid**. Use only the spacing tokens.
+All spacing is on a **4-point grid**. Use only the spacing tokens.
 
-- Horizontal screen margin is `margin-screen` (20px) on every screen. Headings, rows and the first item of a horizontal scroller all align to it; scrollers bleed off the right edge to hint at more.
+- The horizontal screen margin is `margin-screen` (20px) on every screen.
+- Headings, rows and the first item of a horizontal scroller align to it. Scrollers extend past the right edge to show there is more.
 - **Within** a group: `space-1` to `space-4`. **Between** groups in a section: `space-6`. **Between** sections: `space-10`. Above the first section on a top-level screen: `space-12`.
-- The gap between groups must be at least twice the gap inside them. If it isn't, the eye can't tell where one group ends.
+- The gap between groups must be at least twice the gap inside them. Otherwise it is hard to see where one group ends.
 - Section heading to its content: `space-4`.
-- **Measure to what the eye sees, not to boxes.** The 48px `Tabs` bar already carries about 14px of space above its labels — don't add a full section gap on top of it, or the margin doubles. Put the bar `space-2` (8px) below the content above, so the labels land about `space-6` (24px) away. A row of chips belongs to the block above it: `space-4` (16px).
-- Quick-action grids are four columns of 64px tiles with captions below at `space-2`.
+- **Measure the visible space, not the boxes.** The 48px `Tabs` bar already has about 14px of space above its labels.
+- Place the `Tabs` bar `space-2` (8px) below the content above it, so the labels are about `space-6` (24px) away. A full section gap would double the margin.
+- A row of chips belongs to the block above it: `space-4` (16px).
+- Quick-action grids are four columns of 64px tiles, with captions `space-2` below.
 - Content that scrolls under a bottom navigation ends with `space-16` of empty space.
 
 ## Layout across window sizes
 
-Layout follows the **width the app actually has**, not the device, so split-screen, foldables and tablets all behave correctly.
+Layout follows the **width available to the app**, not the device type. This keeps split-screen, foldables and tablets correct.
 
 | Window class | Width | Columns | Margin | Navigation | Panes |
 | --- | --- | --- | --- | --- | --- |
@@ -188,19 +222,23 @@ Layout follows the **width the app actually has**, not the device, so split-scre
 | Medium | 600–839px | 8 | `margin-medium` 32px | `NavRail` | One, wider |
 | Expanded | `bp-expanded` (840px) and up | 12 | `margin-expanded` 40px per pane | `NavRail` | List + detail |
 
-- **Never scale type, spacing or touch targets up on tablets.** Extra width buys more columns and panes, not bigger things.
+- **Never scale type, spacing or touch targets up on tablets.** Extra width is used for more columns and panes, not larger elements.
 - **Reading text** (lessons, explanations, question stems) is capped at `reading-width` (680px) and centred in its pane.
-- **Grids:** cards go 1 → 2 → 3 columns across the classes, `gutter-compact` 16px on phones and `gutter-wide` 24px from 600px. Quick actions keep 64px tiles and grow to 8 per row instead of stretching.
-- **List–detail** from 840px: a `list-pane-width` (360px) list beside the detail. The selected row uses `surface-accent`. Panes are separated by space and a single `border-subtle` hairline — never two cards side by side.
-- **Tests on expanded windows:** the question sits in the reading column; the question palette moves from a bottom sheet into a side pane.
-- **Sheets** from 600px are centred and capped at `sheet-max-width` (640px); **dialogs** grow to 400px. On expanded windows prefer a side pane over a sheet for anything longer than a short choice.
+- **Grids:** cards go 1 → 2 → 3 columns across the window classes, with `gutter-compact` 16px on phones and `gutter-wide` 24px from 600px.
+- Quick actions keep 64px tiles and increase to 8 per row instead of stretching.
+- **List–detail** from 840px: a list `list-pane-width` (360px) wide beside the detail. The selected row uses `surface-accent`.
+- Panes are separated by space and a single `border-subtle` line, never by two cards side by side.
+- **Tests on expanded windows:** the question is in the reading column, and the question palette moves from a bottom sheet into a side pane.
+- **Sheets** from 600px are centred and capped at `sheet-max-width` (640px). **Dialogs** grow to 400px.
+- On expanded windows, use a side pane instead of a sheet for anything longer than a short choice.
 - **Landscape phones** stay compact: no rail, and video goes full screen.
-- **`--page-margin`** is the content margin of the pane you're in. Edge-to-edge pieces (`Tabs`, `CardRow`, `ChipRow`) bleed by it. It defaults to `margin-screen`; a medium or expanded layout sets it on its content wrapper (`--page-margin: var(--margin-expanded)`).
-- Media queries can't read custom properties: use 600px and 840px literally, with a comment naming the token.
+- **`--page-margin`** is the content margin of the current pane. Edge-to-edge components (`Tabs`, `CardRow`, `ChipRow`) extend into it.
+- `--page-margin` defaults to `margin-screen`. A medium or expanded layout sets it on its content wrapper (`--page-margin: var(--margin-expanded)`).
+- Media queries can't read custom properties. Use 600px and 840px directly, with a comment naming the token.
 
 ## Corner radii
 
-Soft, but not bubbly. Radii stay small and close together (6 · 12 · 14 · 16) so shapes read as precise rather than inflated.
+Radii are small and close together (6 · 12 · 14 · 16), so shapes stay precise.
 
 - Buttons and text fields share `radius-md` (12px) so they line up side by side.
 - Chips, pills, search fields, icon buttons and avatars are fully round (`radius-full`).
@@ -221,183 +259,205 @@ Soft, but not bubbly. Radii stay small and close together (6 · 12 · 14 · 16) 
 | `surface-accent-strong` | Selected chip or segment; active nav indicator | Backgrounds |
 | `surface-inverse` | Snackbars and tooltips | Anything persistent |
 
-Vary surfaces across a screen the way the reference does: plain white for lists, a cool block for a cluster, tinted tiles for actions. Repeating the same card treatment for every section is the pattern to avoid.
+Vary surfaces across a screen: white for lists, a cool neutral block for a cluster, tinted tiles for actions. Avoid giving every section the same card treatment.
 
 ## Elevation
 
-Shadows mean **floating above the scroll plane**. In-flow content is always `elevation-0`.
+A shadow means the element **floats above the scrolling content**. Content in the normal flow is always `elevation-0`.
 
-- `elevation-1`: the floating action pill, a sticky header once content scrolls under it.
+- `elevation-1`: the floating action pill, and a sticky header once content scrolls under it.
 - `elevation-2`: bottom sheets, always with `scrim` behind.
 - `elevation-3`: dialogs and menus.
-- Never use a shadow to make a card "pop", and never combine a shadow with a border.
-- Stacking order uses the `layer-*` tokens: content, sticky, nav, floating, sheet, dialog, snackbar — lowest to highest. Snackbars sit above everything so confirmations are never hidden.
+- Never use a shadow to make a card stand out, and never combine a shadow with a border.
+- Stacking order uses the `layer-*` tokens, lowest to highest: content, sticky, nav, floating, sheet, dialog, snackbar. Snackbars are on top so confirmations are never hidden.
 
 ## Borders
 
 - Weights come from the `stroke-*` tokens: `stroke-hairline` 1px, `stroke-control` 1.5px for checkboxes, `stroke-focus` 2px for focus and error states.
-- `border-subtle`, 1px, between rows in long dense lists only, inset to start at the text (not the icon) and end at `margin-screen`.
+- `border-subtle`, 1px, between rows in long dense lists only. It starts at the text (not the icon) and ends at `margin-screen`.
 - `border-default` outlines neutral secondary buttons and unselected chips.
 - `border-control` outlines text fields and checkboxes.
 - No borders around sections, cards or surfaces.
 
 ## Motion
 
-Calm and physical: elements decelerate into place like light objects, with no bounce or overshoot. Motion explains where something came from — it never decorates.
+Elements decelerate into place, with no bounce or overshoot. Motion shows where something came from; it is not decoration.
 
 - Small state changes: `duration-short` with `ease-standard`.
 - Tactile press: `duration-instant` down, `duration-release` back up.
 - Sheets and dialogs enter with `duration-medium` + `ease-enter` and leave with `duration-exit` + `ease-exit`.
-- Honour the OS reduced-motion setting: replace movement with a `duration-short` crossfade.
+- Follow the OS reduced-motion setting: replace movement with a `duration-short` crossfade.
 
 ### Screen transitions
 
 | Moment | Transition | Timing |
 | --- | --- | --- |
-| **Going deeper** (list → course → lesson) | **Push:** the new screen slides in from 25% to the right while fading in; the old one stays put underneath. | `duration-long`, `ease-standard` |
-| **Going back** | **Pop:** the previous screen returns from 8% to the left while fading in. Back is quicker than forward. | `duration-medium` |
-| **Switching top-level places** (BottomNav, NavRail) | **Fade through:** the old screen fades out, the new one fades in from 98% scale. No sliding — these are peers, not a sequence. Each place keeps its scroll position. | `duration-medium` |
+| **Going deeper** (list → course → lesson) | **Push:** the new screen slides in from 25% to the right while fading in; the old one stays in place underneath. | `duration-long`, `ease-standard` |
+| **Going back** | **Pop:** the previous screen returns from 8% to the left while fading in. Back is faster than forward. | `duration-medium` |
+| **Switching top-level destinations** (BottomNav, NavRail) | **Fade through:** the old screen fades out and the new one fades in from 98% scale. No sliding, because the destinations are peers, not a sequence. Each keeps its scroll position. | `duration-medium` |
 | **Switching tabs** | Content crossfades; the underline slides. | `duration-short` / `duration-medium` |
-| **Next question in a test** | A crossfade with a 16px nudge in the direction of travel — fast enough never to slow a student down. | `duration-short` |
-| **Sheets, dialogs, menus** | Rise or grow from where they belong; leave faster than they came. | see above |
-| **Video to full screen** | The OS rotation; the player's controls fade back in once it settles. | `duration-medium` |
+| **Next question in a test** | A crossfade with a 16px shift in the direction of travel. | `duration-short` |
+| **Sheets, dialogs, menus** | Rise or grow from where they are anchored; leave faster than they enter. | see above |
+| **Video to full screen** | The OS rotation; the player's controls fade back in once it finishes. | `duration-medium` |
 
 ### Loading and changing content
 
-- **Under 300ms, show nothing.** After that, a skeleton in the final shape; when content arrives it fades in over `duration-short`. Nothing jumps.
-- **Images** fade in over `duration-medium` on their grey block.
+- **Under 300ms, show nothing.** After that, show a skeleton in the final shape. When content arrives, it fades in over `duration-short`. Nothing moves.
+- **Images** fade in over `duration-medium` on their grey placeholder.
 - **Adding to a list:** the row opens its space and fades in (`duration-short`). **Removing:** it collapses (`duration-exit`) and a Snackbar offers Undo.
-- **Numbers that change** (counts, scores, progress) update in place — progress bars and rings ease to the new value over `duration-medium`; text never counts up.
-- **Never animate the test timer**, prices, or anything someone must read under pressure.
+- **Numbers that change** (counts, scores, progress) update in place. Progress bars and rings ease to the new value over `duration-medium`; text values don't count up.
+- **Never animate the test timer**, prices, or anything that must be read under time pressure.
 
-## The tactile primary
+## The tactile primary button
 
-Quiet doesn't mean everything is flat — it means every visual element justifies its presence. The surrounding interface stays calm so that the one action that matters can feel physical.
+Most of the interface is flat. The primary action is the exception: it has a visible ledge and moves when pressed.
 
-- The `primary` button carries a 3px `ledge` in `accent-pressed`, drawn inside its 48px height. On press the face sinks into it in `duration-instant` and settles back in `duration-release`. No bounce, no gradient, no drop shadow.
+- The `primary` button has a 3px `ledge` in `accent-pressed`, drawn inside its 48px height.
+- On press, the face moves down into the ledge in `duration-instant` and returns in `duration-release`. No bounce, gradient or drop shadow.
 - Pair it with a light haptic tap on press.
-- Use it for commitment actions only: start, resume, continue, submit, join, pay. **One tactile button in view at a time**; repeated actions in lists and cards use `tonal`.
-- Everything else — secondary actions, filters, navigation, settings, admin — stays flat.
+- Use it for commitment actions only: start, resume, continue, submit, join, pay.
+- **Show one tactile button at a time.** Repeated actions in lists and cards use `tonal`.
+- Everything else (secondary actions, filters, navigation, settings, admin) stays flat.
 
 ## States and focus
 
-- **Overlays** (sheets, dialogs, menus): focus moves in, stays in, and returns to what opened them; Escape closes; the page behind doesn't scroll. They leave faster than they arrive (`duration-exit`, `ease-exit`).
-- Pressed fills on rows and cards bleed **8px** around the content, with corners at the inner radius + 8 so they stay concentric. Only the element's own button presses it — a nested icon button presses itself. (iOS needs a touch listener for pressed states; the bundle adds one.)
-- Pressed: the tactile primary sinks into its ledge; neutral fills step to `surface-tertiary`; tinted fills to `surface-accent-strong`.
+- **Overlays** (sheets, dialogs, menus): focus moves in, stays in, and returns to the element that opened them.
+- Escape closes an overlay, and the page behind doesn't scroll. Overlays leave faster than they enter (`duration-exit`, `ease-exit`).
+- Pressed fills on rows and cards extend **8px** around the content, with a corner radius of the inner radius + 8 so the corners stay concentric.
+- Only the element's own button triggers its pressed state; a nested icon button triggers only itself. iOS needs a touch listener for pressed states; the bundle adds one.
+- Pressed: the tactile primary moves into its ledge; neutral fills change to `surface-tertiary`; tinted fills to `surface-accent-strong`.
 - Focus (keyboard, switch access): 2px solid `focus-ring`, offset 2px, following the control's radius.
-- Disabled: `ink-disabled` text, fills drop to `surface-secondary`, no shadow.
-- **Tap targets are at least 48 × 48px**, even when the visible control is smaller (a 22px checkbox, a 20px icon). For labelled controls the whole row is the target.
+- Disabled: `ink-disabled` text, fills change to `surface-secondary`, no shadow.
+- **Tap targets are at least 48 × 48px**, even when the visible control is smaller (a 22px checkbox, a 20px icon). For labelled controls, the whole row is the target.
 
 ## Iconography
 
-Icons come from **Phosphor** (phosphoricons.com, MIT licence). The curated set lives in `assets/Icons` and in the `Icon` component.
+Icons come from **Phosphor** (phosphoricons.com, MIT licence). The curated set is in `assets/Icons` and in the `Icon` component.
 
-- Use the **Regular** weight everywhere. Its 1.5px-equivalent stroke matches Satoshi's regular weight.
-- **Fill** marks "on": the active item in `BottomNav` and `NavRail`, and a toggled-on `IconButton` (bookmarked, saved). The one exception is video play/pause, which is solid everywhere people watch video. No other weights (thin, light, bold, duotone).
-- Sizes are tokens: `icon-lg` 24px default; `icon-xl` 28px inside 64px quick-action tiles; `icon-md` 20px in large buttons and fields; `icon-sm` 16px in chips and pills.
-- Icons take the colour of the text they accompany: `ink`, `ink-secondary`, or `accent-ink` on accent surfaces.
-- Icons support labels; they rarely replace them. An icon-only control is an `IconButton` with a `label`.
-- **One meaning per icon**, across every institution's app: `hand-palm` is raise hand, `push-pin` is pinned, `flag` is mark for review, `bookmark-simple` is save for later, `star` is rating, `thumbs-up` / `thumbs-down` is feedback on AI answers, `chalkboard-teacher` is ask a teacher.
-- **AI has no icon.** No `sparkle`, no magic wand. AI is marked with the text "AI" (`AiMark`). The `Icon` component guide lists them.
-- No emoji or illustrations in their place. To add an icon, take it from Phosphor in Regular weight — never mix in another family. The `Icon` guide has the five steps.
+- Use the **Regular** weight everywhere. Its stroke, equivalent to 1.5px, matches Satoshi's regular weight.
+- **Fill** means "on": the active item in `BottomNav` and `NavRail`, and a toggled-on `IconButton` (bookmarked, saved).
+- The exception is video play/pause, which is solid in all video players. Don't use other weights (thin, light, bold, duotone).
+- Sizes are tokens: `icon-lg` 24px by default; `icon-xl` 28px inside 64px quick-action tiles; `icon-md` 20px in large buttons and fields; `icon-sm` 16px in chips and pills.
+- Icons use the colour of the text they accompany: `ink`, `ink-secondary`, or `accent-ink` on accent surfaces.
+- Icons support labels and rarely replace them. An icon-only control is an `IconButton` with a `label`.
+- **One meaning per icon**, in every institution's app. The `Icon` guide lists them.
+- For example: `hand-palm` is raise hand, `push-pin` is pinned, `flag` is mark for review, `bookmark-simple` is save for later.
+- `star` is rating, `thumbs-up` / `thumbs-down` is feedback on AI answers, `chalkboard-teacher` is ask a teacher.
+- **AI has no icon.** Don't use `sparkle` or a magic wand. Mark AI with the text "AI" (`AiMark`).
+- Don't use emoji or illustrations in place of icons. To add an icon, take it from Phosphor in the Regular weight; don't mix in other icon families. The `Icon` guide has the steps.
 
 ## AI
 
-AI is a helper inside the app, not a feature with its own look. **Same surfaces, type, spacing and colours as everything else.**
+AI features use the same surfaces, type, spacing and colours as the rest of the app. They have no separate visual style.
 
-**Who said it is always clear.** Anything written by AI carries the small text mark "AI" (`AiMark`) and, where it can, its sources ("From your course · Equations of motion · 12:30"). Teacher content never carries it. AI never imitates a teacher's name or photo.
+**Authorship is always shown.** Content written by AI carries the text mark "AI" (`AiMark`) and, where possible, its sources ("From your course · Equations of motion · 12:30").
 
-**No AI look.** No sparkles or wand icons, no purple, no gradients, no glow, no shimmer on finished text, no typing animation beyond a plain caret.
+Teacher content never carries the mark. AI never uses a teacher's name or photo.
 
-**Where it helps**
+**Not allowed:** sparkle or wand icons, purple, gradients, glow, shimmer on finished text, and typing animations other than a plain caret.
+
+**Where AI is used**
+
 - *Watching:* `Transcript` (tap to jump, search), `KeyMoments` summary, translated captions, "Ask about this moment".
-- *After a test:* "Why your answer was wrong" (`AiAnswer` above the teacher's solution), test analysis (`InsightCard`s: one finding, its evidence, one action), next steps.
-- *Doubts:* AI answers first, a teacher is one tap away ("Ask a teacher" on every answer); photo of a question in.
+- *After a test:* "Why your answer was wrong" (`AiAnswer` above the teacher's solution) and next steps.
+- *Test analysis:* `InsightCard`s, each with one finding, its evidence and one action.
+- *Doubts:* AI answers first, and a teacher is one tap away ("Ask a teacher" on every answer). Students can send a photo of a question.
 - *Practice:* hints in steps, "Similar question", adaptive sets.
 
-**Where it never goes**
+**Where AI is not used**
+
 - **During a live test.** No hints, chat or explanations until the test is submitted.
-- **In place of the teacher's solution.** AI explains *your* mistake; the solution stays the teacher's.
-- **As certainty about the future.** No rank or readiness predictions stated as fact.
+- **In place of the teacher's solution.** AI explains the student's mistake; the solution remains the teacher's.
+- **For predictions stated as fact.** No rank or readiness predictions presented as certain.
 
 **Behaviour**
-- Thinking says what it's doing in plain words ("Reading Lesson 4…"). Streaming can always be stopped. Errors say what happened and give one way out.
+
+- While working, AI says what it is doing in plain words ("Reading Lesson 4…"). Streaming can always be stopped. Errors say what happened and offer one way forward.
 - Every finished answer has feedback (helpful / not helpful → one-tap reason) and a one-line caveat: "AI can make mistakes. Check the working."
-- Limits are stated before they bite ("7 questions left today"), never as a surprise wall.
-- Maths in AI answers renders like everywhere else (`st-content`, KaTeX).
+- State limits before they are reached ("7 questions left today"). Don't block the student without warning.
+- Maths in AI answers renders the same as everywhere else (`st-content`, KaTeX).
 
 ## Offline and errors
 
-Students learn on shared phones, patchy mobile data and trains. Assume the connection will drop.
+Students use shared phones, unreliable mobile data and trains. Assume the connection will drop.
 
-- **Downloads always work.** Offline, everything downloaded stays usable; the rest says "Needs internet" in place. No pop-ups.
-- **A line, not a wall.** Connection changes are a `ConnectionBanner` under the top bar. Full-screen `SystemState` only when the screen has nothing to show.
-- **Blame the system.** "Something went wrong on our side" — never "Invalid request" or a bare error number.
+- **Downloads always work.** Offline, everything downloaded stays usable. Everything else shows "Needs internet" in place, with no pop-ups.
+- **Use a banner, not a blocking screen.** Connection changes appear in a `ConnectionBanner` under the top bar. Use a full-screen `SystemState` only when the screen has nothing to show.
+- **Errors take responsibility.** Say "Something went wrong on our side", not "Invalid request" or a bare error number.
 - **Never lose work.** Answers, notes and progress save on the phone first and sync later.
-- **Retry on its own** when the connection returns.
-- **One blocking screen:** Update required. Everything else has a way back.
+- **Retry automatically** when the connection returns.
+- **Only one blocking screen:** Update required. Every other state has a way back.
 
 ## Patterns
 
-When a screen needs a little brand texture — a drawer header, a section band, a promo strip — use a `PatternSurface`, not an illustration.
+For brand texture on a screen (a drawer header, a section band, a promo strip), use a `PatternSurface`, not an illustration.
 
-- **31 patterns, all from the accent:** six *scenes* — scattered line drawings of study things (study, science, maths, campus, exam, doodles) — four *ideas* with a meaning (ripple, building blocks, pixels, knowledge network) and 21 geometric ones. Each is a black tile used as a mask; the institute's colour fills it. No new colours, ever.
+- **31 patterns, all in the accent colour.**
+- Six *scenes* of scattered line drawings of study objects: study, science, maths, campus, exam, doodles.
+- Four *ideas* with a meaning: ripple, building blocks, pixels, knowledge network. And 21 geometric patterns.
+- Each pattern is a black tile used as a mask and filled with the institute's colour. Patterns never add colours.
 - **Three tones:** soft (accent tint), plain (white, faint), bold (accent ground).
-- **Fades keep text clean:** the pattern fades out on the side where text sits.
-- **One pattern per app** is a brand choice; **one patterned surface per screen** is the limit.
-- **Never behind learning content** — questions, solutions, tests, forms, chat or lists stay on plain surface.
+- **Fades keep text readable:** the pattern fades out on the side where text sits.
+- Use **one pattern per app** (a brand choice) and **one patterned surface per screen** at most.
+- **Never behind learning content.** Questions, solutions, tests, forms, chat and lists stay on a plain surface.
 
 ## Moments
 
-Festivals and national days get their own background for a few days — automatically. `Moments` is a `PatternSurface` that picks its pattern by date.
+Festivals and national days get their own background for a few days, switched on automatically. `Moments` is a `PatternSurface` that selects its pattern by date.
 
-- **20 moments:** New Year, Makar Sankranti, Pongal, Republic Day, Holi, Eid al-Fitr, International Women's Day, Tamil New Year, Easter, Eid al-Adha, Independence Day, Onam, Ganesh Chaturthi, Teachers' Day, Navratri · Dussehra, Ayudha · Saraswati Puja, Diwali, Guru Nanak Jayanti, Children's Day, Christmas.
-- **Same rules as patterns:** one colour (the accent), line drawings, light and dark. No deities, no people, no multicolour.
-- **Short and on time:** on from a day or three before, off after the day. Christmas is not up in November.
-- **Regional ones need a region:** Pongal, Tamil New Year, Onam and Ayudha Puja show only where the institute is.
-- **Institutes choose:** any moment can be turned off. Religious moments should be a switch in the institute's settings.
-- **Dates are data:** lunar dates move every year, and the Eids depend on the moon being sighted. Confirm them each year and push them from the backend.
-- **Where:** drawer header and home greeting band. Never on learning or test screens.
+- **20 moments.** January to May: New Year, Makar Sankranti, Pongal, Republic Day, Holi, Eid al-Fitr, International Women's Day, Tamil New Year, Easter, Eid al-Adha.
+- August to December: Independence Day, Onam, Ganesh Chaturthi, Teachers' Day, Navratri · Dussehra, Ayudha · Saraswati Puja, Diwali, Guru Nanak Jayanti, Children's Day, Christmas.
+- **Same rules as patterns:** one colour (the accent), line drawings, light and dark. No deities, no people, no multiple colours.
+- **Short windows:** a moment starts one to three days before the day and ends after it. For example, Christmas does not show in November.
+- **Regional moments need a region:** Pongal, Tamil New Year, Onam and Ayudha Puja show only in the institute's region.
+- **Institutes choose:** any moment can be turned off. Religious moments should be a setting in the institute's configuration.
+- **Dates are data:** lunar dates change every year, and the Eids depend on the moon being sighted. Confirm the dates each year and send them from the backend.
+- **Where:** the drawer header and the Home greeting band. Never on learning or test screens.
 
 ## Imagery
 
-Images are content, not decoration. Course covers, lesson thumbnails and teacher photos — never stock filler or illustration for its own sake.
+Images are content. Use course covers, lesson thumbnails and teacher photos; don't use stock images or illustrations as filler.
 
-- **Three proportions**, as tokens: `ratio-video` 16:9 (course covers, lesson thumbnails — the default), `ratio-cover` 3:4 (books, notes, test-series covers), `ratio-square` 1:1 (teacher photos, institute logos). Images are cropped to fit (`object-fit: cover`), never stretched.
+- **Three proportions**, as tokens: `ratio-video` 16:9 (course covers, lesson thumbnails; the default), `ratio-cover` 3:4 (books, notes, test-series covers).
+- `ratio-square` 1:1 (teacher photos, institute logos). Images are cropped to fit (`object-fit: cover`), never stretched.
 - **Corners:** `radius-md` for covers in cards, `radius-sm` for list thumbnails.
-- **While loading:** a `surface-tertiary` block in the final proportion, pulsing slowly; the image fades in over `duration-medium` when it arrives. Nothing shifts.
-- **If it fails:** the grey block stays, with a quiet icon in `ink-tertiary` (`graduation-cap` for courses, `play` for lessons). Never a broken-image glyph.
-- **Edge:** a 1px `media-edge` line inside every image, so a white diagram doesn't melt into a white screen, or a dark photo into a dark one. It should be felt, not seen.
-- **Text over images:** only small badges — a `StatusPill` in the top-left corner, or a duration on `media-scrim` bottom-right. Titles always sit below the image, never on it.
+- **While loading:** a `surface-tertiary` block in the final proportion, pulsing slowly. The image fades in over `duration-medium` when it arrives. Nothing shifts.
+- **If loading fails:** the grey block stays, with an icon in `ink-tertiary` (`graduation-cap` for courses, `play` for lessons). Never show a broken-image icon.
+- **Edge:** every image has a 1px `media-edge` line inside it, so a white diagram stays visible on a white screen and a dark photo on a dark one. The line should be barely visible.
+- **Text over images:** only small badges, such as a `StatusPill` in the top-left corner or a duration on `media-scrim` bottom-right. Titles always go below the image.
 - Images keep their colours in dark mode. No dimming filters.
 
 ## Components
 
-Components live in `components/` (React 18, global `window.Still`, styles in `components/bundle.css`). Each has a guideline and a live preview.
+Components are in `components/` (React 18, global `window.Still`, styles in `components/bundle.css`). Each has a guideline and a live preview.
 
 - **Actions:** `Button`, `IconButton`, `ActionPill`, `ActionBar`.
 - **Navigation:** `TopBar`, `BottomNav` (phones), `NavRail` (600px and wider), `Tabs` / `TabPanel`, `SegmentedControl`.
 - **Content:** `SectionHeader`, `ListRow` (with `Thumbnail`), `ListRowSkeleton` / `Skeleton`, `QuickAction`, `Card`, `CourseCard`, `ContinueCard`, `CardRow`, `Media`, `Avatar`.
 - **Selection and input:** `Chip`, `Switch`, `Checkbox`, `Radio` / `RadioGroup`, `SearchField`, `SearchBar` / `SearchSuggestions` / `Highlight` / `ChipRow`, `TextField`, `OtpField`, `SelectField`.
-- **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `ResultSummary`, `DateStrip`, `ScheduleRow`, `ExamCalculator` (only where the real exam has one — CAT basic, GATE scientific).
-- **Uploads:** `PhotoUpload` — answer sheets and doubt photos; saved on the phone first, never lost.
-- **Batches:** `BatchSwitcher` — only for students in two or more batches.
-- **Motivation:** `Leaderboard` (opens around you; no podium), `Streak` (a small real flame, lit and flickering once today is done; rest days keep it).
-- **First launch:** `Onboarding` — three slides at most, Skip always there, the institute's pattern as art.
-- **Certificates:** `Certificate` (the A4 document — one layout for app and PDF), `CertificateCard` (preview, Download PDF, Share; or what's left).
-- **More content:** `Banners` (Home promos — swipe, no auto-play), `NoticeRow` (the notice board), `Disclosure` (FAQs and sections that open).
+- **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `DateStrip`, `ScheduleRow`.
+- **Tests:** `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `ResultSummary`.
+- **Exam calculator:** `ExamCalculator`, only where the real exam has one (CAT basic, GATE scientific).
+- **Uploads:** `PhotoUpload` for answer sheets and doubt photos. Photos are saved on the phone first, so they are never lost.
+- **Batches:** `BatchSwitcher`, only for students in two or more batches.
+- **Motivation:** `Leaderboard` (opens on the student's own position; no podium) and `Streak` (a flame that is lit once today's study is done; rest days keep the streak).
+- **First launch:** `Onboarding`: three slides at most, Skip always available, the institute's pattern as artwork.
+- **Certificates:** `Certificate` (the A4 document; one layout for app and PDF) and `CertificateCard` (preview, Download PDF, Share; or progress towards it).
+- **More content:** `Banners` (Home promos; swipe, no auto-play), `NoticeRow` (the notice board), `Disclosure` (FAQs and expandable sections).
 - **Feedback and fields:** `Callout` (a message inside the page), `RatingPrompt` (rate a class), `DateField` (date and time with the phone's own picker).
 - **Feedback:** `StatusPill`, `ProgressBar`, `ProgressRing`, `StepIndicator`, `Snackbar`, `EmptyState`.
 - **Overlays:** `BottomSheet`, `Dialog`, `Menu`, `InfoTip`.
 - **AI:** `AiMark`, `AiAnswer` (with `.Source`, `.Feedback`, `.Thinking`), `ChatMessage`, `AiComposer`, `Transcript`, `KeyMoments`, `InsightCard`, `HintSteps`.
 - **Live and doubts:** `LiveBadge`, `LiveCard`, `LiveChat`, `LivePoll`, `DoubtRow`; `VideoPlayer` has a `live` mode.
-- **Patterns:** `PatternSurface` (31 patterns — 6 scenes, 4 ideas, 21 geometric; tones soft · plain · bold, fades), `Moments` (20 festival and national-day backgrounds that switch on by date).
+- **Patterns:** `PatternSurface` (31 patterns: 6 scenes, 4 ideas, 21 geometric; tones soft · plain · bold; fades) and `Moments` (20 festival and national-day backgrounds selected by date).
 - **Notifications and account:** `NotificationRow`, `ListSection`, `ProfileHeader`, `StatRow`, `DeviceRow`.
 - **Offline and states:** `StorageMeter`, `ConnectionBanner`, `SystemState`; `LessonRow offline`; more `DownloadButton` states.
 - **Sign in and buying:** `ResendCode`, `PriceTag`, `PlanOption`, `CouponField`, `OrderSummary`, `ResultPanel`.
 
-Build a screen from `SectionHeader` + content on `surface`, separated by `space-10`. Reach for `Card` only when a group is genuinely one object. Components carry no outer margin; the screen supplies `margin-screen` and the gaps.
+Build a screen from `SectionHeader` + content on `surface`, separated by `space-10`. Use `Card` only when a group is one object.
+
+Components have no outer margin; the screen supplies `margin-screen` and the gaps.
 
 ## Name and logo
 
-The system is written **still.** — lowercase, with the full stop — and set in Satoshi Medium. There is no drawn mark. In the product, each institution's own logo appears in its place.
+The system name is written **still.** in lowercase, with the full stop, and set in Satoshi Medium. There is no logo mark. In the product, each institution's own logo is used instead.

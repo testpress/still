@@ -1,9 +1,10 @@
-**LiveChat** — chat under a live class.
+**LiveChat** is the chat under a live class.
 
-**Provide** `messages` (`{name, text, role: student|teacher|me}`), `onSend`; optional `pinned` (`{name, text}`), `slowMode` (seconds), `disabled`, `onRaiseHand` + `handRaised`.
+**Provide** `messages` (`{name, text, role: student|teacher|me}`) and `onSend`. Optional: `pinned` (`{name, text}`), `slowMode` (seconds), `disabled`, `onRaiseHand` + `handRaised`.
 
-- One line per message: name in Medium, then the text. Teachers: name in `accent-ink` plus a small "Teacher" label — not a coloured bubble. Your own: "You".
-- A pinned note from the teacher sits on top in `surface-secondary` with a pin.
-- The box says the rules before you hit them: "Slow mode · 10s", "Chat is off for this class".
-- **Raise hand** is a tonal round button beside the box; raised, it turns `highlight` (macaw yellow) — the same colour that means "flagged for attention" elsewhere.
-- Newest at the bottom; auto-scrolls only when you're already at the bottom.
+- One line per message: the name in Medium, then the text. The student's own messages are labelled "You".
+- Teachers' names are in `accent-ink` with a small "Teacher" label, not a coloured bubble.
+- A pinned note from the teacher is at the top on `surface-secondary`, with a pin icon.
+- The input states the rules in advance: "Slow mode · 10s", "Chat is off for this class".
+- **Raise hand** is a tonal round button beside the input. When raised, it is `highlight` (macaw yellow), the colour used elsewhere for items flagged for attention.
+- Newest messages are at the bottom. It scrolls automatically only when the student is already at the bottom.

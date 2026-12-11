@@ -1,9 +1,10 @@
-Grey placeholders that hold the shape of content while it loads.
+**Skeleton** shows grey placeholders in the shape of content while it loads.
 
-**Provide** `ListRowSkeleton` with `leading` and `count` for lists; `Skeleton` with `width`, `height`, `radius` or `circle` for anything else.
+**Provide** `ListRowSkeleton` with `leading` and `count` for lists, or `Skeleton` with `width`, `height`, `radius` or `circle` for anything else.
 
-- Blocks are `surface-tertiary` with a slow pulse (1.4s, to half opacity and back). With reduced motion they hold still.
-- **Match the real layout**: same row height, same leading shape (icon tile, avatar circle, 16:9 thumbnail), text bars at title and subtitle height. Nothing should jump when content arrives.
-- Show at most one screen's worth — 4 to 6 rows. Never a skeleton for a button or a heading you already know.
-- Wrap the group in an element with `aria-busy="true"` and the label "Loading" (`ListRowSkeleton` does this), so screen readers hear one announcement, not every bar.
-- Under 300ms, show nothing; a flash of skeleton is worse than a short wait.
+- Blocks are `surface-tertiary` with a slow pulse (1.4s, to half opacity and back). With reduced motion, they don't pulse.
+- **Match the real layout:** the same row height, the same leading shape (icon tile, avatar circle, 16:9 thumbnail), and text bars at title and subtitle height.
+- Nothing should move when the content arrives.
+- Show at most one screen of placeholders, 4 to 6 rows. Don't use a skeleton for a button or heading that is already known.
+- Wrap the group in an element with `aria-busy="true"` and the label "Loading" (`ListRowSkeleton` does this), so screen readers announce it once.
+- Under 300ms, show nothing. A brief flash of skeleton is worse than a short wait.

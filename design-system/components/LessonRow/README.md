@@ -1,31 +1,44 @@
-One item in a course's chapter list: a video, notes, a test, a live class or audio. It says **what it is, how long, whether you've done it, and whether it's on your phone.**
+**LessonRow** is one item in a course's chapter list: a video, notes, a test, a live class or audio.
 
-**Provide** `type`, `title`, `onClick`; usually `index` and `meta` (duration, pages, questions); then any of `thumbnail`, `status`, `progress`, `playing`, `download`, `live`, `locked`.
+It shows **what the item is, how long it takes, whether the student has finished it, and whether it is downloaded.**
 
-Built on `ListRow`, so pressed, selected and disabled behave the same.
+**Provide** `type`, `title` and `onClick`, usually with `index` and `meta` (duration, pages, questions). Optional: `thumbnail`, `status`, `progress`, `playing`, `download`, `live`, `locked`.
 
-### What it is
-- Videos with a cover use a 16:9 `thumbnail`; everything else gets a 40px tile with the type's icon: `play-circle` video, `file-text` notes, `exam` test, `video-camera` live, `headphones` audio.
-- The meta line starts with the type in words — "Notes · PDF · 6 pages" — so it never relies on the icon alone.
-- `index` ("3.") sits before the title in the title's own colour, tabular — it's part of the name.
-- **One leading style per list.** Inside a `ChapterGroup`, use tiles: they're the same 40px as the chapter ring, so header and lessons share one column and the text lines up. Use thumbnails only for lists that are all videos (recently watched, search results) — never mix the two.
+It is built on `ListRow`, so the pressed, selected and disabled states work the same way.
+
+### Type
+
+- Videos with a cover use a 16:9 `thumbnail`. Other types use a 40px tile with the type's icon:
+  `play-circle` video, `file-text` notes, `exam` test, `video-camera` live, `headphones` audio.
+- The meta line starts with the type in words ("Notes · PDF · 6 pages"), so it never relies on the icon alone.
+- `index` ("3.") comes before the title, in the title's colour, with tabular figures; it is part of the name.
+- **Use one leading style per list.** Inside a `ChapterGroup`, use tiles. They are the same 40px as the chapter ring, so the header and lessons share one column and the text aligns.
+- Use thumbnails only for lists that contain only videos (recently watched, search results). Never mix tiles and thumbnails.
 
 ### Done, in progress, playing
-- **Done** (`status="done"`): one signal only — a 16px `success` tick on the bottom-right corner of the leading visual, ringed in `surface` so it reads as sitting on top. Tiles and thumbnails get the same tick; a watched thumbnail drops its duration and progress bar, since both are finished. Screen readers hear "Done." before the details. No extra "Done" text in the meta line — the tick says it.
-- **In progress**: videos show watched progress on the thumbnail; other types show "40% ·" in the meta line.
-- **Playing** (`playing`): the row is selected — `surface-accent` fill, title in `accent-ink`, meta "Playing · 11 min left". One per list.
 
-### On the phone
-- `download` adds a `DownloadButton` at the end: ↓ to download → a ring with the percentage (tap to cancel) → a filled `arrow-circle-down` in `accent` once it's on the phone (tap to remove).
+- **Done** (`status="done"`): a 16px `success` tick on the bottom-right corner of the leading visual, with a `surface` ring so it sits on top.
+- Tiles and thumbnails get the same tick. A watched thumbnail no longer shows its duration and progress bar.
+- Screen readers announce "Done." before the details. The meta line doesn't repeat "Done".
+- **In progress:** videos show watched progress on the thumbnail; other types show "40% ·" in the meta line.
+- **Playing** (`playing`): the row is selected: `surface-accent` fill, title in `accent-ink`, meta "Playing · 11 min left". One per list.
+
+### Downloads
+
+- `download` adds a `DownloadButton` at the end: ↓ to download, then a ring with the percentage (tap to cancel).
+- Once downloaded, it shows a filled `arrow-circle-down` in `accent` (tap to remove).
 
 ### Live classes
-- **Upcoming**: meta leads with the time ("Today, 6:00 PM"); a 🔔 toggle at the end sets a reminder.
-- **Live now**: a `danger` "Live" pill at the end; meta "Live now".
-- **Recorded**: becomes a normal video.
+
+- **Upcoming:** the meta line starts with the time ("Today, 6:00 PM"). A bell toggle at the end sets a reminder.
+- **Live now:** a `danger` "Live" pill at the end; meta "Live now".
+- **Recorded:** shown as a normal video.
 
 ### Locked
-- `locked="buy"` — part of a paid plan: stays tappable (to explain how to unlock), with a lock icon. Say it in the meta: "Pro · 16 min".
-- `locked="release"` + `releaseDate` — not out yet: disabled, meta "Releases 8 December".
+
+- `locked="buy"`: part of a paid plan. It stays tappable (to explain how to unlock) and shows a lock icon. The meta line says so: "Pro · 16 min".
+- `locked="release"` + `releaseDate`: not released yet. Disabled, with meta "Releases 8 December".
 
 ### Offline
-`offline` — when there's no connection, a lesson that isn't downloaded dims, says **Needs internet** and can't be opened. Downloaded lessons stay normal.
+
+`offline`: with no connection, a lesson that isn't downloaded is dimmed, shows **Needs internet** and can't be opened. Downloaded lessons stay normal.

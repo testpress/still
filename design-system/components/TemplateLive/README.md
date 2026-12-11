@@ -1,17 +1,26 @@
-**Live class** — schedule, in class, poll, behind live.
+**Live class template:** the schedule, the class itself, a poll, and catching up after pausing.
 
 ### Schedule
-Today / Yesterday with `LiveCard`s: live now (Join class), later (Remind me), ended (Watch recording).
+
+`LiveCard`s grouped under Today and Yesterday: live now (Join class), later (Remind me), ended (Watch recording).
 
 ### In class
-`VideoPlayer` with `live` — "● Live · 1,240 watching" instead of the time, no speed control, the seek bar full and red. Under it, the class title and teacher, then `LiveChat` filling the rest: pinned note, messages, the box and **Raise hand**.
+
+`VideoPlayer` with `live`: "● Live · 1,240 watching" replaces the time, there is no speed control, and the seek bar is full and red.
+
+Below the player: the class title and teacher, then `LiveChat` in the remaining space, with the pinned note, messages, the input and **Raise hand**.
 
 ### Poll
-`LivePoll` slides in above the chat; after voting, results show at once.
+
+`LivePoll` slides in above the chat. After voting, the results show immediately.
 
 ### Behind live
-After pausing or seeking back, the time row says "0:42 behind · Go live" — one tap back to the edge. Raised hand shows in yellow; slow mode is stated in the box.
+
+After pausing or seeking back, the time row shows "0:42 behind · Go live"; one tap returns to the live edge.
+
+A raised hand is shown in yellow, and slow mode is stated in the input.
 
 ### Rules
-- Never autoplay sound when a class page opens; join muted if the student was in another app.
-- Recording replaces the live view when the class ends — same page, "Recording ready in about 30 min" until then.
+
+- Never play sound automatically when a class page opens. Join muted if the student was in another app.
+- When the class ends, the recording replaces the live view on the same page, with "Recording ready in about 30 min" until it is available.

@@ -29,7 +29,7 @@ function Demo() {
       <div className="sp-col"><p className="pv-cap">Reading — bookmark is on (fill), downloaded (fill)</p>
         <div className="sp-phone"><Reader title="Laws of Motion — Notes" pages={pages} page={page} firstPage={12} onPage={setPage} total={32} bookmarks={bm} onBookmark={toggle}
           onContents={() => {}} downloaded={dl} onDownload={() => setDl(!dl)} zoom={zoom} onZoom={setZoom} onBack={() => {}} /></div></div>
-      <div className="sp-col"><p className="pv-cap">Tap the page — bars step away</p>
+      <div className="sp-col"><p className="pv-cap">Tap the page — the bars hide</p>
         <div className="sp-phone"><Reader title="Laws of Motion — Notes" pages={pages} firstPage={12} page={12} total={32} bookmarks={bm} onBookmark={toggle} chrome={false} onBack={() => {}} /></div></div>
       <div className="sp-col"><p className="pv-cap">Contents and bookmarks — in a sheet</p>
         <div className="sp-phone"><Reader title="Laws of Motion — Notes" pages={pages} firstPage={12} page={12} total={32} bookmarks={bm} onBookmark={toggle} onContents={() => {}} downloaded onDownload={() => {}} onBack={() => {}} />

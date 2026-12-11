@@ -16,7 +16,7 @@ function Demo() {
       <header>
         <p className="label" style={{ color: 'var(--accent-ink)', margin: 0 }}>Accessibility</p>
         <h1 className="headline" style={{ margin: '8px 0 12px' }}>Every student, every phone</h1>
-        <p className="body-l ink2" style={{ margin: 0, maxWidth: 640 }}>Students use cheap phones in bright sunlight, with large text, in Hindi or Tamil, with TalkBack, on a train. Design for that student first — everyone else benefits.</p>
+        <p className="body-l ink2" style={{ margin: 0, maxWidth: 640 }}>Students use low-cost phones in bright sunlight, with large text, in Hindi or Tamil, with TalkBack, on a train. Design for these conditions first; the result works for every student.</p>
       </header>
 
       <Section icon="eye" title="Contrast — measured, not guessed">

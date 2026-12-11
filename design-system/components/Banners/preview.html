@@ -1,4 +1,4 @@
-<!-- @dsCard group="Content" height=600 width=800 subtitle="Home promos — swipe, the next one peeks, no auto-play" -->
+<!-- @dsCard group="Content" height=600 width=800 subtitle="Home promos: swipe between them, no auto-play" -->
 <div id="root"></div>
 <script>
 const { Banners, SectionHeader, ListRow } = window.Still;
@@ -8,7 +8,7 @@ function Phone({ items }) {
   } }))));
 }
 function Demo() {
-  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Three banners \u2014 the next one peeks; swipe or tap a dot"), /* @__PURE__ */ React.createElement(Phone, { items: BANNERS.map((src, i) => ({ src, alt: ["NEET 2027 target batch, admissions open", "Scholarship test on Sunday 21 December, up to 90% off", "Crash course starts 5 January"][i], onClick: () => {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Three banners \u2014 part of the next one is visible; swipe or tap a dot"), /* @__PURE__ */ React.createElement(Phone, { items: BANNERS.map((src, i) => ({ src, alt: ["NEET 2027 target batch, admissions open", "Scholarship test on Sunday 21 December, up to 90% off", "Crash course starts 5 January"][i], onClick: () => {
   } })) })), /* @__PURE__ */ React.createElement("div", { className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "One banner \u2014 full width, no dots"), /* @__PURE__ */ React.createElement(Phone, { items: [{ src: BANNERS[1], alt: "Scholarship test on Sunday 21 December, up to 90% off", onClick: () => {
   } }] })));
 }

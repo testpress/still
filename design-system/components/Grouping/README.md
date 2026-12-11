@@ -1,1 +1,5 @@
-Specimen of the governing composition rule: spacing first, surfaces second, borders last. Separate sections with `space-10`, keep within-group gaps at most half the between-group gap, use `surface-secondary` for genuine units, and `border-subtle` hairlines only between rows of long dense lists.
+This page shows the governing principle: spacing first, surfaces second, borders last.
+
+- Separate sections with `space-10`. Keep gaps inside a group at most half the gap between groups.
+- Use `surface-secondary` only for groups that are one unit.
+- Use `border-subtle` lines only between rows of long, dense lists.

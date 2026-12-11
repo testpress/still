@@ -8,7 +8,7 @@ function Demo() {
   return (
     <div className="sp">
       {[0, 1, 2].map((n) => (
-        <div key={n} className="sp-col"><p className="pv-cap">{['1 · Skip is always there', '2 · Swipe or Next', '3 · Get started — no Skip needed'][n]}</p>
+        <div key={n} className="sp-col"><p className="pv-cap">{['1 · Skip is always available', '2 · Swipe or Next', '3 · Get started — no Skip needed'][n]}</p>
           <div className="sp-phone"><Onboarding slides={SLIDES} start={n} onSkip={() => {}} onDone={() => {}} /></div></div>
       ))}
     </div>

@@ -82,11 +82,11 @@ function Demo() {
       <header>
         <p className="label" style={{ color: 'var(--accent-ink)', margin: 0 }}>For developers</p>
         <h1 className="headline" style={{ margin: '8px 0 12px' }}>Build an institute's app with still.</h1>
-        <p className="body-l ink2" style={{ margin: 0, maxWidth: 620 }}>Tokens are the source of truth. On the web, use the components as they are. In native apps, use the token files and rebuild each component from its preview and guideline — same names, same states, same rules.</p>
+        <p className="body-l ink2" style={{ margin: 0, maxWidth: 620 }}>Tokens are the source of truth. On the web, use the components directly. In native apps, rebuild each component from the token files, its preview and its guideline.</p>
       </header>
 
       <div className="gs-map">
-        {[['palette', 'tokens.json', 'Colour, type, space, radius, motion — light and dark'], ['squares-four', 'components/', '86 components, each with a live preview and a guideline'], ['exam', 'Templates', '15 screen templates — the reference for every screen'], ['book-open', 'README.md', 'The brand book — the why behind every rule']].map(([i, t, d]) => (
+        {[['palette', 'tokens.json', 'Colour, type, space, radius, motion — light and dark'], ['squares-four', 'components/', 'Every component, with a live preview and a guideline'], ['exam', 'Templates', 'Screen templates, the reference for every screen'], ['book-open', 'README.md', 'The brand book: the reasons behind each rule']].map(([i, t, d]) => (
           <div key={t} className="gs-tile"><Icon name={i === 'palette' ? 'gear-six' : i} size={22} /><p className="label-l" style={{ margin: '12px 0 4px' }}>{t}</p><p className="body ink2" style={{ margin: 0 }}>{d}</p></div>
         ))}
       </div>
@@ -103,17 +103,17 @@ function Demo() {
       </Step>
 
       <Step n="2" title="Theme it for the institute">
-        <p className="body-l ink2">Each institute gives one brand colour. Run it through the derive script once — on your server or in CI — and ship the JSON. It returns the full accent set for light and dark, the highlight colour, and a contrast report.</p>
+        <p className="body-l ink2">Each institute provides one brand colour. Run the derive script once (on your server or in CI) and ship the JSON: accents for light and dark, the highlight colour and a contrast report.</p>
         <Code>{`node exports/brand/derive.mjs "#1d6b5f" > brand.json
 # exit code 2 = a contrast check failed; the report says which pair`}</Code>
         <Code>{s.brand}</Code>
-        <p className="body ink2">Only accent tokens change per institute. Surfaces, ink, status colours and spacing never do — that's what keeps every app calm.</p>
+        <p className="body ink2">Only accent tokens change per institute. Surfaces, ink, status colours and spacing never change, so every app has the same structure.</p>
       </Step>
 
       <Step n="3" title="Build screens from tokens">
         <Code>{s.use}</Code>
         <ul className="gs-rules body-l">
-          <li><b>No raw values.</b> Every colour, size, radius and duration is a token. A hex code in a screen is a bug.</li>
+          <li><b>No raw values.</b> Every colour, size, radius and duration is a token. Don't use hex codes or raw values in screens.</li>
           <li><b>Same names.</b> A native <code>ListRow</code> has the same props and states as the web one. Read the component's guideline before building it.</li>
           <li><b>One tactile primary per screen.</b></li>
           <li><b>Start from a template.</b> Home, Courses, Learning, Assessment, Review, AI, Sign in, Checkout, Live, Doubts, Downloads, States, Notifications, You.</li>
@@ -121,7 +121,7 @@ function Demo() {
       </Step>
 
       <Step n="4" title="Icons">
-        <p className="body-l ink2">Phosphor, Regular weight, from the curated set only (<code>assets/Icons</code>). Fill only means "on" (and play/pause). Flutter: <code>phosphor_flutter</code>. Android/iOS: import the SVGs as vector assets. One meaning per icon — see Iconography in the brand book.</p>
+        <p className="body-l ink2">Phosphor Regular, from the curated set (<code>assets/Icons</code>). Fill means "on" (and play/pause). Flutter: <code>phosphor_flutter</code>. Android/iOS: SVG vector assets. One meaning per icon.</p>
       </Step>
 
       <Step n="5" title="Before a screen ships">

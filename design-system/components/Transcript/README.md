@@ -1,8 +1,10 @@
-**Transcript** — the lesson's words, synced to the video.
+**Transcript** shows the lesson's spoken text, synchronised with the video.
 
-**Provide** `segments` (`{t: seconds, text}`), `current` (playhead), `onSeek`. Optional `query` (highlights matches, fades the rest), `follow` (keeps the current line in view, default on), `generated` (shows "AI · Auto transcript · may have errors", default on).
+**Provide** `segments` (`{t: seconds, text}`), `current` (playhead) and `onSeek`.
 
-- Time on the left in tabular figures; the current line in `ink` on a soft `surface-secondary` fill with its time in `accent`; other lines `ink-secondary`.
-- Tap a line to jump the video there.
-- Search sits above it as a `SearchField`. Matches are bolded; non-matches fade to 45% but stay, so context is never lost.
-- Lives as a tab under the player ("Summary · Transcript · Up next · Doubts").
+Optional: `query` (highlights matches and fades the rest), `follow` (keeps the current line in view; on by default), `generated` (shows "AI · Auto transcript · may have errors"; on by default).
+
+- Times on the left in tabular figures. The current line is `ink` on a `surface-secondary` fill, with its time in `accent`; other lines are `ink-secondary`.
+- Tapping a line seeks the video to it.
+- Search is a `SearchField` above it. Matches are bold; other lines fade to 45% but stay visible for context.
+- It is a tab under the player ("Summary · Transcript · Up next · Doubts").

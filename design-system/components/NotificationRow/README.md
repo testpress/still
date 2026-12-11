@@ -1,8 +1,8 @@
-**NotificationRow** — one notification.
+**NotificationRow** is one notification.
 
-**Provide** `kind` (`live` · `doubt` · `result` · `lesson` · `test` · `payment` · `notice` · `download`), `title`, `time`; optional `body` (two lines max), `unread`, `action` + `onAction`, `onClick`.
+**Provide** `kind` (`live` · `doubt` · `result` · `lesson` · `test` · `payment` · `notice` · `download`), `title` and `time`. Optional: `body` (two lines at most), `unread`, `action` + `onAction`, `onClick`.
 
-- The icon tile says what kind it is; live is the only red one.
-- Unread: title in Medium, accent dot. Opening it marks it read.
-- **One action, only when it's time-sensitive** ("Join" for a class that's live now). It sits under the text, aligned with it.
-- Grouped Today / Earlier, newest first. "Mark all as read" sits on the Today header.
+- The icon tile shows the kind. Live is the only red icon.
+- Unread: the title is in Medium, with an accent dot. Opening a notification marks it as read.
+- **Add one action only when it is time-sensitive**, such as "Join" for a class that is live now. It sits under the text, aligned with it.
+- Group notifications under Today and Earlier, newest first. "Mark all as read" is on the Today header.

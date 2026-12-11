@@ -38,9 +38,9 @@ function Full({ kind, code, back = true }) {
 function Demo() {
   return (
     <div className="tpl-stage" style={{ gridTemplateColumns: 'repeat(4, 360px)' }}>
-      <div><p className="pv-cap">Offline — a line, not a wall; downloads still play</p><Banner status="offline" /></div>
+      <div><p className="pv-cap">Offline — a banner, not a blocking screen; downloads still play</p><Banner status="offline" /></div>
       <div><p className="pv-cap">Needs the internet — one way out to downloads</p><Full kind="offline" /></div>
-      <div><p className="pv-cap">Our fault — say so, keep progress, show a code</p><Full kind="error" code="5XX-2417" /></div>
+      <div><p className="pv-cap">Server error — take responsibility, keep progress, show a code</p><Full kind="error" code="5XX-2417" /></div>
       <div><p className="pv-cap">Update required — the only blocking screen</p><Full kind="update" back={false} /></div>
     </div>
   );

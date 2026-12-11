@@ -1,1 +1,5 @@
-Specimen of the six surfaces and which inks are legible on each. Use `surface` for every screen; reach for `surface-secondary` or `surface-accent` only when a group must read as one object. Vary treatments across a screen rather than repeating one card style.
+This page shows the six surfaces and which inks are readable on each.
+
+- Use `surface` for every screen.
+- Use `surface-secondary` or `surface-accent` only when a group must read as one unit.
+- Vary the treatment across a screen instead of repeating one card style.

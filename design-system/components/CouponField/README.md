@@ -1,8 +1,8 @@
-**CouponField** — enter a coupon, Apply; applied shows the saving and Remove; an invalid code says why.
+**CouponField** lets the student enter and apply a coupon. When applied, it shows the saving and a Remove action; an invalid code shows the reason.
 
-**Provide** `code`, `onCode`, `onApply`, `onRemove`, `state` (`idle` · `applying` · `applied` · `invalid`); optional `saving`, `error`.
+**Provide** `code`, `onCode`, `onApply`, `onRemove` and `state` (`idle` · `applying` · `applied` · `invalid`). Optional: `saving`, `error`.
 
-- Uppercase as you type; Apply is a text button inside the field, disabled until there's a code, with a spinner while checking.
-- Applied: a `success-subtle` strip — "NEWYEAR applied · −₹500", Remove.
-- Invalid: the field rings `danger` and the reason sits under it. Typing again clears the error.
-- The screen talks to the server; this component only shows the states.
+- Text is uppercased as it is typed. Apply is a text button inside the field: disabled until there is a code, with a spinner while checking.
+- **Applied:** a `success-subtle` strip: "NEWYEAR applied · −₹500", Remove.
+- **Invalid:** the field gets a `danger` ring and the reason appears under it. Typing again clears the error.
+- The screen handles the server call; this component only shows the states.

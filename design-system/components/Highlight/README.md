@@ -1,4 +1,4 @@
-Marks why a search result matched.
+**Highlight** shows why a search result or suggestion matched the query.
 
-- Results: the matched words go **Medium** (`<Highlight text query />`).
-- Suggestions: pass `typed` — the typed part steps back to `ink-tertiary` instead, so a list of five suggestions isn't five bold rows.
+- **Results:** the matched words are set in Medium (`<Highlight text query />`).
+- **Suggestions:** pass `typed`. The typed part changes to `ink-tertiary` instead, so a list of five suggestions doesn't become five heavy rows.

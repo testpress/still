@@ -75,7 +75,7 @@ function Demo() {
         <SegmentedControl label="Brand" value={b} onChange={setB} options={BRANDS.map(([v, l]) => ({ value: v, label: l }))} />
       </div>
       <section>
-        <p className="pv-cap">Scenes — study things, scattered · tone soft</p>
+        <p className="pv-cap">Scenes — scattered study objects · tone soft</p>
         <div className="pp-scenes">{PatternSurface.scenes.map((n) => <Tile key={n} name={n} />)}</div>
       </section>
       <section>
@@ -91,7 +91,7 @@ function Demo() {
           <div style={{ display: 'flex', gap: 12 }}>
             {['soft', 'plain', 'bold'].map((t) => <PatternSurface key={t} pattern="science" tone={t} className="pp-tone"><span className="label">{t}</span></PatternSurface>)}
           </div></div>
-        <div><p className="pv-cap">Fades — text side stays clean</p>
+        <div><p className="pv-cap">Fades — the text side stays free of pattern</p>
           <div style={{ display: 'flex', gap: 12 }}>
             {['left', 'right', 'bottom', 'center'].map((f) => <PatternSurface key={f} pattern="dots" tone="soft" fade={f} className="pp-tone"><span className="label">{f}</span></PatternSurface>)}
           </div></div>

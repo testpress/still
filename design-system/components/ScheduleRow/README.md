@@ -1,8 +1,8 @@
-**ScheduleRow** — one thing on the timetable.
+**ScheduleRow** is one item on the timetable.
 
-**Provide** `time`, `title`. Optional: `end`, `kind` (`live` · `test` · `lesson` · `deadline`), `status` (`upcoming` · `now` · `done` · `missed`), `detail`, `action` + `onAction`, `onClick`.
+**Provide** `time` and `title`. Optional: `end`, `kind` (`live` · `test` · `lesson` · `deadline`), `status` (`upcoming` · `now` · `done` · `missed`), `detail`, `action` + `onAction`, `onClick`.
 
-- **Time on the left, then a line, then what it is.** The line turns accent for the thing happening now.
-- **Status is a word, not only a colour:** *Now* in accent, *Missed* in danger, *Done* in grey.
-- **Only "now" gets a button**, such as *Join*. Everything else opens on tap.
-- Missed live classes should point to the recording in `detail`.
+- **Layout:** the time on the left, then a vertical line, then the item. The line is accent for the item happening now.
+- **Status is shown as a word as well as a colour:** *Now* in accent, *Missed* in danger, *Done* in grey.
+- **Only the item happening now has a button**, such as *Join*. Other items open on tap.
+- For missed live classes, link to the recording in `detail`.

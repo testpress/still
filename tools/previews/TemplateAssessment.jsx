@@ -120,7 +120,7 @@ function Demo() {
       <div className="tpl-four">
         <div><p className="pv-cap">1 · Instructions — Start unlocks after the checkbox</p><Instructions /></div>
         <div><p className="pv-cap">2 · Question — timer and palette in the bar</p><Question /></div>
-        <div><p className="pv-cap">3 · Submit — a summary before the point of no return</p><Question withDialog /></div>
+        <div><p className="pv-cap">3 · Submit — a summary before final submission</p><Question withDialog /></div>
         <div><p className="pv-cap">4 · Result — score first, then solutions</p><Result /></div>
       </div>
       <div><p className="pv-cap">Tablet — question in the reading column, palette as a side pane</p><Tablet /></div>

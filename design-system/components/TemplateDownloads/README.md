@@ -1,17 +1,28 @@
-**Downloads** — the list, choosing quality, offline, freeing up space.
+**Downloads template:** the downloads list, choosing quality, offline use, and freeing space.
 
 ### Downloads
-`StorageMeter` on top, then lessons grouped by course with size. Each row says its state in words as well as the icon: downloading (ring), **Waiting for Wi-Fi**, **Couldn't finish · Tap to retry**, done (filled).
+
+`StorageMeter` at the top, then lessons grouped by course, with sizes.
+
+Each row shows its state in words as well as with the icon: downloading (ring), **Waiting for Wi-Fi**, **Couldn't finish · Tap to retry**, done (filled).
 
 ### First download
-A `BottomSheet`: Data saver 240p / Standard 480p / HD 720p **with sizes**, "Download on Wi-Fi only" (on by default), and the button says the size: "Download · 180 MB". Asked once; later in Download settings.
+
+- A `BottomSheet` with Data saver 240p / Standard 480p / HD 720p, **with sizes**, and "Download on Wi-Fi only" (on by default).
+- The button shows the size: "Download · 180 MB".
+- It is asked once; after that the choice is in Download settings.
 
 ### Offline
-`ConnectionBanner` under the top bar. Downloaded lessons stay normal and tappable; everything else dims and says **Needs internet** (`LessonRow offline`). Nothing pops up.
+
+- A `ConnectionBanner` under the top bar.
+- Downloaded lessons look normal and can be opened. Everything else is dimmed and shows **Needs internet** (`LessonRow offline`). No pop-ups.
 
 ### Free up space
-`StorageMeter` with the warning, then safe groups to remove — finished lessons, not opened in 30 days, PDFs — each with its size. The button says how much: "Remove 1.8 GB" (secondary, danger). Progress and notes are never deleted.
+
+- `StorageMeter` with the warning, then groups that are safe to remove, each with its size: finished lessons, lessons not opened in 30 days, PDFs.
+- The button states the amount: "Remove 1.8 GB" (secondary, danger). Progress and notes are never deleted.
 
 ### Rules
-- Default to Standard quality and Wi-Fi only: most students are on shared mobile data.
-- Downloads expire with the course; say so on the row a week before ("Expires 31 May").
+
+- Default to Standard quality and Wi-Fi only, because most students use shared mobile data.
+- Downloads expire with the course. Show this on the row a week before ("Expires 31 May").

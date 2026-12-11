@@ -1,4 +1,6 @@
-The content for one `Tabs` section. Give it the same `tabsId` as the `Tabs` `id`, its own `value`, and the current value.
+**TabPanel** holds the content for one `Tabs` section.
 
-- Only the active panel is rendered unless `keepMounted` (use that to keep a video or scroll position).
-- See **Tabs** for the rules.
+**Provide** the same `tabsId` as the `Tabs` `id`, the panel's own `value`, and the current value.
+
+- Only the active panel is rendered, unless you set `keepMounted`. Use `keepMounted` to keep a video or a scroll position.
+- The rules are in **Tabs**.

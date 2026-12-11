@@ -1,1 +1,4 @@
-Specimen of the Satoshi scale used in hierarchy. Size, a 400→500 weight step and the ink ladder (`ink` → `ink-secondary` → `ink-tertiary`) carry hierarchy; there is no bold. Skip a step between adjacent levels and keep one `display` figure per screen.
+This page shows how the Satoshi type scale creates hierarchy.
+
+- Hierarchy comes from size, a 400 → 500 weight step and the ink scale (`ink` → `ink-secondary` → `ink-tertiary`). There is no bold.
+- Skip a step between adjacent levels, and use one `display` figure per screen at most.

@@ -1,6 +1,6 @@
 # Fonts
 
-The Satoshi font files are **not committed** to this repository — the ITF Free Font License allows free use (including commercial apps) but not redistributing the files themselves.
+The Satoshi font files are **not committed** to this repository. The ITF Free Font License allows free use, including in commercial apps, but not redistribution of the files.
 
 ## Get them
 
@@ -10,6 +10,6 @@ The Satoshi font files are **not committed** to this repository — the ITF Free
    - `Satoshi-Medium.woff2` (500)
 3. For native apps, use the TTF/OTF files from the same download (see `exports/README.md`).
 
-Without them, previews fall back to the system sans-serif — layouts still work, but spacing and widths will look slightly off.
+Without them, previews use the system sans-serif font. Layouts still work, but spacing and widths will look slightly different.
 
 Indian scripts use Noto Sans (OFL), loaded by the apps themselves.

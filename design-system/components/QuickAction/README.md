@@ -1,7 +1,7 @@
-A 64px `surface-accent` tile with a caption — the shortcut grid on a home screen.
+**QuickAction** is a 64px `surface-accent` tile with a caption. Use it for the shortcut grid on a home screen.
 
-**Provide** `icon`, `label`; optionally `badge` (a short count) and `onClick`.
+**Provide** `icon` and `label`. Optional: `badge` (a short count), `onClick`.
 
-- Lay out four per row, spread across the content width, rows `space-6` apart.
-- Captions use `caption` (14/18, Regular) — at most two short words per line, two lines max.
-- Use a single grid of up to eight per screen. If you need more, link to a full list instead.
+- Place four per row, spread across the content width, with rows `space-6` apart.
+- Captions use `caption` (14/18, Regular): at most two short words per line and two lines.
+- Use one grid of up to eight tiles per screen. For more, link to a full list.

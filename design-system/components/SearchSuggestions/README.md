@@ -1,4 +1,4 @@
-Recent searches (empty field) or suggestions (while typing) under the `SearchBar`. Part of the search screen — the rules are in **SearchBar**.
+**SearchSuggestions** lists recent searches (when the field is empty) or suggestions (while typing) under the `SearchBar`. The rules are in **SearchBar**.
 
-- Rows are 48px; trailing icons (× remove, ↖ fill in) sit in one column, centred 24px in from the content edge — the same column as the field's clear button.
-- Suggestions dim what was typed (`ink-tertiary`) so the eye lands on what each one adds.
+- Rows are 48px. Trailing icons (× remove, ↖ fill in) share one column, centred 24px in from the content edge, aligned with the field's clear button.
+- Suggestions show the typed text in `ink-tertiary`, so the added part of each suggestion stands out.

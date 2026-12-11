@@ -1,11 +1,11 @@
-Time left in a test. Calm until it matters.
+**TestTimer** shows the time left in a test. It changes appearance only near the end.
 
-**Provide** `seconds`; optionally `running`, `warnAt` (default 300 — five minutes), `onEnd`.
+**Provide** `seconds`. Optional: `running`, `warnAt` (default 300, five minutes), `onEnd`.
 
-- **Plenty of time:** plain `ink` figures with a `timer` icon — no fill, nothing to look at.
+- **Before the warning:** plain `ink` figures with a `timer` icon, no fill.
 - **Last five minutes:** a `warning-subtle` pill with `warning` figures.
 - **Last minute:** `danger-subtle` with `danger` figures.
-- **Never blinks, pulses or counts in red from the start.** Panic costs marks.
-- The change happens once, with a light haptic tap. Screen readers hear "5 minutes left" and "1 minute left" — not every second.
-- `label-l`, tabular figures, `m:ss` (or `h:mm:ss` over an hour). Sits at the end of the test's top bar.
-- `onEnd` fires at zero; the test submits itself and says so.
+- **It never blinks or pulses, and it is never red from the start**, because that adds stress that costs marks.
+- Each change happens once, with a light haptic tap. Screen readers announce "5 minutes left" and "1 minute left", not every second.
+- `label-l`, tabular figures, `m:ss` (or `h:mm:ss` over an hour). It sits at the end of the test's top bar.
+- `onEnd` fires at zero. The test then submits itself and tells the student.

@@ -1,5 +1,5 @@
-**ProfileHeader** — the top of the You tab.
+**ProfileHeader** is the top of the You tab: photo or initials, name, sign-in detail and institute.
 
-**Provide** `name`; optional `detail` (phone number or email they sign in with), `institute` ("Apex Academy · JEE 2027"), `photo`, `onEdit` (a tonal pencil button).
+**Provide** `name`. Optional: `detail` (the phone number or email used to sign in), `institute` ("Apex Academy · JEE 2027"), `photo`, `onEdit` (shows a tonal pencil button).
 
-- 64px avatar (initials if no photo), name in `title-m`.
+- 64px avatar (initials when there is no photo), name in `title-m`.

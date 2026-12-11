@@ -1,4 +1,4 @@
-<!-- @dsCard group="Navigation" height=480 width=880 subtitle="Two icons at most; large title moves into the bar on scroll" -->
+<!-- @dsCard group="Navigation" height=480 width=880 subtitle="Two icons at most; the large title moves into the bar on scroll" -->
 <div id="root"></div>
 <script>
 const { TopBar, ListRow, useScrolled } = window.Still;
@@ -16,7 +16,7 @@ function Demo() {
     { icon: "download-simple", label: "Download" },
     { icon: "share-network", label: "Share" },
     { icon: "flag", label: "Report a problem" }
-  ] }))), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Large \u2014 scroll the list: the title moves into the bar and a soft shadow appears"), /* @__PURE__ */ React.createElement(Scroller, null)));
+  ] }))), /* @__PURE__ */ React.createElement("div", { className: "pv-phone" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Large \u2014 scroll the list: the title moves into the bar and a shadow appears"), /* @__PURE__ */ React.createElement(Scroller, null)));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
 </script>

@@ -1,20 +1,29 @@
-**Learning** — watching a lesson. The video leads; everything else waits below it.
+**Learning template:** watching a lesson. The video comes first, with everything else below it.
 
 ### Phone · portrait
-1. **VideoPlayer**, pinned at the top **edge to edge** (no corner radius, no margin), under a black status bar. It doesn't scroll away.
-2. **Lesson info** — "Motion in a straight line · Lesson 2 of 7" in `body-s`, the title in `title-m`, the teacher.
-3. **Lesson actions** — 16px under the teacher, a `ChipRow`: Save (toggles to Fill), Download, Notes PDF, Ask a doubt. Chips, not buttons: none of them is *the* action — watching is.
-4. **Tabs** — the bar 8px below the chips, so the labels sit about 24px away (the bar carries its own space) — *Up next* · *Notes* · *Doubts 2*. Up next lists the rest of the chapter as `LessonRow`s; Doubts lists questions with the second they were asked ("At 06:12").
-5. No bottom nav and no ActionBar — nothing competes with the video. When the video ends, the next lesson's row is the next step.
+
+1. **VideoPlayer**, fixed at the top **edge to edge** (no corner radius, no margin), under a black status bar. It doesn't scroll away.
+2. **Lesson info:** "Motion in a straight line · Lesson 2 of 7" in `body-s`, the title in `title-m`, and the teacher.
+3. **Lesson actions:** a `ChipRow` 16px under the teacher.
+   - Save (toggles to Fill), Download, Notes PDF and Ask a doubt.
+   - These are chips, not buttons, because the main activity is watching the video.
+4. **Tabs:** *Up next* · *Notes* · *Doubts 2*.
+   - The bar is 8px below the chips, so the labels are about 24px away (the bar includes its own space).
+   - Up next lists the rest of the chapter as `LessonRow`s. Doubts lists questions with the time they refer to ("At 06:12").
+5. No bottom navigation and no ActionBar, so nothing competes with the video. When the video ends, the next lesson's row is the next step.
 
 ### Tablet · expanded
-- The player sits in the main column with its normal `radius-md`; info, actions and doubts flow below it.
-- A **360px side pane** holds the chapter (`ChapterGroup`) with the playing lesson selected — tap another to switch without leaving. A hairline separates the panes.
+
+- The player is in the main column with its normal `radius-md`. Info, actions and doubts follow below it.
+- A **360px side pane** shows the chapter (`ChapterGroup`) with the playing lesson selected. Tapping another lesson switches to it on the same screen.
+- A thin line separates the panes.
 
 ### Phone · landscape
-- **The video takes the whole screen** — black around it, no app chrome. Rotating back returns to portrait exactly where you were.
+
+- **The video fills the screen**, with black around it and no app interface. Rotating back returns to the same position in portrait.
 
 ### Rules
+
 - The player is always dark; the page around it follows the app theme.
-- "Ask a doubt" in the player and in the actions do the same thing: open the doubt composer with the current second attached.
-- Up next shows what's left in the chapter, not recommendations.
+- "Ask a doubt" in the player and in the actions do the same thing: open the doubt composer with the current time attached.
+- Up next shows the rest of the chapter, not recommendations.

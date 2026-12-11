@@ -1,4 +1,4 @@
-<!-- @dsCard group="Content" height=760 width=1200 subtitle="First launch — three slides at most, Skip always there" -->
+<!-- @dsCard group="Content" height=760 width=1200 subtitle="First launch: three slides at most, Skip always available" -->
 <div id="root"></div>
 <script>
 const { Onboarding } = window.Still;
@@ -8,7 +8,7 @@ const SLIDES = [
   { title: "Practise like the real exam", body: "Mock tests in the NTA pattern, with your rank among everyone who took them.", icon: "exam", pattern: "study" }
 ];
 function Demo() {
-  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, [0, 1, 2].map((n) => /* @__PURE__ */ React.createElement("div", { key: n, className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, ["1 \xB7 Skip is always there", "2 \xB7 Swipe or Next", "3 \xB7 Get started \u2014 no Skip needed"][n]), /* @__PURE__ */ React.createElement("div", { className: "sp-phone" }, /* @__PURE__ */ React.createElement(Onboarding, { slides: SLIDES, start: n, onSkip: () => {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, [0, 1, 2].map((n) => /* @__PURE__ */ React.createElement("div", { key: n, className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, ["1 \xB7 Skip is always available", "2 \xB7 Swipe or Next", "3 \xB7 Get started \u2014 no Skip needed"][n]), /* @__PURE__ */ React.createElement("div", { className: "sp-phone" }, /* @__PURE__ */ React.createElement(Onboarding, { slides: SLIDES, start: n, onSkip: () => {
   }, onDone: () => {
   } })))));
 }

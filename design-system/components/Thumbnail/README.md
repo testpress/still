@@ -1,4 +1,5 @@
-The 16:9 lesson thumbnail used in `ListRow` and `ContinueCard`. 96 × 54 by default.
+**Thumbnail** is the 16:9 lesson image used in `ListRow` and `ContinueCard`. It is 96 × 54 by default.
 
-- Duration bottom-right on `media-scrim`; watched progress as a 3px `accent` bar on the bottom edge, with the duration lifted just above it.
-- No image → `surface-tertiary` with a play icon.
+- The duration is bottom-right on `media-scrim`.
+- Watched progress is a 3px `accent` bar along the bottom edge, with the duration placed just above it.
+- Without an image, it shows `surface-tertiary` with a play icon.

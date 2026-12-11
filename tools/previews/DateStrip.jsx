@@ -16,7 +16,7 @@ function Demo() {
             <ScheduleRow key="c" time="11:59 PM" kind="deadline" title="Assignment 6 — Thermodynamics" detail="Upload answer sheets" onClick={() => {}} />,
           ].slice(0, n) : <p className="body ink2" style={{ margin: '16px 0' }}>Nothing scheduled. Good day to revise.</p>}
         </div></div>
-      <div className="sp-col" style={{ width: 360 }}><p className="pv-cap">Another week — “Today” jumps back</p>
+      <div className="sp-col" style={{ width: 360 }}><p className="pv-cap">Another week — “Today” returns to this week</p>
         <DateStrip value={new Date(2026, 11, 17)} today={TODAY} marks={MARKS} onChange={() => {}} /></div>
     </div>
   );

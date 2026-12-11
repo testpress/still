@@ -29,7 +29,7 @@ function Demo() {
       <div style={{ display: 'grid', gap: 24 }}>
         <div style={{ display: 'grid', gap: 12 }}><p className="pv-cap">Thinking — says what it's doing</p><AiAnswer title="Why your answer was wrong" status="thinking" thinkingText="Reading your answer and Lesson 4…" /></div>
         <div style={{ display: 'grid', gap: 12 }}><p className="pv-cap">Streaming — Stop is always there</p><Live /></div>
-        <div style={{ display: 'grid', gap: 12 }}><p className="pv-cap">Error — plain words, one way out</p><AiAnswer title="Why your answer was wrong" status="error" onRetry={() => {}} /></div>
+        <div style={{ display: 'grid', gap: 12 }}><p className="pv-cap">Error — plain words and one next step</p><AiAnswer title="Why your answer was wrong" status="error" onRetry={() => {}} /></div>
       </div>
     </div>
   );

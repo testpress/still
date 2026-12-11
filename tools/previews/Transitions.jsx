@@ -63,8 +63,8 @@ function Demo() {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 320px)', gap: 32 }}>
       <div><p className="pv-cap"><b>Push / back</b> — going deeper. Tap a row, then back.</p><Push /></div>
-      <div><p className="pv-cap"><b>Fade through</b> — switching top-level places. Tap the nav.</p><FadeThrough /></div>
-      <div><p className="pv-cap"><b>Loading</b> — nothing for 300ms, then a skeleton, then a quiet fade.</p><Loading /></div>
+      <div><p className="pv-cap"><b>Fade through</b> — switching top-level destinations. Tap the navigation.</p><FadeThrough /></div>
+      <div><p className="pv-cap"><b>Loading</b> — nothing for 300ms, then a skeleton, then a short fade.</p><Loading /></div>
     </div>
   );
 }

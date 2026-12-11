@@ -16,7 +16,7 @@ function Live() {
 function Typing() {
   return (
     <div style={frame}>
-      <p className="pv-cap" style={{ marginTop: 12 }}>2 · Suggestions — what they typed steps back; ↖ fills the field</p>
+      <p className="pv-cap" style={{ marginTop: 12 }}>2 · Suggestions — the typed text is lighter; ↖ fills the field</p>
       <SearchBar value="kin" onChange={() => {}} onBack={() => {}} autoFocus={false} />
       <SearchSuggestions query="kin" suggestions={ALL} onSelect={() => {}} onFill={() => {}} />
     </div>
@@ -47,7 +47,7 @@ function Results() {
 function Empty() {
   return (
     <div style={frame}>
-      <p className="pv-cap" style={{ marginTop: 12 }}>4 · No results — say why, offer a way out</p>
+      <p className="pv-cap" style={{ marginTop: 12 }}>4 · No results — say why and offer a next step</p>
       <SearchBar value="kinemattics" onChange={() => {}} onBack={() => {}} autoFocus={false} />
       <ChipRow label="Filter results"><Chip>All</Chip><Chip selected>Tests</Chip><Chip>Notes</Chip></ChipRow>
       <EmptyState title="No tests match “kinemattics”" body="Check the spelling, or search everything instead of just tests."

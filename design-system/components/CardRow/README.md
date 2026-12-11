@@ -1,1 +1,3 @@
-Horizontal, snapping row of `CourseCard`s that bleeds to the screen edges; the next card peeks in. Rules are in **CourseCard**.
+**CardRow** is a horizontal, snapping row of `CourseCard`s. It extends to the screen edges, and part of the next card is visible.
+
+The rules are in **CourseCard**.

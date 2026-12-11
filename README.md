@@ -2,13 +2,15 @@
 
 **Clarity through restraint.** The mobile design system for Testpress white-label learning apps.
 
-Calm, typography-led, spacing first. One brand colour per institute; everything else stays the same, so every app feels quiet and familiar.
+The interface is typography-led, and spacing is the main way content is grouped. Each institute sets one brand colour; everything else is the same in every app.
+
+The governing principle is **spacing first, surfaces second, borders last**.
 
 ## What's here
 
 ```
 design-system/          ← the system itself (source of truth)
-  README.md             brand book — principles, colour, type, spacing, motion, AI, offline, every rule and why
+  README.md             brand book — principles, colour, type, spacing, motion, AI, offline, every rule and its reason
   tokens.json           all design tokens (light + dark)
   tokens.css            generated CSS custom properties
   components/
@@ -47,7 +49,9 @@ Python 3.9+ and Node 18+.
 
 ## See it online
 
-Every preview, guideline and the brand book are published to GitHub Pages at **https://testpress.github.io/still/** on each push to `main` (`.github/workflows/pages.yml`). Pick an institute colour and light or dark at the top of any page.
+Every preview, guideline and the brand book are published to GitHub Pages at **https://testpress.github.io/still/** on each push to `main` (`.github/workflows/pages.yml`).
+
+Use the controls at the top of any page to choose an institute colour and a light or dark theme.
 
 To build the same site locally:
 
@@ -67,5 +71,6 @@ node design-system/exports/brand/derive.mjs "#1d6b5f" > brand.json
 ## Credits and licences
 
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT).
-- Typeface: Satoshi by Indian Type Foundry, via [Fontshare](https://www.fontshare.com) — ITF Free Font License. The font files aren't in this repo; download them into `design-system/fonts/` (see the README there) and ship the licence with apps.
+- Typeface: Satoshi by Indian Type Foundry, via [Fontshare](https://www.fontshare.com), under the ITF Free Font License.
+- The font files aren't in this repo. Download them into `design-system/fonts/` (see the README there), and ship the licence with apps.
 - Indian scripts: Noto Sans (OFL).

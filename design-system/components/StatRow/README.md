@@ -1,6 +1,7 @@
-**StatRow** — three or four plain numbers in a row: this week's learning.
+**StatRow** shows three or four numbers in a row, such as this week's learning.
 
 **Provide** `items` (`{value, label}`).
 
-- Numbers, not gamification: no streak flames, badges or leaderboards here. If an institute wants streaks, they belong in their own screen with an opt-out.
-- Hairline dividers between items on `surface-secondary`.
+- Show plain numbers here; streaks, badges and leaderboards don't belong in this row.
+- If an institute wants streaks, use `Streak` on its own screen, with an opt-out.
+- Thin dividers separate the items, on `surface-secondary`.

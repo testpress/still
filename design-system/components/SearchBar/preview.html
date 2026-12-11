@@ -21,7 +21,7 @@ function Live() {
   ));
 }
 function Typing() {
-  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "2 \xB7 Suggestions \u2014 what they typed steps back; \u2196 fills the field"), /* @__PURE__ */ React.createElement(SearchBar, { value: "kin", onChange: () => {
+  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "2 \xB7 Suggestions \u2014 the typed text is lighter; \u2196 fills the field"), /* @__PURE__ */ React.createElement(SearchBar, { value: "kin", onChange: () => {
   }, onBack: () => {
   }, autoFocus: false }), /* @__PURE__ */ React.createElement(SearchSuggestions, { query: "kin", suggestions: ALL, onSelect: () => {
   }, onFill: () => {
@@ -38,7 +38,7 @@ function Results() {
   } })));
 }
 function Empty() {
-  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "4 \xB7 No results \u2014 say why, offer a way out"), /* @__PURE__ */ React.createElement(SearchBar, { value: "kinemattics", onChange: () => {
+  return /* @__PURE__ */ React.createElement("div", { style: frame }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 12 } }, "4 \xB7 No results \u2014 say why and offer a next step"), /* @__PURE__ */ React.createElement(SearchBar, { value: "kinemattics", onChange: () => {
   }, onBack: () => {
   }, autoFocus: false }), /* @__PURE__ */ React.createElement(ChipRow, { label: "Filter results" }, /* @__PURE__ */ React.createElement(Chip, null, "All"), /* @__PURE__ */ React.createElement(Chip, { selected: true }, "Tests"), /* @__PURE__ */ React.createElement(Chip, null, "Notes")), /* @__PURE__ */ React.createElement(
     EmptyState,
