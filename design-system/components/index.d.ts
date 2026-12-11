@@ -707,3 +707,16 @@ export interface DeviceRowProps { name: string; detail?: string; current?: boole
 /* ---------- Patterns ---------- */
 export type PatternName = 'dots' | 'grid' | 'graph' | 'ruled' | 'diagonal' | 'crosshatch' | 'plus' | 'math' | 'rings' | 'waves' | 'zigzag' | 'chevron' | 'triangles' | 'hexagons' | 'diamonds' | 'bricks' | 'checks' | 'bubbles' | 'confetti' | 'contours' | 'orbits' | 'study' | 'science' | 'maths' | 'campus' | 'exam' | 'doodles' | 'ripple' | 'blocks' | 'pixels' | 'network';
 export interface PatternSurfaceProps { pattern?: PatternName; tone?: 'soft' | 'plain' | 'bold'; fade?: 'none' | 'left' | 'right' | 'top' | 'bottom' | 'center'; scale?: number; as?: keyof JSX.IntrinsicElements; children?: React.ReactNode; className?: string; style?: React.CSSProperties; }
+
+export type MomentId = 'newyear' | 'sankranti' | 'pongal' | 'republic' | 'holi' | 'eidfitr' | 'womensday' | 'tamilnewyear' | 'easter' | 'eidadha' | 'independence' | 'onam' | 'ganesh' | 'teachers' | 'navratri' | 'ayudha' | 'diwali' | 'gurunanak' | 'childrens' | 'christmas';
+export interface Moment { id: MomentId; name: string; greeting: string; type: 'civic' | 'festival'; regions: string[] | null; fixed?: string; dates?: Record<string, [string, string]>; lead: number; verify?: number[]; }
+export interface ActiveMoment extends Moment { start: Date; end: Date; isDay: boolean; }
+export interface MomentsOptions { regions?: string[]; only?: MomentId[]; skip?: MomentId[]; }
+export interface MomentsProps extends MomentsOptions { date?: Date; moment?: MomentId; fallback?: PatternName; tone?: 'soft' | 'plain' | 'bold'; fade?: 'none' | 'left' | 'right' | 'top' | 'bottom' | 'center'; scale?: number; as?: keyof JSX.IntrinsicElements; children?: React.ReactNode | ((moment: ActiveMoment | Moment | null) => React.ReactNode); className?: string; style?: React.CSSProperties; }
+export declare const Moments: React.FC<MomentsProps> & {
+  Greeting: React.FC<{ moment: Moment | null; className?: string }>;
+  active(date?: Date, opts?: MomentsOptions): ActiveMoment | null;
+  list(): Moment[]; get(id: MomentId): Moment | undefined; svg(id: MomentId): string;
+  daysIn(m: Moment, year: number): [Date, Date] | null;
+  setCalendar(updates: Array<Partial<Moment> & { id: MomentId }>): void;
+};

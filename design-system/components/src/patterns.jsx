@@ -59,7 +59,7 @@ const uri = (name) => `url("data:image/svg+xml,${encodeURIComponent(patternSvg(n
 export function PatternSurface({ pattern = 'dots', tone = 'soft', fade = 'none', scale = 1, as: Tag = 'div', children, className, style, ...rest }) {
   const p = PATTERNS[pattern] || PATTERNS.dots;
   return (
-    <Tag className={cx('st-pattern', `st-pattern--${tone}`, (p.kind === 'scene' || p.kind === 'idea') && 'st-pattern--scene', fade !== 'none' && `st-pattern--fade-${fade}`, className)}
+    <Tag className={cx('st-pattern', `st-pattern--${tone}`, p.kind && 'st-pattern--scene', fade !== 'none' && `st-pattern--fade-${fade}`, className)}
       style={{ '--pat-mask': uri(pattern), '--pat-size': `${p.w * scale}px ${p.h * scale}px`, ...style }} {...rest}>
       {children}
     </Tag>

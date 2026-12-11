@@ -1,0 +1,81 @@
+<!-- @dsCard group="Foundations" height=1800 width=1240 subtitle="20 festival and national-day backgrounds that switch on by date — calendar, regions, in use" -->
+<div id="root"></div>
+<script>
+const { Moments, PatternSurface, SegmentedControl, Avatar, ListRow, theme } = window.Still;
+const BRANDS = [["blue", "Default blue", "#1f5fd1"], ["green", "Green", "#0b7a55"], ["orange", "Orange", "#d9480f"], ["purple", "Purple", "#6a3fb5"]];
+function brandVars(hex) {
+  const mode = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  const t = theme.derive(hex)[mode];
+  const o = {};
+  Object.entries(t).forEach(([k, v]) => {
+    o["--" + k] = v;
+  });
+  return o;
+}
+const fmt = (d) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const REGION = { TN: "Tamil Nadu", KL: "Kerala", PY: "Puducherry", KA: "Karnataka", AP: "Andhra", TS: "Telangana" };
+function Tile({ m }) {
+  const d = Moments.daysIn(m, 2027);
+  const when = d ? d[0].getTime() === d[1].getTime() ? fmt(d[0]) : `${fmt(d[0])} \u2013 ${fmt(d[1])}` : "";
+  const verify = m.verify && m.verify.includes(2027);
+  return /* @__PURE__ */ React.createElement("div", { className: "pm-tile" }, /* @__PURE__ */ React.createElement(Moments, { moment: m.id, className: "pm-swatch" }), /* @__PURE__ */ React.createElement("span", { className: "label" }, m.name), /* @__PURE__ */ React.createElement("span", { className: "body-s ink2" }, when, " 2027", verify ? " \xB7 date may shift" : "", m.regions ? ` \xB7 ${m.regions.map((r) => REGION[r] || r).slice(0, 2).join(", ")}${m.regions.length > 2 ? "\u2026" : ""}` : ""));
+}
+const DATES = [["2026-12-24", "24 Dec"], ["2027-01-14", "14 Jan"], ["2027-09-11", "11 Sep"], ["2027-10-08", "8 Oct"], ["2027-10-28", "28 Oct"], ["2027-06-10", "10 Jun"]];
+const REGIONS = [["all", "All India"], ["TN", "Tamil Nadu"], ["KL", "Kerala"]];
+const day = (s) => {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
+function Drawer({ date, regions }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "pp-drawer" }, /* @__PURE__ */ React.createElement(Moments, { date, regions, fallback: "study", tone: "soft", fade: "bottom", className: "pp-drawer__head" }, (m) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Avatar, { name: "Meera Krishnan", size: 56 }), /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gap: 2 } }, /* @__PURE__ */ React.createElement(Moments.Greeting, { moment: m }), /* @__PURE__ */ React.createElement("span", { className: "title-m" }, "Meera Krishnan"), /* @__PURE__ */ React.createElement("span", { className: "body ink2" }, "+91 98765 43210"), /* @__PURE__ */ React.createElement("span", { className: "body-s ink2" }, "Apex Academy \xB7 NEET 2027")))), /* @__PURE__ */ React.createElement("div", { style: { padding: "8px 20px" } }, /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "book-open", title: "My courses", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "download-simple", title: "Downloads", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "gear-six", title: "Settings", onClick: () => {
+  } })));
+}
+function Band({ date, regions }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "pp-phone", style: { height: "auto", paddingBottom: 20 } }, /* @__PURE__ */ React.createElement("div", { style: { padding: "20px 20px 16px" } }, /* @__PURE__ */ React.createElement("span", { className: "headline" }, "Home")), /* @__PURE__ */ React.createElement(Moments, { date, regions, tone: "soft", fade: "left", className: "pm-band" }, (m) => /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "title-l" }, m ? m.greeting : "Good evening, Meera"), /* @__PURE__ */ React.createElement("span", { className: "body ink2" }, m ? "Your 3 lessons for today are ready." : "No festival today \u2014 the band stays plain."))));
+}
+function Demo() {
+  const [b, setB] = React.useState("blue");
+  const [dt, setDt] = React.useState("2027-10-28");
+  const [rg, setRg] = React.useState("all");
+  const hex = BRANDS.find((x) => x[0] === b)[2];
+  const regions = rg === "all" ? void 0 : [rg];
+  const date = day(dt);
+  const on = Moments.active(date, { regions });
+  return /* @__PURE__ */ React.createElement("div", { className: "pp", style: brandVars(hex) }, /* @__PURE__ */ React.createElement("div", { className: "pp-bar" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { margin: 0 } }, "20 moments \xB7 institute colour only \xB7 they switch on by date"), /* @__PURE__ */ React.createElement(SegmentedControl, { label: "Brand", value: b, onChange: setB, options: BRANDS.map(([v, l]) => ({ value: v, label: l })) })), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "The calendar \u2014 in year order (2027 dates shown)"), /* @__PURE__ */ React.createElement("div", { className: "pm-grid" }, Moments.list().sort((a, b2) => Moments.daysIn(a, 2027)[0] - Moments.daysIn(b2, 2027)[0]).map((m) => /* @__PURE__ */ React.createElement(Tile, { key: m.id, m })))), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("div", { className: "pm-try" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { margin: 0 } }, "Try it \u2014 pick a day and the institute's state"), /* @__PURE__ */ React.createElement(SegmentedControl, { label: "Date", value: dt, onChange: setDt, options: DATES.map(([v, l]) => ({ value: v, label: l })) }), /* @__PURE__ */ React.createElement(SegmentedControl, { label: "Region", value: rg, onChange: setRg, options: REGIONS.map(([v, l]) => ({ value: v, label: l })) }), /* @__PURE__ */ React.createElement("p", { className: "body ink2", style: { margin: 0 } }, on ? `On: ${on.name}${on.isDay ? " (the day itself)" : ` (from ${on.lead} day${on.lead > 1 ? "s" : ""} before)`}` : "Nothing on \u2014 the drawer uses the institute\u2019s own pattern (study); the band stays plain.")), /* @__PURE__ */ React.createElement("div", { className: "pp-row", style: { alignItems: "flex-start", marginTop: 20 } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Drawer header \u2014 falls back to the institute\u2019s pattern"), /* @__PURE__ */ React.createElement(Drawer, { date, regions })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Home greeting band \u2014 no fallback"), /* @__PURE__ */ React.createElement(Band, { date, regions })))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.pp{display:grid;gap:40px;color:var(--ink)}
+.ink2{color:var(--ink-secondary)}
+.pp-bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:20px 14px}
+.pp-tile{display:grid;gap:8px;align-content:start}
+.pp-swatch{height:104px;border-radius:var(--radius-lg)}
+.pp-row{display:flex;gap:56px;flex-wrap:wrap}
+.pp-tone{width:132px;height:88px;border-radius:var(--radius-lg);display:grid;place-items:end start;padding:12px}
+.pp-drawer{width:320px;height:520px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.1)}
+.pp-drawer__head{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:72px 20px 20px}
+.pp-phone{width:360px;height:520px;border-radius:24px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.1)}
+.pp-band{display:grid;gap:4px;padding:28px 20px}
+.pp-promo{display:flex;align-items:center;gap:12px;padding:16px 16px 16px 20px;border-radius:var(--radius-lg)}
+.pp-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:var(--on-accent);color:var(--accent)}
+.pp-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 16px}
+.pp-scenes .pp-swatch{height:200px}
+.pp-ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 16px}
+.pp-ideas .pp-swatch{height:180px}
+.pm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px 16px}
+.pm-tile{display:grid;gap:6px;align-content:start}
+.pm-swatch{height:168px;border-radius:var(--radius-lg)}
+.pm-try{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.pm-band{display:flex;flex-direction:column;gap:4px;padding:28px 20px}
+</style>

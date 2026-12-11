@@ -451,6 +451,32 @@
         "contours.svg",
         "orbits.svg"
       ]
+    },
+    "Moments": {
+      "name": "Moments",
+      "tile": "s",
+      "order": [
+        "newyear.svg",
+        "sankranti.svg",
+        "pongal.svg",
+        "republic.svg",
+        "holi.svg",
+        "eidfitr.svg",
+        "womensday.svg",
+        "tamilnewyear.svg",
+        "easter.svg",
+        "eidadha.svg",
+        "independence.svg",
+        "onam.svg",
+        "ganesh.svg",
+        "teachers.svg",
+        "navratri.svg",
+        "ayudha.svg",
+        "diwali.svg",
+        "gurunanak.svg",
+        "childrens.svg",
+        "christmas.svg"
+      ]
     }
   },
   "blobs": {},
@@ -463,13 +489,14 @@
   },
   "groups": [
     "Icons",
-    "Patterns"
+    "Patterns",
+    "Moments"
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-11T11:18:13Z",
+    "at": "2026-12-11T11:30:31Z",
     "via": "Cowork",
-    "note": "Patterns: scenes redrawn — denser, richer drawings with fillers; denser knowledge network."
+    "note": "Moments: 20 festival and national-day backgrounds that switch on by date, with a calendar and regions."
   },
   "layout": "files",
   "libraries": [

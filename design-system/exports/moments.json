@@ -1,0 +1,325 @@
+[
+ {
+  "id": "newyear",
+  "name": "New Year",
+  "greeting": "Happy New Year",
+  "type": "civic",
+  "regions": null,
+  "fixed": "01-01",
+  "lead": 1
+ },
+ {
+  "id": "sankranti",
+  "name": "Makar Sankranti",
+  "greeting": "Happy Makar Sankranti",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-01-14",
+    "2027-01-15"
+   ],
+   "2028": [
+    "2028-01-14",
+    "2028-01-15"
+   ]
+  },
+  "lead": 2
+ },
+ {
+  "id": "pongal",
+  "name": "Pongal",
+  "greeting": "Happy Pongal",
+  "type": "festival",
+  "regions": [
+   "TN",
+   "PY"
+  ],
+  "dates": {
+   "2027": [
+    "2027-01-14",
+    "2027-01-16"
+   ],
+   "2028": [
+    "2028-01-14",
+    "2028-01-16"
+   ]
+  },
+  "lead": 2
+ },
+ {
+  "id": "republic",
+  "name": "Republic Day",
+  "greeting": "Happy Republic Day",
+  "type": "civic",
+  "regions": null,
+  "fixed": "01-26",
+  "lead": 1
+ },
+ {
+  "id": "holi",
+  "name": "Holi",
+  "greeting": "Happy Holi",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-03-21",
+    "2027-03-22"
+   ],
+   "2028": [
+    "2028-03-10",
+    "2028-03-11"
+   ]
+  },
+  "lead": 2,
+  "verify": [
+   2027
+  ]
+ },
+ {
+  "id": "eidfitr",
+  "name": "Eid al-Fitr",
+  "greeting": "Eid Mubarak",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-03-10",
+    "2027-03-11"
+   ],
+   "2028": [
+    "2028-02-27",
+    "2028-02-28"
+   ]
+  },
+  "lead": 1,
+  "verify": [
+   2027,
+   2028
+  ]
+ },
+ {
+  "id": "womensday",
+  "name": "International Women's Day",
+  "greeting": "Happy Women's Day",
+  "type": "civic",
+  "regions": null,
+  "fixed": "03-08",
+  "lead": 1
+ },
+ {
+  "id": "tamilnewyear",
+  "name": "Tamil New Year",
+  "greeting": "Happy Tamil New Year",
+  "type": "festival",
+  "regions": [
+   "TN",
+   "PY"
+  ],
+  "fixed": "04-14",
+  "lead": 1
+ },
+ {
+  "id": "easter",
+  "name": "Easter",
+  "greeting": "Happy Easter",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-03-28",
+    "2027-03-28"
+   ],
+   "2028": [
+    "2028-04-16",
+    "2028-04-16"
+   ]
+  },
+  "lead": 2
+ },
+ {
+  "id": "eidadha",
+  "name": "Eid al-Adha",
+  "greeting": "Eid Mubarak",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-05-17",
+    "2027-05-17"
+   ],
+   "2028": [
+    "2028-05-05",
+    "2028-05-06"
+   ]
+  },
+  "lead": 1,
+  "verify": [
+   2027,
+   2028
+  ]
+ },
+ {
+  "id": "independence",
+  "name": "Independence Day",
+  "greeting": "Happy Independence Day",
+  "type": "civic",
+  "regions": null,
+  "fixed": "08-15",
+  "lead": 1
+ },
+ {
+  "id": "onam",
+  "name": "Onam",
+  "greeting": "Happy Onam",
+  "type": "festival",
+  "regions": [
+   "KL"
+  ],
+  "dates": {
+   "2027": [
+    "2027-09-11",
+    "2027-09-12"
+   ],
+   "2028": [
+    "2028-08-31",
+    "2028-09-01"
+   ]
+  },
+  "lead": 3
+ },
+ {
+  "id": "ganesh",
+  "name": "Ganesh Chaturthi",
+  "greeting": "Happy Ganesh Chaturthi",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-09-04",
+    "2027-09-04"
+   ],
+   "2028": [
+    "2028-08-23",
+    "2028-08-23"
+   ]
+  },
+  "lead": 2,
+  "verify": [
+   2028
+  ]
+ },
+ {
+  "id": "teachers",
+  "name": "Teachers' Day",
+  "greeting": "Happy Teachers' Day",
+  "type": "civic",
+  "regions": null,
+  "fixed": "09-05",
+  "lead": 1
+ },
+ {
+  "id": "navratri",
+  "name": "Navratri · Dussehra",
+  "greeting": "Happy Navratri",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-09-30",
+    "2027-10-09"
+   ],
+   "2028": [
+    "2028-09-19",
+    "2028-09-27"
+   ]
+  },
+  "lead": 1,
+  "verify": [
+   2028
+  ]
+ },
+ {
+  "id": "ayudha",
+  "name": "Ayudha Puja · Saraswati Puja",
+  "greeting": "Happy Ayudha Puja",
+  "type": "festival",
+  "regions": [
+   "TN",
+   "KL",
+   "KA",
+   "AP",
+   "TS",
+   "PY"
+  ],
+  "dates": {
+   "2027": [
+    "2027-10-08",
+    "2027-10-08"
+   ],
+   "2028": [
+    "2028-09-26",
+    "2028-09-26"
+   ]
+  },
+  "lead": 1,
+  "verify": [
+   2028
+  ]
+ },
+ {
+  "id": "diwali",
+  "name": "Diwali",
+  "greeting": "Happy Diwali",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-10-28",
+    "2027-10-29"
+   ],
+   "2028": [
+    "2028-10-16",
+    "2028-10-17"
+   ]
+  },
+  "lead": 3
+ },
+ {
+  "id": "gurunanak",
+  "name": "Guru Nanak Jayanti",
+  "greeting": "Happy Gurpurab",
+  "type": "festival",
+  "regions": null,
+  "dates": {
+   "2027": [
+    "2027-11-14",
+    "2027-11-14"
+   ],
+   "2028": [
+    "2028-11-02",
+    "2028-11-02"
+   ]
+  },
+  "lead": 1
+ },
+ {
+  "id": "childrens",
+  "name": "Children's Day",
+  "greeting": "Happy Children's Day",
+  "type": "civic",
+  "regions": null,
+  "fixed": "11-14",
+  "lead": 1
+ },
+ {
+  "id": "christmas",
+  "name": "Christmas",
+  "greeting": "Merry Christmas",
+  "type": "festival",
+  "regions": null,
+  "fixed": "12-25",
+  "lead": 2
+ }
+]

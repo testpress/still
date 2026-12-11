@@ -1255,3 +1255,7 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-pattern--scene.st-pattern--bold { --pat-alpha: 0.22; }
 [data-theme="dark"] .st-pattern--scene.st-pattern--soft, [data-theme="dark"].st-pattern--scene.st-pattern--soft { --pat-alpha: 0.2; }
 [data-theme="dark"] .st-pattern--scene.st-pattern--plain, [data-theme="dark"].st-pattern--scene.st-pattern--plain { --pat-alpha: 0.11; }
+
+/* ── Moments (festival / national-day backgrounds) — same mask as patterns ── */
+.st-moment__greeting { margin: 0; color: var(--accent-ink); }
+.st-pattern--bold .st-moment__greeting { color: var(--on-accent); }

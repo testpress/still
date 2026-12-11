@@ -346,6 +346,18 @@ When a screen needs a little brand texture — a drawer header, a section band, 
 - **One pattern per app** is a brand choice; **one patterned surface per screen** is the limit.
 - **Never behind learning content** — questions, solutions, tests, forms, chat or lists stay on plain surface.
 
+## Moments
+
+Festivals and national days get their own background for a few days — automatically. `Moments` is a `PatternSurface` that picks its pattern by date.
+
+- **20 moments:** New Year, Makar Sankranti, Pongal, Republic Day, Holi, Eid al-Fitr, International Women's Day, Tamil New Year, Easter, Eid al-Adha, Independence Day, Onam, Ganesh Chaturthi, Teachers' Day, Navratri · Dussehra, Ayudha · Saraswati Puja, Diwali, Guru Nanak Jayanti, Children's Day, Christmas.
+- **Same rules as patterns:** one colour (the accent), line drawings, light and dark. No deities, no people, no multicolour.
+- **Short and on time:** on from a day or three before, off after the day. Christmas is not up in November.
+- **Regional ones need a region:** Pongal, Tamil New Year, Onam and Ayudha Puja show only where the institute is.
+- **Institutes choose:** any moment can be turned off. Religious moments should be a switch in the institute's settings.
+- **Dates are data:** lunar dates move every year, and the Eids depend on the moon being sighted. Confirm them each year and push them from the backend.
+- **Where:** drawer header and home greeting band. Never on learning or test screens.
+
 ## Imagery
 
 Images are content, not decoration. Course covers, lesson thumbnails and teacher photos — never stock filler or illustration for its own sake.
@@ -371,7 +383,7 @@ Components live in `components/` (React 18, global `window.Still`, styles in `co
 - **Overlays:** `BottomSheet`, `Dialog`, `Menu`, `InfoTip`.
 - **AI:** `AiMark`, `AiAnswer` (with `.Source`, `.Feedback`, `.Thinking`), `ChatMessage`, `AiComposer`, `Transcript`, `KeyMoments`, `InsightCard`, `HintSteps`.
 - **Live and doubts:** `LiveBadge`, `LiveCard`, `LiveChat`, `LivePoll`, `DoubtRow`; `VideoPlayer` has a `live` mode.
-- **Patterns:** `PatternSurface` (31 patterns — 6 scenes, 4 ideas, 21 geometric; tones soft · plain · bold, fades).
+- **Patterns:** `PatternSurface` (31 patterns — 6 scenes, 4 ideas, 21 geometric; tones soft · plain · bold, fades), `Moments` (20 festival and national-day backgrounds that switch on by date).
 - **Notifications and account:** `NotificationRow`, `ListSection`, `ProfileHeader`, `StatRow`, `DeviceRow`.
 - **Offline and states:** `StorageMeter`, `ConnectionBanner`, `SystemState`; `LessonRow offline`; more `DownloadButton` states.
 - **Sign in and buying:** `ResendCode`, `PriceTag`, `PlanOption`, `CouponField`, `OrderSummary`, `ResultPanel`.
