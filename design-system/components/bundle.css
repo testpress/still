@@ -1552,3 +1552,39 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-onb__body { margin: 0; color: var(--ink-secondary); max-width: 34ch; }
 .st-onb__foot { flex: none; display: grid; gap: var(--space-5); padding: var(--space-6) var(--margin-screen) var(--space-6); }
 .st-onb__dots { justify-content: flex-start; }
+
+/* ── Certificate — a fixed A4-landscape document (842 × 595); paper stays light in dark mode ── */
+.st-cert { position: relative; width: 842px; height: 595px; flex: none; transform-origin: 0 0; overflow: hidden; border-radius: var(--radius-xs); }
+.st-cert__paper { position: absolute; inset: 0; background: var(--surface); color: var(--ink); font-family: var(--font-sans); }
+.st-cert__band { position: absolute; left: 0; top: 0; bottom: 0; width: 132px; }
+.st-cert__body { position: absolute; inset: 52px 64px 44px 196px; display: flex; flex-direction: column; }
+.st-cert__head { display: flex; align-items: center; gap: 12px; }
+.st-cert__logo { height: 36px; width: auto; }
+.st-cert__inst { font-size: 18px; line-height: 24px; font-weight: 500; }
+.st-cert__kicker { margin: 40px 0 0; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.st-cert__lead { margin: 22px 0 0; font-size: 15px; line-height: 20px; color: var(--ink-secondary); }
+.st-cert__name { margin: 6px 0 0; font-size: 44px; line-height: 52px; font-weight: 500; letter-spacing: -0.02em; }
+.st-cert__lead + .st-cert__course { margin-top: 6px; }
+.st-cert__course { font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+.st-cert__detail { margin: 8px 0 0; font-size: 15px; line-height: 20px; color: var(--ink-secondary); }
+.st-cert__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.st-cert__sign { display: grid; gap: 2px; min-width: 200px; }
+.st-cert__sign img { height: 44px; width: auto; justify-self: start; }
+.st-cert__sigline { display: block; height: 44px; box-shadow: inset 0 -1px 0 var(--border-default); }
+.st-cert__signer { margin-top: 6px; font-size: 14px; line-height: 18px; font-weight: 500; }
+.st-cert__role { font-size: 12px; line-height: 16px; color: var(--ink-secondary); }
+.st-cert__meta { display: grid; gap: 2px; text-align: right; font-size: 11px; line-height: 15px; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+
+.st-certcard { display: grid; gap: var(--space-3); }
+.st-certcard__preview { position: relative; display: block; width: 100%; aspect-ratio: 842 / 595; padding: 0; border: 0; overflow: hidden; border-radius: var(--radius-md); background: var(--surface-secondary);
+  box-shadow: 0 0 0 1px var(--border-subtle); cursor: pointer; }
+.st-certcard__preview .st-cert { position: absolute; left: 0; top: 0; border-radius: 0; }
+.st-certcard__preview:disabled { cursor: default; }
+.st-certcard__lock { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-2); padding: var(--space-4); text-align: center; color: var(--ink-secondary); }
+.st-certcard__text { display: grid; gap: var(--space-1); }
+.st-certcard__text p { margin: 0; }
+.st-certcard__meta { display: flex; align-items: center; gap: var(--space-1); color: var(--ink-secondary); }
+.st-certcard__meta .st-icon { color: var(--success); }
+.st-certcard__bar { display: block; height: 4px; margin-top: var(--space-1); border-radius: var(--radius-full); background: var(--surface-tertiary); overflow: hidden; }
+.st-certcard__bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.st-certcard__actions { display: flex; gap: var(--space-2); }

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}, {"name": "Leaderboard"}, {"name": "Streak"}, {"name": "Onboarding"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}, {"name": "Leaderboard"}, {"name": "Streak"}, {"name": "Onboarding"}, {"name": "Certificate"}, {"name": "CertificateCard"}]} */
 /* still. by Testpress. Icons: Phosphor Icons (MIT). */
 (() => {
   var __defProp = Object.defineProperty;
@@ -9,6 +9,7 @@
 
   // ../ds/project/components/src/icons-data.js
   var ICONS = {
+    "seal-check": "M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z",
     "fire-simple-fill": "M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85Z",
     "fire-simple": "M143.38,17.85a8,8,0,0,0-12.63,3.41l-22,60.41L84.59,58.26a8,8,0,0,0-11.93.89C51,87.53,40,116.08,40,144a88,88,0,0,0,176,0C216,84.55,165.21,36,143.38,17.85ZM128,216a72.08,72.08,0,0,1-72-72c0-22,8.09-44.79,24.06-67.84l26.37,25.58a8,8,0,0,0,13.09-3l22.27-61.07C164.21,58.08,200,97.91,200,144A72.08,72.08,0,0,1,128,216Z",
     "calculator": "M80,120h96a8,8,0,0,0,8-8V64a8,8,0,0,0-8-8H80a8,8,0,0,0-8,8v48A8,8,0,0,0,80,120Zm8-48h80v32H88ZM200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24Zm0,192H56V40H200ZM100,148a12,12,0,1,1-12-12A12,12,0,0,1,100,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,148Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,148Zm-80,40a12,12,0,1,1-12-12A12,12,0,0,1,100,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,140,188Zm40,0a12,12,0,1,1-12-12A12,12,0,0,1,180,188Z",
@@ -2207,6 +2208,164 @@
     });
   };
 
+  // ../ds/project/components/src/theme.js
+  var theme_exports = {};
+  __export(theme_exports, {
+    MACAW: () => MACAW,
+    NEUTRALS: () => NEUTRALS,
+    apply: () => apply,
+    check: () => check,
+    contrast: () => contrast,
+    derive: () => derive,
+    deriveHighlight: () => deriveHighlight,
+    luminance: () => luminance,
+    oklch: () => oklch,
+    toOklch: () => toOklch
+  });
+  var lin = (c) => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  var gam = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+  var hexToRgb = (h) => {
+    h = h.replace("#", "");
+    if (h.length === 3) h = h.split("").map((x) => x + x).join("");
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+  };
+  var rgbToHex = (c) => "#" + c.map((x) => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, "0")).join("");
+  function luminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map(lin);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(a, b) {
+    const x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function toOklch(hex) {
+    const [r, g, b] = hexToRgb(hex).map(lin);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+    const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+    const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  }
+  function oklchToLinear(L, C, H) {
+    const a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
+    const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
+    const m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
+    const s = Math.pow(L - 0.0894841775 * a - 1.291485548 * b, 3);
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+  }
+  function oklch(L, C, H) {
+    let c = Math.max(0, C), rgb = oklchToLinear(L, c, H);
+    while (c > 0 && rgb.some((x) => x < -1e-4 || x > 1 + 1e-4)) {
+      c -= 2e-3;
+      rgb = oklchToLinear(L, c, H);
+    }
+    return rgbToHex(rgb.map((x) => gam(Math.max(0, Math.min(1, x)))));
+  }
+  var NEUTRALS = {
+    light: { surface: "#ffffff", surfaceSecondary: "#f3f5f8", inkTertiary: "#646e7e" },
+    dark: { surface: "#0f1216", surfaceSecondary: "#1a1e24", inkTertiary: "#8e97a5" }
+  };
+  function derive(brand, opts = {}) {
+    const [Lb, Cb, H] = toOklch(brand);
+    let L = Lb, acc = oklch(L, Cb, H);
+    while (contrast(acc, NEUTRALS.light.surfaceSecondary) < 4.5 && L > 0) {
+      L -= 5e-3;
+      acc = oklch(L, Cb, H);
+    }
+    const [La, Ca] = toOklch(acc);
+    const light = {
+      accent: acc,
+      "accent-pressed": oklch(La < 0.35 ? La + 0.07 : La - 0.07, Ca, H),
+      "on-accent": "#ffffff",
+      "surface-accent": oklch(0.965, Math.min(Ca, 0.025), H),
+      "surface-accent-strong": oklch(0.925, Math.min(Ca, 0.05), H),
+      "surface-accent-pressed": oklch(0.88, Math.min(Ca, 0.07), H),
+      "accent-ink": oklch(Math.min(La - 0.06, 0.42), Ca, H),
+      "chart-you": La < 0.45 ? oklch(0.45, Ca, H) : acc
+    };
+    [0.95, 0.87, 0.77, 0.66, 0.55, 0.44, 0.34].forEach((l, i) => {
+      const c = Math.min(Math.max(Cb, 0.08), 0.16) * (l > 0.9 ? 0.35 : l > 0.8 ? 0.7 : 1);
+      light[`chart-seq-${(i + 1) * 100}`] = oklch(l, c, H);
+    });
+    const cap = (x) => Math.min(Cb, x);
+    let labelL = 0.27, fill = oklch(0.8, cap(0.1), H), label = oklch(labelL, cap(0.11), H);
+    while (contrast(label, fill) < 7 && labelL > 0.12) {
+      labelL -= 0.01;
+      label = oklch(labelL, cap(0.11), H);
+    }
+    const dark = {
+      accent: fill,
+      "accent-pressed": oklch(0.71, cap(0.11), H),
+      "on-accent": label,
+      "surface-accent": oklch(0.3, cap(0.06), H),
+      "surface-accent-strong": oklch(0.4, cap(0.085), H),
+      "surface-accent-pressed": oklch(0.46, cap(0.095), H),
+      "accent-ink": oklch(0.86, cap(0.08), H),
+      "chart-you": oklch(0.68, Math.max(cap(0.14), Math.min(Cb, 0.1)), H)
+    };
+    [0.25, 0.33, 0.42, 0.52, 0.62, 0.73, 0.85].forEach((l, i) => {
+      dark[`chart-seq-${(i + 1) * 100}`] = oklch(l, cap(0.14) * (l < 0.3 ? 0.6 : 1), H);
+    });
+    const hl = deriveHighlight(Lb, Cb, H, opts.highlight);
+    Object.assign(light, hl.light);
+    Object.assign(dark, hl.dark);
+    return { light, dark };
+  }
+  var MACAW = "#f2c41a";
+  var MACAW_HUE = 92;
+  function labelFor(fill, H) {
+    const darkInk = oklch(0.25, 0.04, H), light = "#ffffff";
+    return contrast(darkInk, fill) >= contrast(light, fill) ? darkInk : light;
+  }
+  function deriveHighlight(Lb, Cb, H, override) {
+    if (override) {
+      const [Lo, Co, Ho] = toOklch(override);
+      const lightFill2 = override, darkFill2 = Lo < 0.6 ? oklch(0.82, Math.min(Co, 0.12), Ho) : override;
+      return { light: { highlight: lightFill2, "on-highlight": labelFor(lightFill2, Ho) }, dark: { highlight: darkFill2, "on-highlight": labelFor(darkFill2, Ho) } };
+    }
+    const d = Math.abs((H - MACAW_HUE + 540) % 360 - 180);
+    if (Cb < 0.04 || d >= 45) {
+      return { light: { highlight: MACAW, "on-highlight": labelFor(MACAW, MACAW_HUE) }, dark: { highlight: MACAW, "on-highlight": labelFor(MACAW, MACAW_HUE) } };
+    }
+    const lightFill = oklch(0.4, Math.min(Math.max(Cb, 0.09), 0.14), H);
+    const darkFill = oklch(0.86, Math.min(Cb, 0.1), H);
+    return { light: { highlight: lightFill, "on-highlight": labelFor(lightFill, H) }, dark: { highlight: darkFill, "on-highlight": labelFor(darkFill, H) } };
+  }
+  function check(t) {
+    const N = NEUTRALS, r = [];
+    const add = (name, a, b, min) => r.push({ name, ratio: +contrast(a, b).toFixed(2), min, pass: contrast(a, b) >= min });
+    add("light: accent on surface-secondary", t.light.accent, N.light.surfaceSecondary, 4.5);
+    add("light: on-accent on accent", t.light["on-accent"], t.light.accent, 4.5);
+    add("light: accent-ink on surface-accent-strong", t.light["accent-ink"], t.light["surface-accent-strong"], 4.5);
+    add("light: accent-ink on surface-accent-pressed", t.light["accent-ink"], t.light["surface-accent-pressed"], 4.5);
+    add("light: ink-tertiary on surface-accent", N.light.inkTertiary, t.light["surface-accent"], 4.5);
+    add("dark: on-accent on accent", t.dark["on-accent"], t.dark.accent, 4.5);
+    add("dark: accent on surface", t.dark.accent, N.dark.surface, 4.5);
+    add("dark: accent-pressed (ledge) on surface", t.dark["accent-pressed"], N.dark.surface, 3);
+    add("dark: accent-ink on surface-accent-strong", t.dark["accent-ink"], t.dark["surface-accent-strong"], 4.5);
+    add("dark: accent-ink on surface-accent-pressed", t.dark["accent-ink"], t.dark["surface-accent-pressed"], 4.5);
+    add("dark: ink-tertiary on surface-accent", N.dark.inkTertiary, t.dark["surface-accent"], 4.5);
+    add("light: on-highlight on highlight", t.light["on-highlight"], t.light.highlight, 4.5);
+    add("dark: on-highlight on highlight", t.dark["on-highlight"], t.dark.highlight, 4.5);
+    add("dark: highlight on surface", t.dark.highlight, N.dark.surface, 3);
+    return r;
+  }
+  function apply(brand, scope = ":root", opts = {}) {
+    const t = derive(brand, opts);
+    const block = (sel, o) => `${sel}{${Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";")}}`;
+    const css = block(`${scope}, ${scope}[data-theme="light"], [data-theme="light"] ${scope === ":root" ? "" : scope}`.trim(), t.light) + block(`[data-theme="dark"]${scope === ":root" ? "" : " " + scope}, ${scope}[data-theme="dark"]`, t.dark);
+    let el = document.getElementById("still-theme");
+    if (!el) {
+      el = document.createElement("style");
+      el.id = "still-theme";
+      document.head.appendChild(el);
+    }
+    el.textContent = css;
+    return t;
+  }
+
   // ../ds/project/components/src/motivation.jsx
   var n = (v) => typeof v === "number" ? v.toLocaleString("en-IN") : v;
   function LeaderRow({ rank, name, detail, score, change, you, photo }) {
@@ -2247,6 +2406,25 @@
     };
     const last = i >= list.length - 1;
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-onb", className), "aria-roledescription": "carousel", "aria-label": "Welcome" }, /* @__PURE__ */ React.createElement("div", { className: "st-onb__top" }, !last && onSkip ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", onClick: onSkip }, "Skip") : null), /* @__PURE__ */ React.createElement("div", { ref: track, className: "st-onb__track", onScroll }, list.map((s, n2) => /* @__PURE__ */ React.createElement("section", { key: n2, className: "st-onb__slide", "aria-roledescription": "slide", "aria-label": `${n2 + 1} of ${list.length}`, "aria-hidden": n2 !== i }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern: s.pattern || "study", tone: "soft", fade: "center", className: "st-onb__art" }, s.icon ? /* @__PURE__ */ React.createElement("span", { className: "st-onb__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: s.icon, size: 40 })) : null), /* @__PURE__ */ React.createElement("div", { className: "st-onb__text" }, /* @__PURE__ */ React.createElement("h2", { className: "headline st-onb__title" }, s.title), s.body ? /* @__PURE__ */ React.createElement("p", { className: "body-l st-onb__body" }, s.body) : null)))), /* @__PURE__ */ React.createElement("div", { className: "st-onb__foot" }, /* @__PURE__ */ React.createElement("div", { className: "st-banners__dots st-onb__dots" }, list.map((_, n2) => /* @__PURE__ */ React.createElement("button", { key: n2, type: "button", className: cx("st-banners__dot", n2 === i && "is-on"), "aria-label": `Show ${n2 + 1} of ${list.length}`, "aria-current": n2 === i ? "true" : void 0, onClick: () => go(n2) }))), /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: () => last ? onDone && onDone() : go(i + 1) }, last ? "Get started" : "Next")));
+  }
+  function Certificate({ institute, logo, accent, title = "Certificate of completion", name, course, detail, date, signer, signerRole, signature, id, verifyUrl, pattern = "study", className, style }) {
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-cert", className), style, role: "img", "aria-label": `${title}: ${name}, ${course}, ${date}` }, /* @__PURE__ */ React.createElement("div", { className: "st-cert__paper", "data-theme": "light", style: accent ? Object.fromEntries(Object.entries(derive(accent).light).map(([k, v]) => ["--" + k, v])) : void 0 }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern, tone: "bold", className: "st-cert__band", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "st-cert__body" }, /* @__PURE__ */ React.createElement("div", { className: "st-cert__head" }, logo ? /* @__PURE__ */ React.createElement("img", { src: logo, alt: "", className: "st-cert__logo" }) : null, /* @__PURE__ */ React.createElement("span", { className: "st-cert__inst" }, institute)), /* @__PURE__ */ React.createElement("p", { className: "st-cert__kicker" }, title), /* @__PURE__ */ React.createElement("p", { className: "st-cert__lead" }, "This is to certify that"), /* @__PURE__ */ React.createElement("p", { className: "st-cert__name" }, name), /* @__PURE__ */ React.createElement("p", { className: "st-cert__lead" }, "has completed"), /* @__PURE__ */ React.createElement("p", { className: "st-cert__course" }, course), detail ? /* @__PURE__ */ React.createElement("p", { className: "st-cert__detail" }, detail) : null, /* @__PURE__ */ React.createElement("div", { className: "st-cert__foot" }, /* @__PURE__ */ React.createElement("div", { className: "st-cert__sign" }, signature ? /* @__PURE__ */ React.createElement("img", { src: signature, alt: "" }) : /* @__PURE__ */ React.createElement("span", { className: "st-cert__sigline" }), /* @__PURE__ */ React.createElement("span", { className: "st-cert__signer" }, signer), signerRole ? /* @__PURE__ */ React.createElement("span", { className: "st-cert__role" }, signerRole) : null), /* @__PURE__ */ React.createElement("div", { className: "st-cert__meta" }, /* @__PURE__ */ React.createElement("span", null, "Issued ", date), id ? /* @__PURE__ */ React.createElement("span", null, "Certificate ID ", id) : null, verifyUrl ? /* @__PURE__ */ React.createElement("span", null, "Verify at ", verifyUrl) : null)))));
+  }
+  function CertificateCard({ cert = {}, progress, left, onDownload, onShare, onOpen, className }) {
+    const box = React.useRef(null);
+    const [scale, setScale] = React.useState(0.35);
+    React.useLayoutEffect(() => {
+      const el = box.current;
+      if (!el) return void 0;
+      const fit = () => setScale(el.clientWidth / 842);
+      fit();
+      if (typeof ResizeObserver === "undefined") return void 0;
+      const ro = new ResizeObserver(fit);
+      ro.observe(el);
+      return () => ro.disconnect();
+    }, []);
+    const earned = progress === void 0 || progress >= 100;
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-certcard", !earned && "is-locked", className) }, /* @__PURE__ */ React.createElement("button", { type: "button", ref: box, className: "st-certcard__preview", onClick: earned ? onOpen : void 0, disabled: !earned, "aria-label": earned ? `Open certificate: ${cert.course}` : "Certificate not earned yet" }, earned ? /* @__PURE__ */ React.createElement(Certificate, { ...cert, style: { transform: `scale(${scale})` } }) : /* @__PURE__ */ React.createElement("span", { className: "st-certcard__lock" }, /* @__PURE__ */ React.createElement(Icon, { name: "certificate", size: 32 }), /* @__PURE__ */ React.createElement("span", { className: "label" }, left || "Finish the course to earn it"))), /* @__PURE__ */ React.createElement("div", { className: "st-certcard__text" }, /* @__PURE__ */ React.createElement("p", { className: "item" }, cert.course), /* @__PURE__ */ React.createElement("p", { className: "body-s st-certcard__meta" }, earned ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Icon, { name: "seal-check", size: 16 }), "Earned ", cert.date, cert.detail ? ` \xB7 ${cert.detail}` : "") : `${Math.round(progress)}% done`), !earned ? /* @__PURE__ */ React.createElement("span", { className: "st-certcard__bar" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${progress}%` } })) : null), earned ? /* @__PURE__ */ React.createElement("div", { className: "st-certcard__actions" }, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", size: "md", icon: "download-simple", onClick: onDownload }, "Download PDF"), onShare ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", icon: "share-network", onClick: onShare }, "Share") : null) : null);
   }
 
   // ../ds/project/components/src/calculator.jsx
@@ -2917,166 +3095,8 @@
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-result", `st-result--${tone}`, className), role: "status" }, /* @__PURE__ */ React.createElement("span", { className: "st-result__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: icon, size: 32 })), /* @__PURE__ */ React.createElement("h2", { className: "title-m st-result__title" }, title), children ? /* @__PURE__ */ React.createElement("div", { className: "body-l st-result__body" }, children) : null, details && details.length ? /* @__PURE__ */ React.createElement("dl", { className: "st-result__details" }, details.map(([k, v]) => /* @__PURE__ */ React.createElement("div", { key: k }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, k), /* @__PURE__ */ React.createElement("dd", { className: "body" }, v)))) : null, primary || secondary ? /* @__PURE__ */ React.createElement("div", { className: "st-result__actions" }, primary ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPrimary }, primary) : null, secondary ? /* @__PURE__ */ React.createElement(Button, { variant: "text", fullWidth: true, onClick: onSecondary }, secondary) : null) : null);
   }
 
-  // ../ds/project/components/src/theme.js
-  var theme_exports = {};
-  __export(theme_exports, {
-    MACAW: () => MACAW,
-    NEUTRALS: () => NEUTRALS,
-    apply: () => apply,
-    check: () => check,
-    contrast: () => contrast,
-    derive: () => derive,
-    deriveHighlight: () => deriveHighlight,
-    luminance: () => luminance,
-    oklch: () => oklch,
-    toOklch: () => toOklch
-  });
-  var lin = (c) => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-  var gam = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
-  var hexToRgb = (h) => {
-    h = h.replace("#", "");
-    if (h.length === 3) h = h.split("").map((x) => x + x).join("");
-    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-  };
-  var rgbToHex = (c) => "#" + c.map((x) => Math.round(Math.max(0, Math.min(1, x)) * 255).toString(16).padStart(2, "0")).join("");
-  function luminance(hex) {
-    const [r, g, b] = hexToRgb(hex).map(lin);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  }
-  function contrast(a, b) {
-    const x = luminance(a), y = luminance(b);
-    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-  }
-  function toOklch(hex) {
-    const [r, g, b] = hexToRgb(hex).map(lin);
-    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
-    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
-    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
-    const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
-    const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
-    return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
-  }
-  function oklchToLinear(L, C, H) {
-    const a = C * Math.cos(H * Math.PI / 180), b = C * Math.sin(H * Math.PI / 180);
-    const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
-    const m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
-    const s = Math.pow(L - 0.0894841775 * a - 1.291485548 * b, 3);
-    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
-  }
-  function oklch(L, C, H) {
-    let c = Math.max(0, C), rgb = oklchToLinear(L, c, H);
-    while (c > 0 && rgb.some((x) => x < -1e-4 || x > 1 + 1e-4)) {
-      c -= 2e-3;
-      rgb = oklchToLinear(L, c, H);
-    }
-    return rgbToHex(rgb.map((x) => gam(Math.max(0, Math.min(1, x)))));
-  }
-  var NEUTRALS = {
-    light: { surface: "#ffffff", surfaceSecondary: "#f3f5f8", inkTertiary: "#646e7e" },
-    dark: { surface: "#0f1216", surfaceSecondary: "#1a1e24", inkTertiary: "#8e97a5" }
-  };
-  function derive(brand, opts = {}) {
-    const [Lb, Cb, H] = toOklch(brand);
-    let L = Lb, acc = oklch(L, Cb, H);
-    while (contrast(acc, NEUTRALS.light.surfaceSecondary) < 4.5 && L > 0) {
-      L -= 5e-3;
-      acc = oklch(L, Cb, H);
-    }
-    const [La, Ca] = toOklch(acc);
-    const light = {
-      accent: acc,
-      "accent-pressed": oklch(La < 0.35 ? La + 0.07 : La - 0.07, Ca, H),
-      "on-accent": "#ffffff",
-      "surface-accent": oklch(0.965, Math.min(Ca, 0.025), H),
-      "surface-accent-strong": oklch(0.925, Math.min(Ca, 0.05), H),
-      "surface-accent-pressed": oklch(0.88, Math.min(Ca, 0.07), H),
-      "accent-ink": oklch(Math.min(La - 0.06, 0.42), Ca, H),
-      "chart-you": La < 0.45 ? oklch(0.45, Ca, H) : acc
-    };
-    [0.95, 0.87, 0.77, 0.66, 0.55, 0.44, 0.34].forEach((l, i) => {
-      const c = Math.min(Math.max(Cb, 0.08), 0.16) * (l > 0.9 ? 0.35 : l > 0.8 ? 0.7 : 1);
-      light[`chart-seq-${(i + 1) * 100}`] = oklch(l, c, H);
-    });
-    const cap = (x) => Math.min(Cb, x);
-    let labelL = 0.27, fill = oklch(0.8, cap(0.1), H), label = oklch(labelL, cap(0.11), H);
-    while (contrast(label, fill) < 7 && labelL > 0.12) {
-      labelL -= 0.01;
-      label = oklch(labelL, cap(0.11), H);
-    }
-    const dark = {
-      accent: fill,
-      "accent-pressed": oklch(0.71, cap(0.11), H),
-      "on-accent": label,
-      "surface-accent": oklch(0.3, cap(0.06), H),
-      "surface-accent-strong": oklch(0.4, cap(0.085), H),
-      "surface-accent-pressed": oklch(0.46, cap(0.095), H),
-      "accent-ink": oklch(0.86, cap(0.08), H),
-      "chart-you": oklch(0.68, Math.max(cap(0.14), Math.min(Cb, 0.1)), H)
-    };
-    [0.25, 0.33, 0.42, 0.52, 0.62, 0.73, 0.85].forEach((l, i) => {
-      dark[`chart-seq-${(i + 1) * 100}`] = oklch(l, cap(0.14) * (l < 0.3 ? 0.6 : 1), H);
-    });
-    const hl = deriveHighlight(Lb, Cb, H, opts.highlight);
-    Object.assign(light, hl.light);
-    Object.assign(dark, hl.dark);
-    return { light, dark };
-  }
-  var MACAW = "#f2c41a";
-  var MACAW_HUE = 92;
-  function labelFor(fill, H) {
-    const darkInk = oklch(0.25, 0.04, H), light = "#ffffff";
-    return contrast(darkInk, fill) >= contrast(light, fill) ? darkInk : light;
-  }
-  function deriveHighlight(Lb, Cb, H, override) {
-    if (override) {
-      const [Lo, Co, Ho] = toOklch(override);
-      const lightFill2 = override, darkFill2 = Lo < 0.6 ? oklch(0.82, Math.min(Co, 0.12), Ho) : override;
-      return { light: { highlight: lightFill2, "on-highlight": labelFor(lightFill2, Ho) }, dark: { highlight: darkFill2, "on-highlight": labelFor(darkFill2, Ho) } };
-    }
-    const d = Math.abs((H - MACAW_HUE + 540) % 360 - 180);
-    if (Cb < 0.04 || d >= 45) {
-      return { light: { highlight: MACAW, "on-highlight": labelFor(MACAW, MACAW_HUE) }, dark: { highlight: MACAW, "on-highlight": labelFor(MACAW, MACAW_HUE) } };
-    }
-    const lightFill = oklch(0.4, Math.min(Math.max(Cb, 0.09), 0.14), H);
-    const darkFill = oklch(0.86, Math.min(Cb, 0.1), H);
-    return { light: { highlight: lightFill, "on-highlight": labelFor(lightFill, H) }, dark: { highlight: darkFill, "on-highlight": labelFor(darkFill, H) } };
-  }
-  function check(t) {
-    const N = NEUTRALS, r = [];
-    const add = (name, a, b, min) => r.push({ name, ratio: +contrast(a, b).toFixed(2), min, pass: contrast(a, b) >= min });
-    add("light: accent on surface-secondary", t.light.accent, N.light.surfaceSecondary, 4.5);
-    add("light: on-accent on accent", t.light["on-accent"], t.light.accent, 4.5);
-    add("light: accent-ink on surface-accent-strong", t.light["accent-ink"], t.light["surface-accent-strong"], 4.5);
-    add("light: accent-ink on surface-accent-pressed", t.light["accent-ink"], t.light["surface-accent-pressed"], 4.5);
-    add("light: ink-tertiary on surface-accent", N.light.inkTertiary, t.light["surface-accent"], 4.5);
-    add("dark: on-accent on accent", t.dark["on-accent"], t.dark.accent, 4.5);
-    add("dark: accent on surface", t.dark.accent, N.dark.surface, 4.5);
-    add("dark: accent-pressed (ledge) on surface", t.dark["accent-pressed"], N.dark.surface, 3);
-    add("dark: accent-ink on surface-accent-strong", t.dark["accent-ink"], t.dark["surface-accent-strong"], 4.5);
-    add("dark: accent-ink on surface-accent-pressed", t.dark["accent-ink"], t.dark["surface-accent-pressed"], 4.5);
-    add("dark: ink-tertiary on surface-accent", N.dark.inkTertiary, t.dark["surface-accent"], 4.5);
-    add("light: on-highlight on highlight", t.light["on-highlight"], t.light.highlight, 4.5);
-    add("dark: on-highlight on highlight", t.dark["on-highlight"], t.dark.highlight, 4.5);
-    add("dark: highlight on surface", t.dark.highlight, N.dark.surface, 3);
-    return r;
-  }
-  function apply(brand, scope = ":root", opts = {}) {
-    const t = derive(brand, opts);
-    const block = (sel, o) => `${sel}{${Object.entries(o).map(([k, v]) => `--${k}:${v}`).join(";")}}`;
-    const css = block(`${scope}, ${scope}[data-theme="light"], [data-theme="light"] ${scope === ":root" ? "" : scope}`.trim(), t.light) + block(`[data-theme="dark"]${scope === ":root" ? "" : " " + scope}, ${scope}[data-theme="dark"]`, t.dark);
-    let el = document.getElementById("still-theme");
-    if (!el) {
-      el = document.createElement("style");
-      el.id = "still-theme";
-      document.head.appendChild(el);
-    }
-    el.textContent = css;
-    return t;
-  }
-
   // ../ds/project/components/src/index.jsx
-  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, Leaderboard, Streak, Onboarding, useScrolled, theme: theme_exports };
+  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, Leaderboard, Streak, Onboarding, Certificate, CertificateCard, useScrolled, theme: theme_exports };
   if (typeof document !== "undefined") document.addEventListener("touchstart", () => {
   }, { passive: true });
 })();

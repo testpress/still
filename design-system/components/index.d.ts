@@ -763,3 +763,8 @@ export declare const Streak: React.FC<StreakProps>;
 export interface OnboardingSlide { title: string; body?: string; icon?: string; pattern?: PatternName; }
 export interface OnboardingProps { slides?: OnboardingSlide[]; onDone?: () => void; onSkip?: () => void; start?: number; className?: string; }
 export declare const Onboarding: React.FC<OnboardingProps>;
+
+export interface CertificateProps { institute: string; logo?: string; accent?: string; title?: string; name: string; course: string; detail?: string; date: string; signer?: string; signerRole?: string; signature?: string; id?: string; verifyUrl?: string; pattern?: PatternName; className?: string; style?: React.CSSProperties; }
+export declare const Certificate: React.FC<CertificateProps>;
+export interface CertificateCardProps { cert?: Partial<CertificateProps>; progress?: number; left?: string; onDownload?: () => void; onShare?: () => void; onOpen?: () => void; className?: string; }
+export declare const CertificateCard: React.FC<CertificateCardProps>;

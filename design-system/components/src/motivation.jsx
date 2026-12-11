@@ -3,6 +3,7 @@ import { Icon } from './Icon.jsx';
 import { Avatar } from './content.jsx';
 import { Button } from './actions.jsx';
 import { PatternSurface } from './patterns.jsx';
+import { derive } from './theme.js';
 
 const n = (v) => (typeof v === 'number' ? v.toLocaleString('en-IN') : v);
 
@@ -133,6 +134,84 @@ export function Onboarding({ slides = [], onDone, onSkip, start = 0, className }
         </div>
         <Button fullWidth onClick={() => (last ? onDone && onDone() : go(i + 1))}>{last ? 'Get started' : 'Next'}</Button>
       </div>
+    </div>
+  );
+}
+
+/* ───────────────────────────── Certificate ───────────────────────────── */
+
+/**
+ * The certificate itself, A4 landscape (842 × 595 at 1×). Paper stays white in dark mode.
+ * The institute's pattern runs down the left edge in its accent — the only decoration.
+ * Render it to PDF on the server from the same layout; the app shows it with CertificateCard.
+ * `accent`: the institute's brand hex, when rendering outside the themed app (a server PDF, an email).
+ */
+export function Certificate({ institute, logo, accent, title = 'Certificate of completion', name, course, detail, date, signer, signerRole, signature, id, verifyUrl, pattern = 'study', className, style }) {
+  return (
+    <div className={cx('st-cert', className)} style={style} role="img" aria-label={`${title}: ${name}, ${course}, ${date}`}>
+      <div className="st-cert__paper" data-theme="light" style={accent ? Object.fromEntries(Object.entries(derive(accent).light).map(([k, v]) => ['--' + k, v])) : undefined}>
+        <PatternSurface pattern={pattern} tone="bold" className="st-cert__band" aria-hidden="true" />
+        <div className="st-cert__body">
+          <div className="st-cert__head">
+            {logo ? <img src={logo} alt="" className="st-cert__logo" /> : null}
+            <span className="st-cert__inst">{institute}</span>
+          </div>
+          <p className="st-cert__kicker">{title}</p>
+          <p className="st-cert__lead">This is to certify that</p>
+          <p className="st-cert__name">{name}</p>
+          <p className="st-cert__lead">has completed</p>
+          <p className="st-cert__course">{course}</p>
+          {detail ? <p className="st-cert__detail">{detail}</p> : null}
+          <div className="st-cert__foot">
+            <div className="st-cert__sign">
+              {signature ? <img src={signature} alt="" /> : <span className="st-cert__sigline" />}
+              <span className="st-cert__signer">{signer}</span>
+              {signerRole ? <span className="st-cert__role">{signerRole}</span> : null}
+            </div>
+            <div className="st-cert__meta">
+              <span>Issued {date}</span>
+              {id ? <span>Certificate ID {id}</span> : null}
+              {verifyUrl ? <span>Verify at {verifyUrl}</span> : null}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A certificate in the app: a preview, what it's for, Download and Share.
+ * Not earned yet: the preview is hidden and progress says what's left.
+ */
+export function CertificateCard({ cert = {}, progress, left, onDownload, onShare, onOpen, className }) {
+  const box = React.useRef(null);
+  const [scale, setScale] = React.useState(0.35);
+  React.useLayoutEffect(() => {
+    const el = box.current; if (!el) return undefined;
+    const fit = () => setScale(el.clientWidth / 842);
+    fit(); if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
+  }, []);
+  const earned = progress === undefined || progress >= 100;
+  return (
+    <div className={cx('st-certcard', !earned && 'is-locked', className)}>
+      <button type="button" ref={box} className="st-certcard__preview" onClick={earned ? onOpen : undefined} disabled={!earned} aria-label={earned ? `Open certificate: ${cert.course}` : 'Certificate not earned yet'}>
+        {earned ? <Certificate {...cert} style={{ transform: `scale(${scale})` }} /> : (
+          <span className="st-certcard__lock"><Icon name="certificate" size={32} /><span className="label">{left || 'Finish the course to earn it'}</span></span>
+        )}
+      </button>
+      <div className="st-certcard__text">
+        <p className="item">{cert.course}</p>
+        <p className="body-s st-certcard__meta">{earned ? <><Icon name="seal-check" size={16} />Earned {cert.date}{cert.detail ? ` · ${cert.detail}` : ''}</> : `${Math.round(progress)}% done`}</p>
+        {!earned ? <span className="st-certcard__bar"><span style={{ width: `${progress}%` }} /></span> : null}
+      </div>
+      {earned ? (
+        <div className="st-certcard__actions">
+          <Button variant="tonal" size="md" icon="download-simple" onClick={onDownload}>Download PDF</Button>
+          {onShare ? <Button variant="text" size="md" icon="share-network" onClick={onShare}>Share</Button> : null}
+        </div>
+      ) : null}
     </div>
   );
 }

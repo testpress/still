@@ -119,7 +119,8 @@
         "sun.svg",
         "calculator.svg",
         "fire-simple.svg",
-        "fire-simple-fill.svg"
+        "fire-simple-fill.svg",
+        "seal-check.svg"
       ],
       "files": {
         "arrow-left.svg": {
@@ -497,9 +498,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-11T13:58:33Z",
+    "at": "2026-12-11T14:02:46Z",
     "via": "Cowork",
-    "note": "New: Onboarding."
+    "note": "New: Certificate, CertificateCard; seal-check icon."
   },
   "layout": "files",
   "libraries": [

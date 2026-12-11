@@ -1,7 +1,7 @@
 const { Icon } = window.Still;
 const groups = [
   ['Navigation', ['house','book-open','exam','chats-circle','user-circle','magnifying-glass','bell','arrow-left','arrow-right','caret-left','caret-right','caret-up','caret-down','x','dots-three-vertical','funnel-simple','sort-ascending']],
-  ['Learning', ['play-circle','video-camera','headphones','file-text','notebook','clipboard-text','calculator','question','lightbulb','graduation-cap','certificate','trophy','fire-simple','chart-line-up','calendar-blank','clock','timer','translate']],
+  ['Learning', ['play-circle','video-camera','headphones','file-text','notebook','clipboard-text','calculator','question','lightbulb','graduation-cap','certificate','seal-check','trophy','fire-simple','chart-line-up','calendar-blank','clock','timer','translate']],
   ['Actions', ['play','pause','download-simple','upload-simple','bookmark-simple','flag','star','share-network','pencil-simple','trash','plus','minus','camera','image','paperclip','eye','eye-slash','gear-six','sign-out']],
   ['Status and system', ['check','check-circle','info','warning-circle','x-circle','lock-simple','wifi-slash','arrow-clockwise','currency-inr','receipt']],
   ['AI and conversation', ['thumbs-up','thumbs-down','copy','microphone','arrow-up','stop','chalkboard-teacher','text-align-left','cards']],
