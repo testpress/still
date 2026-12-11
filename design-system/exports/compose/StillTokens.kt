@@ -46,6 +46,9 @@ data class StillColors(
     val dangerSubtlePressed: Color,
     val review: Color,
     val reviewSubtle: Color,
+    val flameOuter: Color,
+    val flameMid: Color,
+    val flameCore: Color,
     val highlight: Color,
     val onHighlight: Color,
     val scrim: Color,
@@ -79,7 +82,7 @@ data class StillColors(
     /** Apply an institute brand: token name -> hex, from brand.json (see exports/brand). */
     fun withBrand(b: Map<String, String>): StillColors {
         fun c(k: String, d: Color) = b[k]?.let { Color(android.graphics.Color.parseColor(it)) } ?: d
-        return StillColors(c("surface", surface), c("surface-secondary", surfaceSecondary), c("surface-tertiary", surfaceTertiary), c("surface-accent", surfaceAccent), c("surface-accent-strong", surfaceAccentStrong), c("surface-accent-pressed", surfaceAccentPressed), c("surface-raised", surfaceRaised), c("surface-inverse", surfaceInverse), c("ink", ink), c("ink-body", inkBody), c("ink-secondary", inkSecondary), c("ink-tertiary", inkTertiary), c("ink-disabled", inkDisabled), c("ink-inverse", inkInverse), c("accent", accent), c("accent-pressed", accentPressed), c("accent-ink", accentInk), c("on-accent", onAccent), c("border-subtle", borderSubtle), c("border-default", borderDefault), c("border-control", borderControl), c("border-button", borderButton), c("ink-button", inkButton), c("success", success), c("success-subtle", successSubtle), c("warning", warning), c("warning-subtle", warningSubtle), c("danger", danger), c("danger-subtle", dangerSubtle), c("danger-pressed", dangerPressed), c("on-danger", onDanger), c("danger-subtle-pressed", dangerSubtlePressed), c("review", review), c("review-subtle", reviewSubtle), c("highlight", highlight), c("on-highlight", onHighlight), c("scrim", scrim), c("media-scrim", mediaScrim), c("media-ink", mediaInk), c("media-edge", mediaEdge), c("focus-ring", focusRing), c("chart-1", chart1), c("chart-2", chart2), c("chart-3", chart3), c("chart-4", chart4), c("chart-5", chart5), c("chart-6", chart6), c("chart-you", chartYou), c("chart-neutral", chartNeutral), c("chart-seq-100", chartSeq100), c("chart-seq-200", chartSeq200), c("chart-seq-300", chartSeq300), c("chart-seq-400", chartSeq400), c("chart-seq-500", chartSeq500), c("chart-seq-600", chartSeq600), c("chart-seq-700", chartSeq700), c("chart-div-neg", chartDivNeg), c("chart-div-neg-light", chartDivNegLight), c("chart-div-mid", chartDivMid), c("chart-div-pos-light", chartDivPosLight), c("chart-div-pos", chartDivPos), c("chart-grid", chartGrid), c("chart-axis", chartAxis))
+        return StillColors(c("surface", surface), c("surface-secondary", surfaceSecondary), c("surface-tertiary", surfaceTertiary), c("surface-accent", surfaceAccent), c("surface-accent-strong", surfaceAccentStrong), c("surface-accent-pressed", surfaceAccentPressed), c("surface-raised", surfaceRaised), c("surface-inverse", surfaceInverse), c("ink", ink), c("ink-body", inkBody), c("ink-secondary", inkSecondary), c("ink-tertiary", inkTertiary), c("ink-disabled", inkDisabled), c("ink-inverse", inkInverse), c("accent", accent), c("accent-pressed", accentPressed), c("accent-ink", accentInk), c("on-accent", onAccent), c("border-subtle", borderSubtle), c("border-default", borderDefault), c("border-control", borderControl), c("border-button", borderButton), c("ink-button", inkButton), c("success", success), c("success-subtle", successSubtle), c("warning", warning), c("warning-subtle", warningSubtle), c("danger", danger), c("danger-subtle", dangerSubtle), c("danger-pressed", dangerPressed), c("on-danger", onDanger), c("danger-subtle-pressed", dangerSubtlePressed), c("review", review), c("review-subtle", reviewSubtle), c("flame-outer", flameOuter), c("flame-mid", flameMid), c("flame-core", flameCore), c("highlight", highlight), c("on-highlight", onHighlight), c("scrim", scrim), c("media-scrim", mediaScrim), c("media-ink", mediaInk), c("media-edge", mediaEdge), c("focus-ring", focusRing), c("chart-1", chart1), c("chart-2", chart2), c("chart-3", chart3), c("chart-4", chart4), c("chart-5", chart5), c("chart-6", chart6), c("chart-you", chartYou), c("chart-neutral", chartNeutral), c("chart-seq-100", chartSeq100), c("chart-seq-200", chartSeq200), c("chart-seq-300", chartSeq300), c("chart-seq-400", chartSeq400), c("chart-seq-500", chartSeq500), c("chart-seq-600", chartSeq600), c("chart-seq-700", chartSeq700), c("chart-div-neg", chartDivNeg), c("chart-div-neg-light", chartDivNegLight), c("chart-div-mid", chartDivMid), c("chart-div-pos-light", chartDivPosLight), c("chart-div-pos", chartDivPos), c("chart-grid", chartGrid), c("chart-axis", chartAxis))
     }
     companion object {
         val Light = StillColors(
@@ -117,6 +120,9 @@ data class StillColors(
             dangerSubtlePressed = Color(0xFFF8D6D4),
             review = Color(0xFF6741B1),
             reviewSubtle = Color(0xFFF1EEFE),
+            flameOuter = Color(0xFFF0590E),
+            flameMid = Color(0xFFFF9419),
+            flameCore = Color(0xFFFFD447),
             highlight = Color(0xFFF2C41A),
             onHighlight = Color(0xFF282109),
             scrim = Color(0x66121821),
@@ -182,6 +188,9 @@ data class StillColors(
             dangerSubtlePressed = Color(0xFF472327),
             review = Color(0xFFBCABF1),
             reviewSubtle = Color(0xFF292040),
+            flameOuter = Color(0xFFFF6A1F),
+            flameMid = Color(0xFFFFA031),
+            flameCore = Color(0xFFFFDD66),
             highlight = Color(0xFFF2C41A),
             onHighlight = Color(0xFF282109),
             scrim = Color(0x99000000),

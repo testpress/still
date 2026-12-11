@@ -42,6 +42,7 @@ The palette is almost entirely neutral. Colour is reserved for the institution's
 - Status pairs: `success` / `success-subtle`, `warning` / `warning-subtle`, `danger` / `danger-subtle`. Status colours are fixed — they never follow the institution.
 - Destructive buttons add `danger-pressed` (ledge and pressed fill), `on-danger` (label on a danger fill: white in light, a deep red in dark — the same idea as `on-accent`) and `danger-subtle-pressed`.
 - Interactive outlines that are a control's only edge use `border-control` (3:1). Decorative outlines use `border-default`.
+- **One exception: the streak flame.** `flame-outer`, `flame-mid` and `flame-core` are real flame colours, used only by `Streak.Flame`. Fire has to look like fire. Never use them for text, buttons or anything else.
 
 ## Dark theme
 
@@ -381,7 +382,7 @@ Components live in `components/` (React 18, global `window.Still`, styles in `co
 - **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `ResultSummary`, `DateStrip`, `ScheduleRow`, `ExamCalculator` (only where the real exam has one — CAT basic, GATE scientific).
 - **Uploads:** `PhotoUpload` — answer sheets and doubt photos; saved on the phone first, never lost.
 - **Batches:** `BatchSwitcher` — only for students in two or more batches.
-- **Motivation:** `Leaderboard` (opens around you; no podium), `Streak` (the flame fills when today is done; rest days keep it).
+- **Motivation:** `Leaderboard` (opens around you; no podium), `Streak` (a small real flame, lit and flickering once today is done; rest days keep it).
 - **First launch:** `Onboarding` — three slides at most, Skip always there, the institute's pattern as art.
 - **Certificates:** `Certificate` (the A4 document — one layout for app and PDF), `CertificateCard` (preview, Download PDF, Share; or what's left).
 - **More content:** `Banners` (Home promos — swipe, no auto-play), `NoticeRow` (the notice board), `Disclosure` (FAQs and sections that open).

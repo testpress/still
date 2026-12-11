@@ -1521,8 +1521,26 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 /* ── Streak — the flame fills when today is done ── */
 .st-streak { display: grid; gap: var(--space-4); padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); background: var(--surface-secondary); }
 .st-streak__top { display: flex; align-items: center; gap: var(--space-3); }
-.st-streak__flame { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--surface-tertiary); color: var(--ink-secondary); }
-.st-streak.is-done .st-streak__flame { background: var(--surface-accent-strong); color: var(--accent); }
+.st-streak__flame { flex: none; display: grid; place-items: center; width: 48px; height: 48px; }
+
+/* The flame — three layers in flame tokens, each flickering on its own rhythm from the base, so it never loops visibly. */
+.st-flame { display: block; overflow: visible; }
+.st-flame path { transform-box: fill-box; transform-origin: 50% 100%; }
+.st-flame__line { fill: none; stroke: var(--ink-tertiary); stroke-width: 1.6; stroke-linejoin: round; }
+.st-flame__outer { fill: var(--flame-outer); }
+.st-flame__mid { fill: var(--flame-mid); }
+.st-flame__core { fill: var(--flame-core); }
+.st-flame.is-lit { animation: st-flame-catch var(--duration-long) var(--ease-enter) both; transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .st-flame.is-lit .st-flame__outer { animation: st-flick-a 1.9s ease-in-out infinite; }
+  .st-flame.is-lit .st-flame__mid { animation: st-flick-b 1.3s ease-in-out infinite; }
+  .st-flame.is-lit .st-flame__core { animation: st-flick-c 0.9s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .st-flame.is-lit { animation: none; } }
+@keyframes st-flame-catch { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } to { transform: scale(1); } }
+@keyframes st-flick-a { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 25% { transform: scale(.97, 1.04) skewX(-1.5deg); } 50% { transform: scale(1.02, .97) skewX(1deg); } 75% { transform: scale(.98, 1.03) skewX(2deg); } }
+@keyframes st-flick-b { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(.94, 1.07) skewX(2.5deg); } 60% { transform: scale(1.04, .95) skewX(-2deg); } }
+@keyframes st-flick-c { 0%, 100% { transform: scale(1, 1); opacity: 1; } 40% { transform: scale(.9, 1.1) translateX(.4px); opacity: .9; } 70% { transform: scale(1.06, .92) translateX(-.4px); opacity: 1; } }
 .st-streak__count { flex: 1; min-width: 0; }
 .st-streak__count p, .st-streak__best, .st-streak__goal { margin: 0; }
 .st-streak__count .title-l { font-variant-numeric: tabular-nums; }

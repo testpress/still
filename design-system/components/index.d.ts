@@ -760,7 +760,7 @@ export interface LeaderboardProps { rows?: LeaderRow[]; you?: LeaderRow; scoreLa
 export declare const Leaderboard: React.FC<LeaderboardProps> & { Row: React.FC<LeaderRow> };
 export type StreakDay = 'done' | 'rest' | 'missed' | 'today' | 'future';
 export interface StreakProps { days?: number; best?: number; week?: StreakDay[]; todayDone?: boolean; goal?: string; className?: string; }
-export declare const Streak: React.FC<StreakProps>;
+export declare const Streak: React.FC<StreakProps> & { Flame: React.FC<{ lit?: boolean; size?: number; className?: string }> };
 
 export interface OnboardingSlide { title: string; body?: string; icon?: string; pattern?: PatternName; }
 export interface OnboardingProps { slides?: OnboardingSlide[]; onDone?: () => void; onSkip?: () => void; start?: number; className?: string; }

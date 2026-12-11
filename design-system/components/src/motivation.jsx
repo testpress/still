@@ -60,7 +60,28 @@ Leaderboard.Row = LeaderRow;
 /* ───────────────────────────── Streak ───────────────────────────── */
 
 /**
- * Days in a row with some study. The flame fills when today is done — fill means "on".
+ * The streak flame. Lit: three layers of real flame colour that flicker gently (still when the phone asks for
+ * reduced motion). Unlit: the same shape as a grey outline. It catches once when today gets done.
+ */
+function Flame({ lit, size = 40, className }) {
+  const h = Math.round(size * 1.25);
+  return (
+    <svg className={cx('st-flame', lit ? 'is-lit' : 'is-out', className)} width={size} height={h} viewBox="0 0 32 40" aria-hidden="true">
+      {lit ? (
+        <>
+          <path className="st-flame__outer" d="M16 1.5c1.6 6.4 10.8 11.3 10.8 22.2 0 8.2-5.1 14.3-10.8 14.3S5.2 31.9 5.2 24.1c0-6 3.4-9.1 5.5-14 1.1 3.6 2.3 5.5 4.3 6.8C14.1 11.6 14.6 6.4 16 1.5z" />
+          <path className="st-flame__mid" d="M16.3 12.5c1.6 4.7 7 7.6 7 14.6 0 6.1-3.3 10.8-7.3 10.8S8.8 33.6 8.8 28.4c0-4 2.6-6.1 3.9-9.1.8 2.4 1.8 3.7 3.4 4.6-.6-3.8-.6-7.4.2-11.4z" />
+          <path className="st-flame__core" d="M16 22.5c1.7 3 4.3 5.1 4.3 9.1 0 3.6-2 6.3-4.3 6.3s-4.3-2.6-4.3-5.8c0-3.4 2.7-5.6 4.3-9.6z" />
+        </>
+      ) : (
+        <path className="st-flame__line" d="M16 1.5c1.6 6.4 10.8 11.3 10.8 22.2 0 8.2-5.1 14.3-10.8 14.3S5.2 31.9 5.2 24.1c0-6 3.4-9.1 5.5-14 1.1 3.6 2.3 5.5 4.3 6.8C14.1 11.6 14.6 6.4 16 1.5z" />
+      )}
+    </svg>
+  );
+}
+
+/**
+ * Days in a row with some study. The flame is lit when today is done — a small, real flame that flickers.
  * Kind by design: a rest day (if the institute allows one) keeps the streak, and losing it says so plainly, once.
  * `week`: seven entries from Monday — 'done' | 'rest' | 'missed' | 'today' | 'future'.
  */
@@ -72,7 +93,7 @@ export function Streak({ days = 0, best, week = [], todayDone, goal = 'Watch a l
   return (
     <div className={cx('st-streak', todayDone && 'is-done', className)}>
       <div className="st-streak__top">
-        <span className="st-streak__flame"><Icon name="fire-simple" weight={todayDone ? 'fill' : 'regular'} size={28} /></span>
+        <span className="st-streak__flame"><Flame lit={todayDone} size={34} /></span>
         <div className="st-streak__count">
           <p className="title-l">{days} {days === 1 ? 'day' : 'days'}</p>
           <p className="body-s st-streak__sub">{todayDone ? 'Today is done' : days ? 'Study today to keep it going' : 'Start a streak today'}</p>
@@ -94,6 +115,9 @@ export function Streak({ days = 0, best, week = [], todayDone, goal = 'Watch a l
     </div>
   );
 }
+
+/** The flame on its own — for a Home header or the You tab. */
+Streak.Flame = Flame;
 
 /* ───────────────────────────── Onboarding ───────────────────────────── */
 

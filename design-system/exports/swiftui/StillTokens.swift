@@ -43,6 +43,9 @@ struct StillColors {
     var dangerSubtlePressed: Color
     var review: Color
     var reviewSubtle: Color
+    var flameOuter: Color
+    var flameMid: Color
+    var flameCore: Color
     var highlight: Color
     var onHighlight: Color
     var scrim: Color
@@ -107,6 +110,9 @@ struct StillColors {
         dangerSubtlePressed: Color(hex: 0xF8D6D4),
         review: Color(hex: 0x6741B1),
         reviewSubtle: Color(hex: 0xF1EEFE),
+        flameOuter: Color(hex: 0xF0590E),
+        flameMid: Color(hex: 0xFF9419),
+        flameCore: Color(hex: 0xFFD447),
         highlight: Color(hex: 0xF2C41A),
         onHighlight: Color(hex: 0x282109),
         scrim: Color(hex: 0x121821, alpha: 0.4),
@@ -172,6 +178,9 @@ struct StillColors {
         dangerSubtlePressed: Color(hex: 0x472327),
         review: Color(hex: 0xBCABF1),
         reviewSubtle: Color(hex: 0x292040),
+        flameOuter: Color(hex: 0xFF6A1F),
+        flameMid: Color(hex: 0xFFA031),
+        flameCore: Color(hex: 0xFFDD66),
         highlight: Color(hex: 0xF2C41A),
         onHighlight: Color(hex: 0x282109),
         scrim: Color(hex: 0x000000, alpha: 0.6),
@@ -240,6 +249,9 @@ struct StillColors {
         o.dangerSubtlePressed = c("danger-subtle-pressed", dangerSubtlePressed)
         o.review = c("review", review)
         o.reviewSubtle = c("review-subtle", reviewSubtle)
+        o.flameOuter = c("flame-outer", flameOuter)
+        o.flameMid = c("flame-mid", flameMid)
+        o.flameCore = c("flame-core", flameCore)
         o.highlight = c("highlight", highlight)
         o.onHighlight = c("on-highlight", onHighlight)
         o.scrim = c("scrim", scrim)

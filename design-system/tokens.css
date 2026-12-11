@@ -36,6 +36,9 @@
   --danger-subtle-pressed: #f8d6d4;
   --review: #6741b1;
   --review-subtle: #f1eefe;
+  --flame-outer: #f0590e;
+  --flame-mid: #ff9419;
+  --flame-core: #ffd447;
   --highlight: #f2c41a;
   --on-highlight: #282109;
   --scrim: rgba(18, 24, 33, 0.40);
@@ -105,6 +108,9 @@
   --danger-subtle-pressed: #472327;
   --review: #bcabf1;
   --review-subtle: #292040;
+  --flame-outer: #ff6a1f;
+  --flame-mid: #ffa031;
+  --flame-core: #ffdd66;
   --highlight: #f2c41a;
   --on-highlight: #282109;
   --scrim: rgba(0, 0, 0, 0.60);
