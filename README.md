@@ -18,7 +18,7 @@ design-system/          ← the system itself (source of truth)
     <Name>/preview.html live preview of each component, template and foundation page
     <Name>/README.md    guideline for each component
   assets/Icons/         curated Phosphor icons (SVG)
-  fonts/                Satoshi (web)
+  fonts/                Satoshi goes here — download it, see fonts/README.md
   exports/              native tokens: Flutter, Jetpack Compose, SwiftUI + brand-colour CLI
   design-system.json    index for the design-system viewer
 tools/                  build scripts and preview sources
@@ -33,12 +33,14 @@ CLAUDE.md               working notes for Claude (and humans) building with or o
 
 ## Build
 
+First put the Satoshi files in `design-system/fonts/` (see the README there).
+
 ```sh
 cd tools
-npm install
-npm run build        # tokens.css + native exports, bundle.js, every preview.html
-npm run shot -- TemplateHome AnswerOptions          # screenshots (needs Playwright) → screenshots/
-THEME=dark npm run shot -- TemplateHome             # dark theme
+pnpm install
+pnpm build        # tokens.css + native exports, bundle.js, every preview.html
+pnpm shot TemplateHome AnswerOptions          # screenshots (needs Playwright) → screenshots/
+THEME=dark pnpm shot TemplateHome             # dark theme
 ```
 
 Python 3.9+ and Node 18+.
@@ -52,5 +54,5 @@ node design-system/exports/brand/derive.mjs "#1d6b5f" > brand.json
 ## Credits and licences
 
 - Icons: [Phosphor Icons](https://phosphoricons.com) (MIT).
-- Typeface: Satoshi by Indian Type Foundry, via [Fontshare](https://www.fontshare.com) — ITF Free Font License. Keep this repository private or remove `design-system/fonts/` before making it public, and ship the licence with apps.
+- Typeface: Satoshi by Indian Type Foundry, via [Fontshare](https://www.fontshare.com) — ITF Free Font License. The font files aren't in this repo; download them into `design-system/fonts/` (see the README there) and ship the licence with apps.
 - Indian scripts: Noto Sans (OFL).

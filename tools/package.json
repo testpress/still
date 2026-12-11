@@ -6,7 +6,7 @@
     "tokens": "python3 css.py && python3 export.py",
     "bundle": "python3 bundle.py",
     "previews": "python3 gen.py",
-    "build": "npm run tokens && npm run bundle && npm run previews",
+    "build": "pnpm run tokens && pnpm run bundle && pnpm run previews",
     "shot": "node render.js"
   },
   "devDependencies": {

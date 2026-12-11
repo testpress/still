@@ -24,7 +24,7 @@ Read `design-system/README.md` (the brand book) before designing or building any
 - Component source: `design-system/components/src/*.jsx` (React 18, exported on `window.Still` in `src/index.jsx`). Styles: `design-system/components/bundle.css` (hand-written, not generated).
 - Previews: `tools/previews/<Name>.jsx` (+ optional `<Name>.css`) → `tools/gen.py` writes `design-system/components/<Name>/preview.html`. The `spec` dict at the top of `gen.py` sets each card's group, height, width and subtitle. Templates share `previews/_tpl.css` (copy it to `Template<Name>.css`).
 - Guidelines: `design-system/components/<Name>/README.md`.
-- Tokens: edit `design-system/tokens.json`, then `npm run tokens` (writes `tokens.css` and `exports/*`).
+- Tokens: edit `design-system/tokens.json`, then `pnpm tokens` (writes `tokens.css` and `exports/*`).
 - Icons: add Phosphor **Regular** SVGs (single path) to `src/icons-data.js` and `assets/Icons/`, append to `design-system.json → assetGroups.Icons.order`, and list in `tools/previews/Icon.jsx`.
 
 ## Adding a component (checklist)
@@ -33,7 +33,7 @@ Read `design-system/README.md` (the brand book) before designing or building any
 3. Preview `tools/previews/<Name>.jsx` showing every state; add to `spec` in `gen.py`.
 4. Guideline `README.md`: what to provide, states, rules — plain words.
 5. Types in `index.d.ts`; list it under Components in the brand book.
-6. `cd tools && npm run build`, then screenshot light and dark and look at them.
+6. `cd tools && pnpm build`, then screenshot light and dark and look at them.
 7. Update `design-system.json → lastChange`.
 
 ## Working with Bharath
