@@ -2,7 +2,7 @@
 
 **Provide** `days`, `week` (seven entries from Monday: `done` · `rest` · `missed` · `today` · `future`), `todayDone`. Optional: `best`, `goal`.
 
-- **The flame is lit when today is done.** It's a small, real flame in three layers (`flame-outer`, `flame-mid`, `flame-core`), each flickering gently on its own rhythm, so the loop never shows. When today gets done, it catches once (grows in over `duration-long`).
+- **The flame is lit when today is done.** It's a small, real flame in three layers (`flame-outer`, `flame-mid`, `flame-core`), each flickering gently on its own rhythm, so the loop never shows. When today gets done, it catches once (grows in over `duration-long`), flares for one second with a quicker, taller flicker, then settles into the calm burn.
 - **Before that it's a grey outline of the same flame**, with one plain line saying what counts: "Watch a lesson or answer 10 questions".
 - **Reduced motion:** when the phone asks for less motion, the flame stays lit but still. Native apps follow the same setting.
 - **Only here.** `Streak.Flame` can sit on Home or the You tab next to the day count, at most once per screen. The flame colours are never used for anything else.

@@ -1531,13 +1531,15 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-flame__mid { fill: var(--flame-mid); }
 .st-flame__core { fill: var(--flame-core); }
 .st-flame.is-lit { animation: st-flame-catch var(--duration-long) var(--ease-enter) both; transform-origin: 50% 100%; }
+/* Right after it catches (duration-long), one second of quicker, taller flicker, then the calm burn takes over. */
 @media (prefers-reduced-motion: no-preference) {
-  .st-flame.is-lit .st-flame__outer { animation: st-flick-a 1.9s ease-in-out infinite; }
-  .st-flame.is-lit .st-flame__mid { animation: st-flick-b 1.3s ease-in-out infinite; }
-  .st-flame.is-lit .st-flame__core { animation: st-flick-c 0.9s ease-in-out infinite; }
+  .st-flame.is-lit .st-flame__outer { animation: st-flare 0.5s ease-in-out var(--duration-long) 2, st-flick-a 1.9s ease-in-out calc(var(--duration-long) + 1s) infinite; }
+  .st-flame.is-lit .st-flame__mid { animation: st-flare 0.34s ease-in-out var(--duration-long) 3, st-flick-b 1.3s ease-in-out calc(var(--duration-long) + 1.02s) infinite; }
+  .st-flame.is-lit .st-flame__core { animation: st-flare 0.25s ease-in-out var(--duration-long) 4, st-flick-c 0.9s ease-in-out calc(var(--duration-long) + 1s) infinite; }
 }
 @media (prefers-reduced-motion: reduce) { .st-flame.is-lit { animation: none; } }
 @keyframes st-flame-catch { from { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.06); opacity: 1; } to { transform: scale(1); } }
+@keyframes st-flare { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(.92, 1.12) skewX(-3deg); } 65% { transform: scale(1.05, .94) skewX(3deg); } }
 @keyframes st-flick-a { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 25% { transform: scale(.97, 1.04) skewX(-1.5deg); } 50% { transform: scale(1.02, .97) skewX(1deg); } 75% { transform: scale(.98, 1.03) skewX(2deg); } }
 @keyframes st-flick-b { 0%, 100% { transform: scale(1, 1) skewX(0deg); } 30% { transform: scale(.94, 1.07) skewX(2.5deg); } 60% { transform: scale(1.04, .95) skewX(-2deg); } }
 @keyframes st-flick-c { 0%, 100% { transform: scale(1, 1); opacity: 1; } 40% { transform: scale(.9, 1.1) translateX(.4px); opacity: .9; } 70% { transform: scale(1.06, .92) translateX(-.4px); opacity: 1; } }
