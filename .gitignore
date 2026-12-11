@@ -9,3 +9,6 @@ design-system/fonts/*.woff
 design-system/fonts/*.ttf
 design-system/fonts/*.otf
 __pycache__/
+
+# Built by tools/site.py for GitHub Pages
+site/

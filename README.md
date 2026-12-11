@@ -45,6 +45,19 @@ THEME=dark pnpm shot TemplateHome             # dark theme
 
 Python 3.9+ and Node 18+.
 
+## See it online
+
+Every preview, guideline and the brand book are published to GitHub Pages at **https://testpress.github.io/still/** on each push to `main` (`.github/workflows/pages.yml`). Pick an institute colour and light or dark at the top of any page.
+
+To build the same site locally:
+
+```sh
+pip install markdown
+python3 tools/site.py   # → site/ ; open site/index.html
+```
+
+The site loads Satoshi from Fontshare's CSS API, so no font files are published.
+
 ## Theme an institute
 
 ```sh
