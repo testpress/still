@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}]} */
 /* still. by Testpress. Icons: Phosphor Icons (MIT). */
 (() => {
   var __defProp = Object.defineProperty;
@@ -2204,6 +2204,184 @@
     });
   };
 
+  // ../ds/project/components/src/study.jsx
+  function Reader({
+    title,
+    pages = [],
+    firstPage = 1,
+    page = 1,
+    onPage,
+    total,
+    bookmarks = [],
+    onBookmark,
+    onContents,
+    downloaded,
+    onDownload,
+    zoom = 1,
+    onZoom,
+    onBack,
+    state = "ready",
+    chrome: chromeProp,
+    className
+  }) {
+    const [chromeOwn, setChrome] = React.useState(true);
+    const chrome = chromeProp != null ? chromeProp : chromeOwn;
+    const n = total || pages.length;
+    const marked = bookmarks.includes(page);
+    const scroller = React.useRef(null);
+    const onScroll = () => {
+      const el = scroller.current;
+      if (!el || !onPage) return;
+      const kids = [...el.querySelectorAll(".st-reader__page")];
+      const mid = el.scrollTop + el.clientHeight / 3;
+      const i = kids.findIndex((k) => k.offsetTop + k.offsetHeight > mid);
+      if (i >= 0 && firstPage + i !== page) onPage(firstPage + i);
+    };
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-reader", !chrome && "is-immersive", className) }, /* @__PURE__ */ React.createElement("header", { className: "st-reader__bar" }, onBack ? /* @__PURE__ */ React.createElement(IconButton, { icon: "arrow-left", label: "Back", onClick: onBack }) : null, /* @__PURE__ */ React.createElement("h1", { className: "st-reader__title title-s" }, title), onContents ? /* @__PURE__ */ React.createElement(IconButton, { icon: "text-align-left", label: "Contents and bookmarks", onClick: onContents }) : null, onBookmark ? /* @__PURE__ */ React.createElement(
+      IconButton,
+      {
+        icon: "bookmark-simple",
+        selected: marked,
+        label: marked ? `Remove bookmark on page ${page}` : `Bookmark page ${page}`,
+        onClick: () => onBookmark(page)
+      }
+    ) : null, onDownload ? /* @__PURE__ */ React.createElement(
+      IconButton,
+      {
+        icon: "download-simple",
+        selectedIcon: "arrow-circle-down",
+        selected: !!downloaded,
+        label: downloaded ? "Downloaded \u2014 works offline" : "Download for offline",
+        onClick: onDownload
+      }
+    ) : null), /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        ref: scroller,
+        className: "st-reader__pages",
+        onScroll,
+        onClick: (e) => {
+          if (chromeProp === void 0 && !e.target.closest("button")) setChrome((c) => !c);
+        }
+      },
+      state === "offline" ? /* @__PURE__ */ React.createElement("div", { className: "st-reader__state" }, /* @__PURE__ */ React.createElement(Icon, { name: "wifi-slash", size: 32 }), /* @__PURE__ */ React.createElement("p", { className: "title-s" }, "Needs internet"), /* @__PURE__ */ React.createElement("p", { className: "body" }, "These notes aren\u2019t downloaded. Connect to open them, then download to read offline.")) : state === "loading" ? /* @__PURE__ */ React.createElement("div", { className: "st-reader__state" }, /* @__PURE__ */ React.createElement(ProgressRing, { value: 35, size: 40, label: "Opening" }), /* @__PURE__ */ React.createElement("p", { className: "body" }, "Opening\u2026")) : pages.map((p, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: "st-reader__page", style: { width: `calc(${zoom * 100}% - ${zoom > 1 ? 0 : 32}px)` }, "aria-label": `Page ${firstPage + i}` }, /* @__PURE__ */ React.createElement("div", { className: "st-reader__paper", "data-theme": "light" }, typeof p === "string" ? /* @__PURE__ */ React.createElement("img", { src: p, alt: `Page ${firstPage + i}` }) : p), bookmarks.includes(firstPage + i) ? /* @__PURE__ */ React.createElement("span", { className: "st-reader__mark", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 20 })) : null))
+    ), state === "ready" ? /* @__PURE__ */ React.createElement("footer", { className: "st-reader__foot" }, /* @__PURE__ */ React.createElement("span", { className: "st-reader__pageno label", "aria-live": "polite" }, "Page ", page, " of ", n), /* @__PURE__ */ React.createElement("span", { className: "st-reader__track", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${page / Math.max(n, 1) * 100}%` } })), onZoom ? /* @__PURE__ */ React.createElement("span", { className: "st-reader__zoom" }, /* @__PURE__ */ React.createElement(IconButton, { icon: "minus", label: "Zoom out", onClick: () => onZoom(Math.max(1, +(zoom - 0.25).toFixed(2))), disabled: zoom <= 1 }), /* @__PURE__ */ React.createElement("span", { className: "label-s" }, Math.round(zoom * 100), "%"), /* @__PURE__ */ React.createElement(IconButton, { icon: "plus", label: "Zoom in", onClick: () => onZoom(Math.min(3, +(zoom + 0.25).toFixed(2))), disabled: zoom >= 3 })) : null) : null);
+  }
+  Reader.Contents = function ReaderContents({ items = [], bookmarks = [], page, onJump, className }) {
+    const current = [...items].reverse().find((c) => c.page <= page);
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-reader-toc", className) }, items.map((c, i) => /* @__PURE__ */ React.createElement(ListRow, { key: i, title: c.title, trailing: /* @__PURE__ */ React.createElement("span", { className: "body-s" }, c.page), selected: c === current, onClick: () => onJump && onJump(c.page) })), bookmarks.length ? /* @__PURE__ */ React.createElement("h3", { className: "label st-reader-toc__head" }, "Bookmarks") : null, bookmarks.map((b) => /* @__PURE__ */ React.createElement(
+      ListRow,
+      {
+        key: b,
+        leadingIcon: "bookmark-simple",
+        title: `Page ${b}`,
+        subtitle: ([...items].reverse().find((c) => c.page <= b) || {}).title,
+        onClick: () => onJump && onJump(b)
+      }
+    )));
+  };
+  var PHOTO = {
+    queued: { icon: "clock", text: "Waiting for internet" },
+    failed: { icon: "warning-circle", text: "Didn\u2019t upload" },
+    done: { icon: "check", text: "Uploaded" }
+  };
+  function PhotoUpload({ label = "Answer sheets", helper, photos = [], max = 10, onAdd, onRetry, onRemove, onOpen, className }) {
+    const done = photos.filter((p) => p.state === "done").length;
+    const failed = photos.filter((p) => p.state === "failed").length;
+    const queued = photos.filter((p) => p.state === "queued").length;
+    const status = !photos.length ? helper : failed ? `${failed} didn\u2019t upload \u2014 tap Retry` : queued ? `${queued} waiting for internet \u2014 they\u2019ll upload by themselves` : done === photos.length ? done === 1 ? "Uploaded" : `All ${done} uploaded` : `Uploading ${done + 1} of ${photos.length}\u2026`;
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-photos", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-photos__head" }, /* @__PURE__ */ React.createElement("span", { className: "label-l" }, label), /* @__PURE__ */ React.createElement("span", { className: "body-s st-photos__count" }, photos.length, " of ", max)), /* @__PURE__ */ React.createElement("ul", { className: "st-photos__grid" }, photos.map((p, i) => {
+      const s = PHOTO[p.state];
+      return /* @__PURE__ */ React.createElement("li", { key: p.id, className: cx("st-photo", `is-${p.state}`) }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-photo__img", onClick: () => onOpen && onOpen(p.id), "aria-label": `Page ${i + 1}${s ? `, ${s.text}` : ""}` }, p.src ? /* @__PURE__ */ React.createElement("img", { src: p.src, alt: "" }) : /* @__PURE__ */ React.createElement("span", { className: "st-photo__blank" })), /* @__PURE__ */ React.createElement("span", { className: "st-photo__no label-s" }, i + 1), onRemove ? /* @__PURE__ */ React.createElement(IconButton, { icon: "x", label: `Remove page ${i + 1}`, className: "st-photo__remove", onClick: () => onRemove(p.id) }) : null, /* @__PURE__ */ React.createElement("span", { className: "st-photo__state body-s" }, p.state === "uploading" ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "st-photo__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${p.progress || 0}%` } })), /* @__PURE__ */ React.createElement("span", { className: "st-photo__pct", "aria-label": `Uploading, ${p.progress || 0}%` }, p.progress || 0, "%")) : s ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Icon, { name: s.icon, size: 16 }), p.state === "failed" && onRetry ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-photo__retry label", onClick: () => onRetry(p.id) }, "Retry") : /* @__PURE__ */ React.createElement("span", null, s.text)) : null));
+    }), photos.length < max && onAdd ? /* @__PURE__ */ React.createElement("li", { className: "st-photo st-photo--add" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-photo__addbtn", onClick: () => onAdd("camera") }, /* @__PURE__ */ React.createElement(Icon, { name: "camera", size: 28 }), /* @__PURE__ */ React.createElement("span", { className: "label" }, "Add page")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-photo__gallery label-s", onClick: () => onAdd("gallery") }, "From gallery")) : null), status ? /* @__PURE__ */ React.createElement("p", { className: cx("body-s st-photos__status", failed && "is-failed") }, failed ? /* @__PURE__ */ React.createElement(Icon, { name: "warning-circle", size: 16 }) : null, status) : null);
+  }
+  var fmtN = (v) => typeof v === "number" ? (v < 0 ? "\u2212" : "") + Math.abs(v).toLocaleString("en-IN") : v;
+  function ResultSummary({
+    score,
+    total,
+    rank,
+    candidates,
+    percentile,
+    resultsOn,
+    correct = 0,
+    wrong = 0,
+    skipped = 0,
+    accuracy,
+    time,
+    sections = [],
+    className
+  }) {
+    const q = correct + wrong + skipped || 1;
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-score", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-score__score" }, /* @__PURE__ */ React.createElement("span", { className: "label" }, "Your score"), /* @__PURE__ */ React.createElement("p", { className: "st-score__big" }, /* @__PURE__ */ React.createElement("span", { className: "display" }, fmtN(score)), /* @__PURE__ */ React.createElement("span", { className: "title-m st-score__of" }, "/ ", fmtN(total)))), rank || percentile != null ? /* @__PURE__ */ React.createElement("dl", { className: "st-score__ranks" }, rank ? /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, "Rank"), /* @__PURE__ */ React.createElement("dd", { className: "title-m" }, fmtN(rank), candidates ? /* @__PURE__ */ React.createElement("span", { className: "body st-score__of" }, " of ", fmtN(candidates)) : null)) : null, percentile != null ? /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, "Percentile"), /* @__PURE__ */ React.createElement("dd", { className: "title-m" }, percentile)) : null) : resultsOn ? /* @__PURE__ */ React.createElement("p", { className: "body st-score__later" }, /* @__PURE__ */ React.createElement(Icon, { name: "clock", size: 18 }), "Rank and percentile on ", resultsOn, ", after everyone finishes.") : null, /* @__PURE__ */ React.createElement("div", { className: "st-score__split" }, /* @__PURE__ */ React.createElement("div", { className: "st-score__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "is-right", style: { flexGrow: correct } }), /* @__PURE__ */ React.createElement("span", { className: "is-wrong", style: { flexGrow: wrong } }), /* @__PURE__ */ React.createElement("span", { className: "is-skip", style: { flexGrow: skipped } })), /* @__PURE__ */ React.createElement("ul", { className: "st-score__legend body-s" }, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement(Icon, { name: "check", size: 16, className: "is-right" }), /* @__PURE__ */ React.createElement("b", { className: "label" }, correct), " right"), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement(Icon, { name: "x", size: 16, className: "is-wrong" }), /* @__PURE__ */ React.createElement("b", { className: "label" }, wrong), " wrong"), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement(Icon, { name: "minus", size: 16, className: "is-skip" }), /* @__PURE__ */ React.createElement("b", { className: "label" }, skipped), " skipped"), accuracy != null ? /* @__PURE__ */ React.createElement("li", { className: "st-score__extra" }, "Accuracy ", /* @__PURE__ */ React.createElement("b", { className: "label" }, accuracy, "%")) : null, time ? /* @__PURE__ */ React.createElement("li", { className: "st-score__extra" }, "Time ", /* @__PURE__ */ React.createElement("b", { className: "label" }, time)) : null), /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, correct, " right, ", wrong, " wrong, ", skipped, " skipped out of ", q, ".")), sections.length ? /* @__PURE__ */ React.createElement("div", { className: "st-score__sections" }, sections.map((s) => {
+      const pct = Math.max(0, Math.min(100, s.score / s.total * 100));
+      return /* @__PURE__ */ React.createElement("div", { key: s.name, className: "st-score__sec" }, /* @__PURE__ */ React.createElement("span", { className: "item" }, s.name), /* @__PURE__ */ React.createElement("span", { className: "st-score__secbar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: `${pct}%` } })), /* @__PURE__ */ React.createElement("span", { className: "label st-score__secscore" }, fmtN(s.score), /* @__PURE__ */ React.createElement("span", { className: "body-s st-score__of" }, " / ", fmtN(s.total))));
+    })) : null);
+  }
+  var iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  var addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  var weekStart = (d) => addDays(d, -((d.getDay() + 6) % 7));
+  function DateStrip({ value, onChange, today = /* @__PURE__ */ new Date(), marks = {}, className }) {
+    const [week, setWeek] = React.useState(weekStart(value || today));
+    React.useEffect(() => {
+      if (value) setWeek(weekStart(value));
+    }, [value && iso(value)]);
+    const days = Array.from({ length: 7 }, (_, i) => addDays(week, i));
+    const month = days[3].toLocaleDateString("en-IN", { month: "long", year: "numeric" });
+    const thisWeek = iso(weekStart(today)) === iso(week);
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-dates", className) }, /* @__PURE__ */ React.createElement("div", { className: "st-dates__head" }, /* @__PURE__ */ React.createElement("span", { className: "title-s" }, month), !thisWeek ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", onClick: () => {
+      setWeek(weekStart(today));
+      onChange && onChange(today);
+    } }, "Today") : null, /* @__PURE__ */ React.createElement(IconButton, { icon: "caret-left", label: "Previous week", onClick: () => setWeek(addDays(week, -7)) }), /* @__PURE__ */ React.createElement(IconButton, { icon: "caret-right", label: "Next week", onClick: () => setWeek(addDays(week, 7)) })), /* @__PURE__ */ React.createElement("div", { className: "st-dates__row", role: "radiogroup", "aria-label": "Day" }, days.map((d) => {
+      const k = iso(d);
+      const on = value && iso(value) === k;
+      const isToday = iso(today) === k;
+      const n = marks[k] || 0;
+      return /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          key: k,
+          type: "button",
+          role: "radio",
+          "aria-checked": !!on,
+          className: cx("st-day", on && "is-on", isToday && "is-today"),
+          onClick: () => onChange && onChange(d),
+          "aria-label": `${d.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })}${isToday ? ", today" : ""}${n ? `, ${n} scheduled` : ""}`
+        },
+        /* @__PURE__ */ React.createElement("span", { className: "st-day__wd label-s" }, isToday ? "Today" : d.toLocaleDateString("en-IN", { weekday: "short" })),
+        /* @__PURE__ */ React.createElement("span", { className: "st-day__n title-s" }, d.getDate()),
+        /* @__PURE__ */ React.createElement("span", { className: cx("st-day__dot", n && "has"), "aria-hidden": "true" })
+      );
+    })));
+  }
+  function ScheduleRow({ time, end, kind = "live", title, detail, status = "upcoming", action, onAction, onClick, className }) {
+    const icon = { live: "video-camera", test: "exam", lesson: "play-circle", deadline: "clipboard-text" }[kind];
+    const word = { now: "Now", done: "Done", missed: "Missed" }[status];
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-row st-sched", `is-${status}`, className) }, /* @__PURE__ */ React.createElement("span", { className: "st-sched__time" }, /* @__PURE__ */ React.createElement("span", { className: "label" }, time), end ? /* @__PURE__ */ React.createElement("span", { className: "body-s" }, end) : null), /* @__PURE__ */ React.createElement("span", { className: "st-sched__line", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-row__hit", onClick }, /* @__PURE__ */ React.createElement("span", { className: "st-row__text" }, /* @__PURE__ */ React.createElement("span", { className: "st-sched__kind body-s" }, /* @__PURE__ */ React.createElement(Icon, { name: icon, size: 16 }), { live: "Live class", test: "Test", lesson: "Lesson", deadline: "Due" }[kind], word ? /* @__PURE__ */ React.createElement(React.Fragment, null, " \xB7 ", /* @__PURE__ */ React.createElement("b", { className: "st-sched__word" }, word)) : null), /* @__PURE__ */ React.createElement("span", { className: "st-row__title item" }, title), detail ? /* @__PURE__ */ React.createElement("span", { className: "st-row__subtitle body" }, detail) : null)), status === "now" && action ? /* @__PURE__ */ React.createElement(Button, { variant: "primary", size: "md", onClick: onAction }, action) : null);
+  }
+  function BatchSwitcher({ batches = [], value, onChange, defaultOpen = false, inline, className }) {
+    const [open, setOpen] = React.useState(defaultOpen);
+    if (batches.length < 2) return null;
+    const cur = batches.find((b) => b.id === value) || batches[0];
+    const active2 = batches.filter((b) => !b.ended);
+    const ended = batches.filter((b) => b.ended);
+    const row = (b) => /* @__PURE__ */ React.createElement(
+      ListRow,
+      {
+        key: b.id,
+        leadingIcon: "graduation-cap",
+        title: b.name,
+        subtitle: b.detail,
+        selected: b.id === cur.id,
+        trailing: b.id === cur.id ? /* @__PURE__ */ React.createElement(Icon, { name: "check", size: 20 }) : null,
+        onClick: () => {
+          onChange && onChange(b.id);
+          setOpen(false);
+        }
+      }
+    );
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-batch", className) }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-batch__btn", onClick: () => setOpen(true), "aria-haspopup": "dialog", "aria-label": `Batch: ${cur.name}. Change batch` }, /* @__PURE__ */ React.createElement("span", { className: "st-batch__name title-s" }, cur.name), /* @__PURE__ */ React.createElement(Icon, { name: "caret-down", size: 18 })), /* @__PURE__ */ React.createElement(BottomSheet, { open, title: "Your batches", onClose: () => setOpen(false), inline }, active2.map(row), ended.length ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h3", { className: "label st-batch__head" }, "Ended \u2014 still available to revise"), ended.map(row)) : null));
+  }
+
   // ../ds/project/components/src/account.jsx
   var KIND = {
     live: "video-camera",
@@ -2475,7 +2653,7 @@
   }
 
   // ../ds/project/components/src/index.jsx
-  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, useScrolled, theme: theme_exports };
+  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, useScrolled, theme: theme_exports };
   if (typeof document !== "undefined") document.addEventListener("touchstart", () => {
   }, { passive: true });
 })();

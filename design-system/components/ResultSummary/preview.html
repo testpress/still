@@ -1,0 +1,51 @@
+<!-- @dsCard group="Learning" height=660 width=800 subtitle="Score, rank, percentile, right · wrong · skipped, sections" -->
+<div id="root"></div>
+<script>
+const { ResultSummary } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Results out \u2014 NEET mock, 180 questions"), /* @__PURE__ */ React.createElement(
+    ResultSummary,
+    {
+      score: 512,
+      total: 720,
+      rank: 1204,
+      candidates: 38560,
+      percentile: 96.9,
+      correct: 136,
+      wrong: 20,
+      skipped: 24,
+      accuracy: 87,
+      time: "2h 51m",
+      sections: [{ name: "Physics", score: 112, total: 180 }, { name: "Chemistry", score: 148, total: 180 }, { name: "Botany", score: 128, total: 180 }, { name: "Zoology", score: 124, total: 180 }]
+    }
+  )), /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Rank comes later \u2014 JEE Main mock with negative marks"), /* @__PURE__ */ React.createElement(
+    ResultSummary,
+    {
+      score: -4,
+      total: 300,
+      resultsOn: "Sunday, 21 Dec",
+      correct: 9,
+      wrong: 22,
+      skipped: 44,
+      accuracy: 29,
+      time: "1h 40m",
+      sections: [{ name: "Physics", score: 8, total: 100 }, { name: "Chemistry", score: -6, total: 100 }, { name: "Mathematics", score: -6, total: 100 }]
+    }
+  )));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>

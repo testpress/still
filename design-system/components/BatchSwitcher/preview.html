@@ -1,0 +1,34 @@
+<!-- @dsCard group="Navigation" height=760 width=800 subtitle="For students in more than one batch" -->
+<div id="root"></div>
+<script>
+const { BatchSwitcher, ListRow, SectionHeader } = window.Still;
+const BATCHES = [
+  { id: "n27", name: "NEET 2027 \xB7 Target batch", detail: "Apex Academy \xB7 till May 2027" },
+  { id: "cr", name: "NEET crash course", detail: "Apex Academy \xB7 starts 5 Jan" },
+  { id: "n26", name: "NEET 2026 \xB7 Repeaters", detail: "Ended 30 Apr 2026", ended: true }
+];
+function Home({ open }) {
+  const [v, setV] = React.useState("n27");
+  return /* @__PURE__ */ React.createElement("div", { className: "sp-phone" }, /* @__PURE__ */ React.createElement("div", { className: "sp-pad", style: { display: "grid", gap: 4 } }, /* @__PURE__ */ React.createElement("span", { className: "body-s ink2" }, "Good evening, Meera"), /* @__PURE__ */ React.createElement(BatchSwitcher, { batches: BATCHES, value: v, onChange: setV, defaultOpen: open, inline: true })), /* @__PURE__ */ React.createElement("div", { style: { padding: "0 var(--margin-screen)" } }, /* @__PURE__ */ React.createElement(SectionHeader, { title: "Continue" }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "play-circle", title: "Rotational motion \u2014 part 3", subtitle: "18 min left", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(ListRow, { leadingIcon: "file-text", title: "Laws of Motion \u2014 Notes", subtitle: "Page 12 of 32", onClick: () => {
+  } })));
+}
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Home \u2014 the batch is the heading; tap to switch"), /* @__PURE__ */ React.createElement(Home, null)), /* @__PURE__ */ React.createElement("div", { className: "sp-col" }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Switching \u2014 ended batches stay for revision"), /* @__PURE__ */ React.createElement(Home, { open: true })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>

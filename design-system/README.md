@@ -378,7 +378,9 @@ Components live in `components/` (React 18, global `window.Still`, styles in `co
 - **Navigation:** `TopBar`, `BottomNav` (phones), `NavRail` (600px and wider), `Tabs` / `TabPanel`, `SegmentedControl`.
 - **Content:** `SectionHeader`, `ListRow` (with `Thumbnail`), `ListRowSkeleton` / `Skeleton`, `QuickAction`, `Card`, `CourseCard`, `ContinueCard`, `CardRow`, `Media`, `Avatar`.
 - **Selection and input:** `Chip`, `Switch`, `Checkbox`, `Radio` / `RadioGroup`, `SearchField`, `SearchBar` / `SearchSuggestions` / `Highlight` / `ChipRow`, `TextField`, `OtpField`, `SelectField`.
-- **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`.
+- **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `ResultSummary`, `DateStrip`, `ScheduleRow`.
+- **Uploads:** `PhotoUpload` — answer sheets and doubt photos; saved on the phone first, never lost.
+- **Batches:** `BatchSwitcher` — only for students in two or more batches.
 - **Feedback:** `StatusPill`, `ProgressBar`, `ProgressRing`, `StepIndicator`, `Snackbar`, `EmptyState`.
 - **Overlays:** `BottomSheet`, `Dialog`, `Menu`, `InfoTip`.
 - **AI:** `AiMark`, `AiAnswer` (with `.Source`, `.Feedback`, `.Thinking`), `ChatMessage`, `AiComposer`, `Transcript`, `KeyMoments`, `InsightCard`, `HintSteps`.

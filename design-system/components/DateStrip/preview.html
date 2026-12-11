@@ -1,0 +1,37 @@
+<!-- @dsCard group="Learning" height=520 width=800 subtitle="A week of days for the schedule" -->
+<div id="root"></div>
+<script>
+const { DateStrip, ScheduleRow } = window.Still;
+const TODAY = new Date(2026, 11, 11);
+const k = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const MARKS = { "2026-12-08": 2, "2026-12-09": 1, "2026-12-11": 3, "2026-12-12": 1, "2026-12-14": 2, "2026-12-16": 1 };
+function Demo() {
+  const [d, setD] = React.useState(TODAY);
+  const n = MARKS[k(d)] || 0;
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "This week \u2014 dots mean something is on"), /* @__PURE__ */ React.createElement(DateStrip, { value: d, onChange: setD, today: TODAY, marks: MARKS }), /* @__PURE__ */ React.createElement("div", { style: { marginTop: 8 } }, n ? [
+    /* @__PURE__ */ React.createElement(ScheduleRow, { key: "a", time: "4:00 PM", end: "5:30 PM", kind: "live", status: "now", title: "Rotational motion \u2014 torque", detail: "Arjun Menon \xB7 Physics", action: "Join", onAction: () => {
+    }, onClick: () => {
+    } }),
+    /* @__PURE__ */ React.createElement(ScheduleRow, { key: "b", time: "7:00 PM", end: "8:00 PM", kind: "live", title: "Organic chemistry \u2014 doubts hour", detail: "Priya R \xB7 Chemistry", onClick: () => {
+    } }),
+    /* @__PURE__ */ React.createElement(ScheduleRow, { key: "c", time: "11:59 PM", kind: "deadline", title: "Assignment 6 \u2014 Thermodynamics", detail: "Upload answer sheets", onClick: () => {
+    } })
+  ].slice(0, n) : /* @__PURE__ */ React.createElement("p", { className: "body ink2", style: { margin: "16px 0" } }, "Nothing scheduled. Good day to revise."))), /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Another week \u2014 \u201CToday\u201D jumps back"), /* @__PURE__ */ React.createElement(DateStrip, { value: new Date(2026, 11, 17), today: TODAY, marks: MARKS, onChange: () => {
+  } })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>

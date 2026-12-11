@@ -720,3 +720,18 @@ export declare const Moments: React.FC<MomentsProps> & {
   daysIn(m: Moment, year: number): [Date, Date] | null;
   setCalendar(updates: Array<Partial<Moment> & { id: MomentId }>): void;
 };
+
+export interface ReaderProps { title: string; pages?: Array<string | React.ReactNode>; firstPage?: number; page?: number; onPage?: (page: number) => void; total?: number; bookmarks?: number[]; onBookmark?: (page: number) => void; onContents?: () => void; downloaded?: boolean; onDownload?: () => void; zoom?: number; onZoom?: (zoom: number) => void; onBack?: () => void; state?: 'ready' | 'loading' | 'offline'; chrome?: boolean; className?: string; }
+export declare const Reader: React.FC<ReaderProps> & { Contents: React.FC<{ items?: { title: string; page: number }[]; bookmarks?: number[]; page?: number; onJump?: (page: number) => void; className?: string }> };
+export interface UploadPhoto { id: string | number; src?: string; state: 'uploading' | 'queued' | 'failed' | 'done'; progress?: number; }
+export interface PhotoUploadProps { label?: string; helper?: string; photos?: UploadPhoto[]; max?: number; onAdd?: (source: 'camera' | 'gallery') => void; onRetry?: (id: UploadPhoto['id']) => void; onRemove?: (id: UploadPhoto['id']) => void; onOpen?: (id: UploadPhoto['id']) => void; className?: string; }
+export declare const PhotoUpload: React.FC<PhotoUploadProps>;
+export interface ResultSummaryProps { score: number; total: number; rank?: number; candidates?: number; percentile?: number | string; resultsOn?: string; correct?: number; wrong?: number; skipped?: number; accuracy?: number; time?: string; sections?: { name: string; score: number; total: number }[]; className?: string; }
+export declare const ResultSummary: React.FC<ResultSummaryProps>;
+export interface DateStripProps { value?: Date; onChange?: (date: Date) => void; today?: Date; marks?: Record<string, number>; className?: string; }
+export declare const DateStrip: React.FC<DateStripProps>;
+export interface ScheduleRowProps { time: string; end?: string; kind?: 'live' | 'test' | 'lesson' | 'deadline'; title: string; detail?: string; status?: 'upcoming' | 'now' | 'done' | 'missed'; action?: string; onAction?: () => void; onClick?: () => void; className?: string; }
+export declare const ScheduleRow: React.FC<ScheduleRowProps>;
+export interface Batch { id: string; name: string; detail?: string; ended?: boolean; }
+export interface BatchSwitcherProps { batches?: Batch[]; value?: string; onChange?: (id: string) => void; defaultOpen?: boolean; inline?: boolean; className?: string; }
+export declare const BatchSwitcher: React.FC<BatchSwitcherProps>;
