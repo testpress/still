@@ -65,7 +65,7 @@ Each colour token has a defined dark theme value, validated against the same con
 
 Use lighter surfaces to indicate higher elevation. Stronger shadows provide a secondary indication of depth.
 
-Within sheets, grouped content on `surface-secondary` appears recessed.
+Within sheets, grouped content on `surface-secondary` appears recessed. This is intended.
 
 Do not use pure black backgrounds, as they can cause smearing during scrolling on OLED displays and increase perceived text glare.
 
@@ -95,7 +95,6 @@ Outlined buttons remain unfilled. Use `ink-button` for the accent-coloured label
 - Adjust categorical hues and reduce saturation by approximately 20%.
 - Use a darker `chart-neutral` to maintain emphasis on the student's data.
 - Use a sequential colour scale progressing from dark to light as values increase.
-- Validate chart colours for contrast and colour-vision deficiencies.
 
 ### Inverse surfaces
 
