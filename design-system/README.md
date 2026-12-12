@@ -35,9 +35,9 @@ Use cards for items that are tapped as a whole or that maintain their own state.
 - Use sentence case for titles, buttons and tabs. For example, "Continue learning" instead of "Continue Learning".
 - Write in plain language and address the student directly. For example, "Your tests" or "You scored 72%".
 - Avoid emoji and exclamation marks in the product interface.
-- Communicate status using both text and colour, such as "Overdue" or "Completed".
+- Show status with text or an icon, such as "Overdue" or "Completed". Never use colour alone.
 - Follow Indian number, date and time formats: ₹1,20,000, 2 December, 9:09 pm.
-- Keep labels short enough to fit within two lines of the `label` type style below a 64px tile.
+- Keep tile labels short enough to fit within two lines of the `caption` type style below a 64px tile.
 
 ## Colour
 
