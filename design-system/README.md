@@ -296,13 +296,18 @@ Vary surfaces across a screen: white for lists, a cool neutral block for a clust
 
 ## Elevation
 
-A shadow means the element **floats above the scrolling content**. Content in the normal flow is always `elevation-0`.
+Elevation is reserved for elements positioned above scrolling content. Higher elevation levels use stronger shadows.
 
-- `elevation-1`: the floating action pill, and a sticky header once content scrolls under it.
-- `elevation-2`: bottom sheets, always with `scrim` behind.
-- `elevation-3`: dialogs and menus.
-- Never use a shadow to make a card stand out, and never combine a shadow with a border.
-- Stacking order uses the `layer-*` tokens, lowest to highest: content, sticky, nav, floating, sheet, dialog, snackbar. Snackbars are on top so confirmations are never hidden.
+| Token | Usage |
+|---|---|
+| `elevation-0` | Sections, rows, cards and tiles. No shadow. |
+| `elevation-1` | Floating action pills and sticky headers when content scrolls underneath. |
+| `elevation-2` | Bottom sheets with a scrim. |
+| `elevation-3` | Dialogs and menus. |
+
+Do not use shadows to emphasise cards or other in-flow content. Do not combine shadows with borders.
+
+Stacking order uses the `layer-*` tokens, lowest to highest: content, sticky, nav, floating, sheet, dialog, snackbar. Snackbars are on top so confirmations are never hidden.
 
 ## Borders
 
