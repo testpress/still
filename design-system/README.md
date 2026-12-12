@@ -92,7 +92,7 @@ Outlined buttons remain unfilled. Use `ink-button` for the accent-coloured label
 
 ### Charts
 
-- Adjust categorical hues and reduce saturation by approximately 20%.
+- Keep each categorical hue. Raise lightness to about L 0.68 and reduce chroma by about 15–25%.
 - Use a darker `chart-neutral` to maintain emphasis on the student's data.
 - Use a sequential colour scale progressing from dark to light as values increase.
 
