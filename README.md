@@ -2,7 +2,7 @@
 
 **Clarity through restraint.** The mobile design system for Testpress white-label learning apps.
 
-The interface is typography-led, and spacing is the main way content is grouped. Each institute sets one brand colour; everything else is the same in every app.
+The interface is typography-led, and spacing is the main way content is grouped. Each institute sets a brand colour. All other tokens are the same in every app.
 
 The governing principle is **spacing first, surfaces second, borders last**.
 

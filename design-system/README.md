@@ -73,7 +73,7 @@ Each colour token has its own dark value, chosen and checked against the same co
 
 ## Institutional theming
 
-An institution supplies **one brand colour**. A single formula derives every accent token for both themes; none are picked by hand.
+Each institution provides a brand colour. All accent tokens for light and dark themes are derived from it using a predefined formula.
 
 The formula is code:
 

@@ -103,7 +103,7 @@ function Demo() {
       </Step>
 
       <Step n="2" title="Theme it for the institute">
-        <p className="body-l ink2">Each institute provides one brand colour. Run the derive script once (on your server or in CI) and ship the JSON: accents for light and dark, the highlight colour and a contrast report.</p>
+        <p className="body-l ink2">Each institute provides a brand colour. Run the derive script once (on your server or in CI) and ship the JSON: accents for light and dark, the highlight colour and a contrast report.</p>
         <Code>{`node exports/brand/derive.mjs "#1d6b5f" > brand.json
 # exit code 2 = a contrast check failed; the report says which pair`}</Code>
         <Code>{s.brand}</Code>
