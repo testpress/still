@@ -22,14 +22,13 @@ It covers:
 
 **Spacing first, surfaces second, borders last.**
 
-To separate two things, use these in order and stop at the first one that works:
+Use the following methods in order of preference:
 
-1. **Space.** Put more space between groups than within them. Separate most of a screen with `space-10` gaps on `surface` and nothing else.
-2. **Surface.** If a set of items must read as one unit (a summary, a settings cluster, a selectable tile), place it on `surface-secondary` or `surface-accent` with `radius-lg`. No border.
-3. **Border.** Use a border only when space and surface are not enough, usually in long, dense lists. Add a 1px `border-subtle` line between rows.
-   Never draw a box around a group.
+1. **Space:** Use larger gaps between groups than within them. Separate sections using `space-10` on `surface`.
+2. **Surface:** Group related content, such as summaries, settings or selectable tiles, using `surface-secondary` or `surface-accent` with `radius-lg`. Do not add borders.
+3. **Border:** Use 1px `border-subtle` dividers between rows in dense lists where spacing and surfaces are insufficient. Avoid borders around entire groups.
 
-Use a card only when it has a purpose: an item that is tapped as a whole, or an item that holds state. Don't use cards as the default way to build a section.
+Use cards for standalone interactive content or items that maintain their own state. Avoid using cards to wrap ordinary sections.
 
 ## Content fundamentals
 
