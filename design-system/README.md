@@ -55,25 +55,55 @@ The palette is predominantly neutral. Colour is reserved for institutional accen
 
 ## Dark theme
 
-Each colour token has its own dark value, chosen and checked against the same contrast rules as light. The dark theme is not an automatic inversion.
+Each colour token has a defined dark theme value, validated against the same contrast requirements as the light theme. Colours are not automatically inverted.
 
-- **Higher surfaces are lighter:** `surface` #0f1216 (page) → `surface-secondary` #1a1e24 (groups) → `surface-raised` #22272e (sheets, dialogs).
-- Shadows are hard to see on dark backgrounds, so lightness indicates elevation; shadows are made deeper as a secondary cue.
-- Don't use pure black. It smears on OLED screens during scrolling and increases glare from white text.
-- **Inside a sheet**, grouped blocks on `surface-secondary` appear recessed. This is intended.
-- **Text** is off-white, never pure white. Headings and labels use `ink` (#eef1f5).
-- Reading paragraphs use `ink-body` (#d9dee6), slightly dimmer, to reduce glare in long text. `.st-content` applies it automatically.
-- **Colours are desaturated**, because saturated colours appear to vibrate on dark backgrounds.
-- The accent is a pastel with chroma ≤ 0.10 (OKLCH), status colours are about 0.105–0.125, and chart hues are reduced by about 20%. Each is re-checked for contrast and colour-blind separation.
-- **The accent is a pastel** of the brand hue (L 0.80). Its label, `on-accent`, is a deep shade of the same hue (for example, navy on light blue) at ≥ 7:1.
-- The ledge (`accent-pressed`) is a mid-tone of the same hue.
-- **Outlined buttons stay unfilled.** Their label switches to `accent` and the outline gets brighter (`ink-button`, `border-button`).
-- On a dark screen, a white label inside a faint outline looks like text; an accent label looks like an action.
-- **Status colours** are lighter, and their subtle backgrounds are deep tints, so status pills stay readable.
-- **Charts:** the categorical hues are re-stepped, desaturated and re-validated for the dark surface.
-- `chart-neutral` is darker so the student's own series stays dominant. The sequential ramp runs dark → light (low → high).
-- `surface-inverse` is reversed: snackbars and tooltips are light on a dark screen.
-- Follow the system setting by default, and offer Light / Dark / System in settings.
+### Surfaces and elevation
+
+- `surface` (#0f1216): screen background.
+- `surface-secondary` (#1a1e24): grouped content.
+- `surface-raised` (#22272e): sheets and dialogs.
+
+Use lighter surfaces to indicate higher elevation. Stronger shadows provide a secondary indication of depth.
+
+Within sheets, grouped content on `surface-secondary` appears recessed.
+
+Do not use pure black backgrounds, as they can cause smearing during scrolling on OLED displays and increase perceived text glare.
+
+### Text
+
+- Use `ink` (#eef1f5) for headings and labels.
+- Use `ink-body` (#d9dee6) for reading content to reduce glare. The `.st-content` class applies this automatically.
+- Do not use pure white for standard text.
+
+### Accent and status colours
+
+Reduce colour saturation to minimise visual vibration against dark backgrounds.
+
+- Accent: brand hue with lightness 0.80 and chroma ≤ 0.10 in OKLCH.
+- `on-accent`: a deep shade of the same hue, with a minimum contrast ratio of 7:1 against the accent.
+- `accent-pressed`: a mid-tone of the brand hue.
+- Status colours: lighter shades with chroma around 0.105–0.125, paired with darker tinted backgrounds.
+
+Validate all colours for contrast and colour-vision deficiencies.
+
+### Buttons
+
+Outlined buttons remain unfilled. Use `ink-button` for the accent-coloured label and `border-button` for the higher-contrast outline.
+
+### Charts
+
+- Adjust categorical hues and reduce saturation by approximately 20%.
+- Use a darker `chart-neutral` to maintain emphasis on the student's data.
+- Use a sequential colour scale progressing from dark to light as values increase.
+- Validate chart colours for contrast and colour-vision deficiencies.
+
+### Inverse surfaces
+
+`surface-inverse` uses a light background for snackbars and tooltips in dark mode.
+
+### Theme preference
+
+Follow the system appearance setting by default. Provide Light, Dark and System options in settings.
 
 ## Institutional theming
 
