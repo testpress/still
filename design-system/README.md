@@ -1,12 +1,16 @@
 **Clarity through restraint.** A design system by Testpress.
 
-still. is the design system for Testpress's white-labelled mobile LMS apps. Each institution sets its own accent colour; the layout, type, spacing and components are the same in every app.
+still. is the design system for Testpress's white-labelled mobile LMS apps. Each institution provides a brand colour, and the accent colours are derived from it.
 
-The interface is white and typography-led, and spacing is the main way content is grouped.
+Layout, type, spacing and components are the same in every app. Hierarchy comes from typography and spacing.
 
-It covers foundations (colour and institutional theming, type, spacing, radii, surfaces, elevation, composition), the Phosphor icon set, and a React component library.
+The governing principle is **spacing first, surfaces second, borders last**.
 
-The components are exposed as `window.Still`.
+It covers:
+
+- Foundations: colour and institutional theming, type, spacing, radii, surfaces, elevation and composition
+- Icons from the Phosphor set
+- A React component library, exposed as `window.Still`
 
 ## Start here
 
