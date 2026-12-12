@@ -22,13 +22,13 @@ It covers:
 
 **Spacing first, surfaces second, borders last.**
 
-Use the following methods in order of preference:
+Use the following methods in order of preference, and stop at the first one that works:
 
 1. **Space:** Use larger gaps between groups than within them. Separate sections using `space-10` on `surface`.
 2. **Surface:** Group related content, such as summaries, settings or selectable tiles, using `surface-secondary` or `surface-accent` with `radius-lg`. Do not add borders.
-3. **Border:** Use 1px `border-subtle` dividers between rows in dense lists where spacing and surfaces are insufficient. Avoid borders around entire groups.
+3. **Border:** Use 1px `border-subtle` dividers between rows in dense lists where spacing and surfaces are insufficient. Don't put a border around a whole group.
 
-Use cards for standalone interactive content or items that maintain their own state. Avoid using cards to wrap ordinary sections.
+Use cards for items that are tapped as a whole or that maintain their own state. Avoid using cards to wrap ordinary sections.
 
 ## Content fundamentals
 
