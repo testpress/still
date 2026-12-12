@@ -30,13 +30,14 @@ Use the following methods in order of preference, and stop at the first one that
 
 Use cards for items that are tapped as a whole or that maintain their own state. Avoid using cards to wrap ordinary sections.
 
-## Content fundamentals
+## Content guidelines
 
-- **Sentence case** everywhere: titles, buttons, tabs. "Continue learning", not "Continue Learning".
-- **Plain and direct**, in the second person: "Your tests", "You scored 72%". No exclamation marks in system copy.
-- **No emoji** in product UI. Show status as a word ("Overdue", "Completed") plus colour, never colour alone.
-- **Indian number and date formats**: ₹1,20,000 · 2 December · 9:09 pm.
-- Keep labels short enough to fit two lines of `label` under a 64px tile.
+- Use sentence case for titles, buttons and tabs. For example, "Continue learning" instead of "Continue Learning".
+- Write in plain language and address the student directly. For example, "Your tests" or "You scored 72%".
+- Avoid emoji and exclamation marks in the product interface.
+- Communicate status using both text and colour, such as "Overdue" or "Completed".
+- Follow Indian number, date and time formats: ₹1,20,000, 2 December, 9:09 pm.
+- Keep labels short enough to fit within two lines of the `label` type style below a 64px tile.
 
 ## Colour
 
