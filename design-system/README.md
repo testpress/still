@@ -41,17 +41,17 @@ Use cards for items that are tapped as a whole or that maintain their own state.
 
 ## Colour
 
-The palette is mostly neutral. Colour is used only for the institution's accent and for status.
+The palette is predominantly neutral. Colour is reserved for institutional accents and status indicators, with the exception of the streak flame.
 
-- The screen background is always `surface`: white in light, a cool near-black (#0f1216) in dark. Never tint the whole screen.
-- `surface-secondary` (cool neutral) is the only grouping fill for neutral content. `surface-tertiary` is its pressed or nested state.
-- Text uses three inks: `ink` for primary text, `ink-secondary` for supporting text, `ink-tertiary` for metadata. Don't add a fourth grey.
-- Use `ink-tertiary` for small text on `surface`, `surface-secondary` and `surface-accent` only. On `surface-tertiary`, use `ink-secondary`.
-- Status pairs: `success` / `success-subtle`, `warning` / `warning-subtle`, `danger` / `danger-subtle`. Status colours are fixed and never follow the institution.
-- Destructive buttons add `danger-pressed` (ledge and pressed fill), `on-danger` and `danger-subtle-pressed`.
-- `on-danger` is the label colour on a danger fill: white in light, deep red in dark. It works the same way as `on-accent`.
-- An outline that is a control's only edge uses `border-control` (3:1). Decorative outlines use `border-default`.
-- **Exception: the streak flame.** `flame-outer`, `flame-mid` and `flame-core` are flame colours used only by `Streak.Flame`. Don't use them for text, buttons or anything else.
+- Use `surface` as the screen background in both themes: white in light mode and cool near-black (#0f1216) in dark mode. Do not tint the entire screen.
+- Use `surface-secondary` as the only grouping fill for neutral content. Use `surface-tertiary` for its pressed and nested states.
+- Use only three standard text colours: `ink` for primary text, `ink-secondary` for supporting text and `ink-tertiary` for metadata.
+- Use `ink-tertiary` for small text only on `surface`, `surface-secondary` and `surface-accent`. On `surface-tertiary`, use `ink-secondary`.
+- Status colour pairs are `success` / `success-subtle`, `warning` / `warning-subtle` and `danger` / `danger-subtle`. These remain fixed across institutions.
+- Destructive buttons use the additional tokens `danger-pressed` for the ledge and pressed fill, `on-danger` for labels and `danger-subtle-pressed` for pressed tonal fills.
+- `on-danger` follows the same convention as `on-accent`: white in light mode and deep red in dark mode.
+- Use `border-control` for outlines that form the only visible boundary of a control, with a minimum contrast ratio of 3:1. Use `border-default` for decorative outlines.
+- Reserve `flame-outer`, `flame-mid` and `flame-core` exclusively for `Streak.Flame`.
 
 ## Dark theme
 
