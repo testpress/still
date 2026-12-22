@@ -13,7 +13,7 @@
 - **Undo** sits beside "Card 6 of 14". It is used occasionally, so it stays out of the bottom row.
 - Tap the card to turn it over. The question side is `surface-secondary`; the answer side is `surface-accent`, labelled "Answer".
 - Arrow keys sort the focused card: → Knew it, ← Still learning.
-- The next card shows behind the current one, so it's clear there are more.
+- The next card waits behind the current one and shows as the top card is swiped away.
 - The card turns over in `duration-medium` and flies off in `duration-short`. With reduced motion it crossfades and sorts without moving.
 - A light haptic tap confirms each sort.
 - "Card 6 of 14", Undo and a `ProgressBar` sit above the card.
