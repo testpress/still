@@ -1,0 +1,5 @@
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}

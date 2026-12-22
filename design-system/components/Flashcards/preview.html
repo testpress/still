@@ -1,0 +1,31 @@
+<!-- @dsCard group="Learning" height=640 width=1240 subtitle="One card at a time: turn it over, then Still learning or Knew it" -->
+<div id="root"></div>
+<script>
+const { Flashcards } = window.Still;
+const CARDS = [
+  { front: "What is the RMS value of an alternating current with peak value I\u2080?", back: "I_rms = I\u2080 / \u221A2, about 0.707 I\u2080. It is the steady current that gives the same heating in a resistor." },
+  { front: "In a purely inductive circuit, how does the current lag the voltage?", back: "By \u03C0/2 (90\xB0). The current reaches its peak a quarter of a cycle after the voltage." },
+  { front: "What is the average power in a purely capacitive AC circuit?", back: "Zero. The capacitor stores energy for half a cycle and returns it in the next." }
+];
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Question side \u2014 tap the card or Show answer"), /* @__PURE__ */ React.createElement(Flashcards, { cards: CARDS })), /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "Answer side \u2014 sort into Still learning or Knew it"), /* @__PURE__ */ React.createElement(Flashcards, { cards: CARDS, index: 1, flipped: true })), /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360 } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "End of the deck"), /* @__PURE__ */ React.createElement(Flashcards.Summary, { learning: 5, knew: 9, onView: () => {
+  }, onPractise: () => {
+  }, next: { label: "Take the quiz", onClick: () => {
+  } } })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>

@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}, {"name": "Leaderboard"}, {"name": "Streak"}, {"name": "Onboarding"}, {"name": "Certificate"}, {"name": "CertificateCard"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Still", "components": [{"name": "Icon"}, {"name": "Button"}, {"name": "IconButton"}, {"name": "ActionPill"}, {"name": "ActionBar"}, {"name": "TopBar"}, {"name": "BottomNav"}, {"name": "NavRail"}, {"name": "SegmentedControl"}, {"name": "Tabs"}, {"name": "TabPanel"}, {"name": "SectionHeader"}, {"name": "ListRow"}, {"name": "Thumbnail"}, {"name": "Skeleton"}, {"name": "ListRowSkeleton"}, {"name": "Media"}, {"name": "CourseCard"}, {"name": "ContinueCard"}, {"name": "CardRow"}, {"name": "QuickAction"}, {"name": "Card"}, {"name": "Avatar"}, {"name": "Chip"}, {"name": "Switch"}, {"name": "Checkbox"}, {"name": "Radio"}, {"name": "RadioGroup"}, {"name": "SearchField"}, {"name": "SearchBar"}, {"name": "SearchSuggestions"}, {"name": "Highlight"}, {"name": "ChipRow"}, {"name": "EmptyState"}, {"name": "TextField"}, {"name": "OtpField"}, {"name": "SelectField"}, {"name": "StatusPill"}, {"name": "ProgressBar"}, {"name": "ProgressRing"}, {"name": "DownloadButton"}, {"name": "LessonRow"}, {"name": "ChapterGroup"}, {"name": "QuestionHeader"}, {"name": "AnswerOptions"}, {"name": "NumericAnswer"}, {"name": "ExamCard"}, {"name": "QuestionPalette"}, {"name": "TestTimer"}, {"name": "StepIndicator"}, {"name": "QuestionStats"}, {"name": "SolutionBlock"}, {"name": "VideoPlayer"}, {"name": "PlaybackSettings"}, {"name": "Snackbar"}, {"name": "BottomSheet"}, {"name": "Dialog"}, {"name": "Menu"}, {"name": "InfoTip"}, {"name": "AiMark"}, {"name": "AiAnswer"}, {"name": "ChatMessage"}, {"name": "AiComposer"}, {"name": "Transcript"}, {"name": "KeyMoments"}, {"name": "InsightCard"}, {"name": "HintSteps"}, {"name": "ResendCode"}, {"name": "PriceTag"}, {"name": "PlanOption"}, {"name": "CouponField"}, {"name": "OrderSummary"}, {"name": "ResultPanel"}, {"name": "LiveBadge"}, {"name": "LiveCard"}, {"name": "LiveChat"}, {"name": "LivePoll"}, {"name": "DoubtRow"}, {"name": "StorageMeter"}, {"name": "ConnectionBanner"}, {"name": "SystemState"}, {"name": "NotificationRow"}, {"name": "ListSection"}, {"name": "ProfileHeader"}, {"name": "StatRow"}, {"name": "DeviceRow"}, {"name": "PatternSurface"}, {"name": "Moments"}, {"name": "Reader"}, {"name": "PhotoUpload"}, {"name": "ResultSummary"}, {"name": "DateStrip"}, {"name": "ScheduleRow"}, {"name": "BatchSwitcher"}, {"name": "Banners"}, {"name": "NoticeRow"}, {"name": "Disclosure"}, {"name": "RatingPrompt"}, {"name": "DateField"}, {"name": "Callout"}, {"name": "ExamCalculator"}, {"name": "Leaderboard"}, {"name": "Streak"}, {"name": "Onboarding"}, {"name": "Certificate"}, {"name": "CertificateCard"}, {"name": "MasteryLevel"}, {"name": "TopicRow"}, {"name": "Flashcards"}, {"name": "QuestionList"}, {"name": "ComparisonTable"}]} */
 /* still. by Testpress. Icons: Phosphor Icons (MIT). */
 (() => {
   var __defProp = Object.defineProperty;
@@ -1729,7 +1729,7 @@
       })));
     }
     if (scheme === "bluebook") {
-      const cell = (cls, n2, s, cur) => /* @__PURE__ */ React.createElement("span", { className: cx("st-bcell", cls) }, cur ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__pin" }, /* @__PURE__ */ React.createElement(Icon, { name: "map-pin-fill", size: 14 })) : null, n2, s && isMark(s) ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 12 })) : null);
+      const cell2 = (cls, n2, s, cur) => /* @__PURE__ */ React.createElement("span", { className: cx("st-bcell", cls) }, cur ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__pin" }, /* @__PURE__ */ React.createElement(Icon, { name: "map-pin-fill", size: 14 })) : null, n2, s && isMark(s) ? /* @__PURE__ */ React.createElement("span", { className: "st-bcell__mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 12 })) : null);
       return /* @__PURE__ */ React.createElement("div", { className: cx("st-palette st-palette--bluebook", className) }, legend ? /* @__PURE__ */ React.createElement("ul", { className: "st-palette__legend st-palette__legend--row" }, /* @__PURE__ */ React.createElement("li", { className: "body-s" }, /* @__PURE__ */ React.createElement(Icon, { name: "map-pin-fill", size: 16, className: "st-bcell__pinkey" }), "Current"), /* @__PURE__ */ React.createElement("li", { className: "body-s" }, /* @__PURE__ */ React.createElement("span", { className: "st-bkey is-open", "aria-hidden": "true" }), "Unanswered"), /* @__PURE__ */ React.createElement("li", { className: "body-s" }, /* @__PURE__ */ React.createElement(Icon, { name: "bookmark-simple", weight: "fill", size: 16, className: "st-bcell__markkey" }), "For review")) : null, /* @__PURE__ */ React.createElement("div", { className: "st-palette__grid", role: "list", "aria-label": "Questions" }, states.map((s, i) => {
         const n2 = i + 1;
         return /* @__PURE__ */ React.createElement("div", { role: "listitem", key: n2 }, /* @__PURE__ */ React.createElement(
@@ -1741,7 +1741,7 @@
             "aria-label": `Question ${n2}, ${isAns(s) ? "answered" : "unanswered"}${isMark(s) ? ", for review" : ""}`,
             onClick: () => jump(n2)
           },
-          cell(isAns(s) ? "is-answered" : "is-open", n2, s, n2 === current)
+          cell2(isAns(s) ? "is-answered" : "is-open", n2, s, n2 === current)
         ));
       })));
     }
@@ -3110,8 +3110,123 @@
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-result", `st-result--${tone}`, className), role: "status" }, /* @__PURE__ */ React.createElement("span", { className: "st-result__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: icon, size: 32 })), /* @__PURE__ */ React.createElement("h2", { className: "title-m st-result__title" }, title), children ? /* @__PURE__ */ React.createElement("div", { className: "body-l st-result__body" }, children) : null, details && details.length ? /* @__PURE__ */ React.createElement("dl", { className: "st-result__details" }, details.map(([k, v]) => /* @__PURE__ */ React.createElement("div", { key: k }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, k), /* @__PURE__ */ React.createElement("dd", { className: "body" }, v)))) : null, primary || secondary ? /* @__PURE__ */ React.createElement("div", { className: "st-result__actions" }, primary ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPrimary }, primary) : null, secondary ? /* @__PURE__ */ React.createElement(Button, { variant: "text", fullWidth: true, onClick: onSecondary }, secondary) : null) : null);
   }
 
+  // ../design-system/components/src/practice.jsx
+  var LEVELS = ["Not started", "Learning", "Practising", "Mastered"];
+  function MasteryLevel({ level = 0, max = 3, labels = LEVELS, showLabel = true, className }) {
+    const l = Math.max(0, Math.min(max, level));
+    const word = labels[l] || `Level ${l}`;
+    return /* @__PURE__ */ React.createElement("span", { className: cx("st-mastery", l === max && "is-max", className), role: "img", "aria-label": `${word}, level ${l} of ${max}` }, /* @__PURE__ */ React.createElement("span", { className: "st-mastery__bars", "aria-hidden": "true" }, Array.from({ length: max }, (_, i) => /* @__PURE__ */ React.createElement("span", { key: i, className: cx("st-mastery__seg", i < l && "is-on") }))), showLabel ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-mastery__word", "aria-hidden": "true" }, word) : null);
+  }
+  function TopicRow({ index, title, level = 0, max = 3, labels, tag, steps = [], defaultOpen = false, open: o, onToggle, divider = true, className }) {
+    const [own, setOwn] = React.useState(defaultOpen);
+    const open = o != null ? o : own;
+    const id = React.useId();
+    const toggle = () => {
+      if (o === void 0) setOwn(!open);
+      if (onToggle) onToggle(!open);
+    };
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-topic", open && "is-open", divider && "st-topic--divider", className) }, /* @__PURE__ */ React.createElement("h3", { className: "st-topic__h" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-topic__head", "aria-expanded": open, "aria-controls": id, onClick: toggle }, index != null ? /* @__PURE__ */ React.createElement("span", { className: "item st-topic__n" }, index) : null, /* @__PURE__ */ React.createElement("span", { className: "st-topic__text" }, /* @__PURE__ */ React.createElement("span", { className: "item st-topic__title" }, title), /* @__PURE__ */ React.createElement("span", { className: "st-topic__meta" }, /* @__PURE__ */ React.createElement(MasteryLevel, { level, max, labels }), tag || null)), /* @__PURE__ */ React.createElement(Icon, { name: "caret-down", size: 20, className: "st-topic__caret" }))), /* @__PURE__ */ React.createElement("div", { id, className: "st-topic__body", hidden: !open }, steps.map((s, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: cx("st-row st-topic__step", s.onClick && !s.disabled && "st-row--action", s.disabled && "is-disabled") }, /* @__PURE__ */ React.createElement("span", { className: "st-row__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: s.icon || "cards", size: 22 })), s.onClick ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-row__hit", onClick: s.onClick, disabled: s.disabled }, /* @__PURE__ */ React.createElement("span", { className: "st-row__text" }, /* @__PURE__ */ React.createElement("span", { className: "st-row__title item" }, s.title), s.subtitle ? /* @__PURE__ */ React.createElement("span", { className: "st-row__subtitle body" }, s.subtitle) : null)) : /* @__PURE__ */ React.createElement("span", { className: "st-row__text" }, /* @__PURE__ */ React.createElement("span", { className: "st-row__title item" }, s.title), s.subtitle ? /* @__PURE__ */ React.createElement("span", { className: "st-row__subtitle body" }, s.subtitle) : null), s.done ? /* @__PURE__ */ React.createElement("span", { className: "st-row__trailing st-topic__done" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 20 }), /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, "Done")) : s.onClick ? /* @__PURE__ */ React.createElement(Icon, { name: "caret-right", size: 18, className: "st-row__chevron" }) : null))));
+  }
+  function Card2({ front, back, flipped, onFlip, lang, className }) {
+    return /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        className: cx("st-flash", flipped && "is-flipped", className),
+        onClick: onFlip,
+        "aria-label": flipped ? "Answer shown. Show question" : "Show answer",
+        lang
+      },
+      /* @__PURE__ */ React.createElement("span", { className: "st-flash__inner" }, /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flash__front", "aria-hidden": flipped }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Question"), /* @__PURE__ */ React.createElement("span", { className: "st-content body-l st-flash__content" }, front), /* @__PURE__ */ React.createElement("span", { className: "body-s st-flash__hint" }, "Tap to see the answer")), /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flash__back", "aria-hidden": !flipped }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Answer"), /* @__PURE__ */ React.createElement("span", { className: "st-content body-l st-flash__content" }, back)))
+    );
+  }
+  function Summary({ learning = 0, knew = 0, onView, onPractise, next, className }) {
+    const total = learning + knew;
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashsum", className), "aria-labelledby": "st-flashsum-h" }, /* @__PURE__ */ React.createElement("h2", { id: "st-flashsum-h", className: "title-l st-flashsum__title" }, "Deck finished"), /* @__PURE__ */ React.createElement("p", { className: "body st-flashsum__lead" }, "You went through all ", total, " cards."), /* @__PURE__ */ React.createElement("dl", { className: "st-flashsum__piles" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__pile" }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, "Still learning"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("span", { className: "headline" }, learning), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-flashsum__unit" }, learning === 1 ? "card" : "cards")), onView && learning ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", iconEnd: "arrow-right", onClick: () => onView("learning") }, "View") : null), /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__pile" }, /* @__PURE__ */ React.createElement("dt", { className: "body-s st-flashsum__ok" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 16 }), "Knew it"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("span", { className: "headline" }, knew), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-flashsum__unit" }, knew === 1 ? "card" : "cards")), onView && knew ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", iconEnd: "arrow-right", onClick: () => onView("knew") }, "View") : null)), /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__actions" }, learning && onPractise ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPractise }, "Practise the ", learning, " again") : null, next ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, variant: learning && onPractise ? "secondary" : "primary", onClick: next.onClick }, next.label) : null));
+  }
+  function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, onAnswer, onFinish, onView, onPractise, next, lang, className }) {
+    const [ownIx, setIx] = React.useState(0);
+    const [ownFl, setFl] = React.useState(false);
+    const [ownRs, setRs] = React.useState([]);
+    const index = ix != null ? ix : ownIx;
+    const flipped = fl != null ? fl : ownFl;
+    const results = rs != null ? rs : ownRs;
+    const done = index >= cards.length;
+    const answer = (knew) => {
+      const r = [...results];
+      r[index] = knew ? "knew" : "learning";
+      setRs(r);
+      setFl(false);
+      setIx(index + 1);
+      if (onAnswer) onAnswer(index, knew);
+      if (index + 1 >= cards.length && onFinish) onFinish(r);
+    };
+    if (done) {
+      const learning = results.filter((x) => x === "learning").length;
+      return /* @__PURE__ */ React.createElement(
+        Summary,
+        {
+          className,
+          learning,
+          knew: results.length - learning,
+          onView,
+          onPractise: onPractise ? () => onPractise(cards.filter((_, i) => results[i] === "learning")) : void 0,
+          next
+        }
+      );
+    }
+    const card = cards[index];
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashdeck", className), "aria-label": "Flashcards" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__progress" }, /* @__PURE__ */ React.createElement("span", { className: "label", "aria-live": "polite" }, "Card ", index + 1, " of ", cards.length), /* @__PURE__ */ React.createElement(ProgressBar, { value: index / cards.length * 100 })), /* @__PURE__ */ React.createElement(Card2, { front: card.front, back: card.back, flipped, onFlip: () => setFl(!flipped), lang: card.lang || lang }), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__actions" }, flipped ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", fullWidth: true, onClick: () => answer(false) }, "Still learning"), /* @__PURE__ */ React.createElement(Button, { variant: "tonal", fullWidth: true, icon: "check", onClick: () => answer(true) }, "Knew it")) : /* @__PURE__ */ React.createElement(Button, { variant: "secondary", fullWidth: true, onClick: () => setFl(true) }, "Show answer")));
+  }
+  Flashcards.Card = Card2;
+  Flashcards.Summary = Summary;
+  var QSTATE = {
+    answered: ["Answered", "check-circle", "is-answered"],
+    unanswered: ["Not answered", "minus", "is-open"],
+    unvisited: ["Not seen", null, "is-unseen"],
+    correct: ["Correct", "check-circle", "is-correct"],
+    wrong: ["Wrong", "x-circle", "is-wrong"],
+    skipped: ["Skipped", "minus", "is-open"]
+  };
+  function QuestionList({ questions = [], current, onJump, filter: f, onFilterChange, filters = true, lang, className }) {
+    const [own, setOwn] = React.useState("all");
+    const filter = f != null ? f : own;
+    const graded = questions.some((q) => q.state === "correct" || q.state === "wrong");
+    const count = (k) => questions.filter((q) => k === "marked" ? q.marked : q.state === k || k === "unanswered" && q.state === "unvisited").length;
+    const opts = graded ? [["all", "All"], ["correct", "Correct"], ["wrong", "Wrong"], ["skipped", "Skipped"]] : [["all", "All"], ["answered", "Answered"], ["unanswered", "Not answered"], ["marked", "Marked"]];
+    const match = (q) => filter === "all" || (filter === "marked" ? q.marked : filter === "unanswered" ? q.state === "unanswered" || q.state === "unvisited" : q.state === filter);
+    const set = (k) => {
+      if (f === void 0) setOwn(k);
+      if (onFilterChange) onFilterChange(k);
+    };
+    const shown = questions.map((q, i) => ({ ...q, n: i + 1 })).filter(match);
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-qlist", className) }, filters ? /* @__PURE__ */ React.createElement("div", { className: "st-chiprow st-qlist__filters", role: "group", "aria-label": "Show questions" }, opts.map(([k, label]) => /* @__PURE__ */ React.createElement(Chip, { key: k, selected: filter === k, onClick: () => set(k) }, label, " ", k === "all" ? questions.length : count(k)))) : null, /* @__PURE__ */ React.createElement("ol", { className: "st-qlist__list", "aria-label": "Questions" }, shown.map((q) => {
+      const [word, icon, cls] = QSTATE[q.state] || QSTATE.unvisited;
+      return /* @__PURE__ */ React.createElement("li", { key: q.n, className: cx("st-qlist__row", cls, q.n === current && "is-current") }, /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          type: "button",
+          className: "st-qlist__hit",
+          onClick: () => onJump && onJump(q.n),
+          "aria-current": q.n === current ? "step" : void 0,
+          "aria-label": `Question ${q.n}, ${word}${q.marked ? ", marked for review" : ""}`
+        },
+        /* @__PURE__ */ React.createElement("span", { className: "st-qlist__top" }, /* @__PURE__ */ React.createElement("span", { className: "label st-qlist__n" }, "Q", q.n), /* @__PURE__ */ React.createElement("span", { className: "body-s st-qlist__status" }, icon ? /* @__PURE__ */ React.createElement(Icon, { name: icon, size: 16 }) : null, word), q.marked ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-qlist__mark" }, /* @__PURE__ */ React.createElement(Icon, { name: "flag", weight: "fill", size: 16 }), "Marked") : null),
+        /* @__PURE__ */ React.createElement("span", { className: "body st-content st-qlist__stem", lang: q.lang || lang }, q.stem)
+      ));
+    })), !shown.length ? /* @__PURE__ */ React.createElement("p", { className: "body st-qlist__empty" }, "No questions here.") : null);
+  }
+  var cell = (v) => {
+    if (v === true) return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Icon, { name: "check", size: 20, className: "st-compare__yes" }), /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, "Yes"));
+    if (v === false || v == null) return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Icon, { name: "minus", size: 20, className: "st-compare__no" }), /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, "No"));
+    return /* @__PURE__ */ React.createElement("span", { className: "body-s" }, v);
+  };
+  function ComparisonTable({ caption, columns = [], rows = [], className }) {
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-compare", className) }, /* @__PURE__ */ React.createElement("table", { className: "st-compare__table" }, caption ? /* @__PURE__ */ React.createElement("caption", { className: "title-m st-compare__caption" }, caption) : null, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("td", { className: "st-compare__corner" }), columns.map((c, i) => /* @__PURE__ */ React.createElement("th", { key: i, scope: "col", className: cx("label st-compare__col", c.highlight && "is-highlight") }, c.label)))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((r, j) => /* @__PURE__ */ React.createElement("tr", { key: j }, /* @__PURE__ */ React.createElement("th", { scope: "row", className: "body st-compare__feature" }, r.label, r.note ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-compare__note" }, r.note) : null), columns.map((c, i) => /* @__PURE__ */ React.createElement("td", { key: i, className: cx("st-compare__val", c.highlight && "is-highlight", j === rows.length - 1 && "is-last") }, cell(r.values[i]))))))));
+  }
+
   // ../design-system/components/src/index.jsx
-  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, Leaderboard, Streak, Onboarding, Certificate, CertificateCard, useScrolled, theme: theme_exports };
+  window.Still = { Icon, Button, IconButton, ActionPill, ActionBar, TopBar, BottomNav, NavRail, SegmentedControl, Tabs, TabPanel, SectionHeader, ListRow, Thumbnail, Skeleton, ListRowSkeleton, Media, CourseCard, ContinueCard, CardRow, QuickAction, Card, Avatar, Chip, Switch, Checkbox, Radio, RadioGroup, SearchField, SearchBar, SearchSuggestions, Highlight, ChipRow, EmptyState, TextField, OtpField, SelectField, StatusPill, ProgressBar, ProgressRing, DownloadButton, LessonRow, ChapterGroup, QuestionHeader, AnswerOptions, NumericAnswer, ExamCard, QuestionPalette, TestTimer, StepIndicator, QuestionStats, SolutionBlock, VideoPlayer, PlaybackSettings, Snackbar, BottomSheet, Dialog, Menu, InfoTip, AiMark, AiAnswer, ChatMessage, AiComposer, Transcript, KeyMoments, InsightCard, HintSteps, ResendCode, PriceTag, PlanOption, CouponField, OrderSummary, ResultPanel, LiveBadge, LiveCard, LiveChat, LivePoll, DoubtRow, StorageMeter, ConnectionBanner, SystemState, NotificationRow, ListSection, ProfileHeader, StatRow, DeviceRow, PatternSurface, Moments, Reader, PhotoUpload, ResultSummary, DateStrip, ScheduleRow, BatchSwitcher, Banners, NoticeRow, Disclosure, RatingPrompt, DateField, Callout, ExamCalculator, Leaderboard, Streak, Onboarding, Certificate, CertificateCard, MasteryLevel, TopicRow, Flashcards, QuestionList, ComparisonTable, useScrolled, theme: theme_exports };
   if (typeof document !== "undefined") document.addEventListener("touchstart", () => {
   }, { passive: true });
 })();

@@ -772,3 +772,25 @@ export interface CertificateProps { institute: string; logo?: string; accent?: s
 export declare const Certificate: React.FC<CertificateProps>;
 export interface CertificateCardProps { cert?: Partial<CertificateProps>; progress?: number; left?: string; onDownload?: () => void; onShare?: () => void; onOpen?: () => void; className?: string; }
 export declare const CertificateCard: React.FC<CertificateCardProps>;
+
+export interface MasteryLevelProps { /** 0 … max. */ level?: number; max?: number; /** One word per level, from 0. Default: Not started, Learning, Practising, Mastered. */ labels?: string[]; showLabel?: boolean; className?: string; }
+export declare const MasteryLevel: React.FC<MasteryLevelProps>;
+export interface TopicStep { icon?: IconName; title: string; subtitle?: string; done?: boolean; disabled?: boolean; onClick?: () => void; }
+export interface TopicRowProps { index?: number; title: React.ReactNode; level?: number; max?: number; labels?: string[]; tag?: React.ReactNode; steps?: TopicStep[]; defaultOpen?: boolean; open?: boolean; onToggle?: (open: boolean) => void; divider?: boolean; className?: string; }
+export declare const TopicRow: React.FC<TopicRowProps>;
+export interface Flashcard { front: React.ReactNode; back: React.ReactNode; lang?: string; }
+export type FlashcardResult = 'knew' | 'learning';
+export interface FlashcardsProps { cards?: Flashcard[]; index?: number; flipped?: boolean; results?: FlashcardResult[]; onAnswer?: (index: number, knew: boolean) => void; onFinish?: (results: FlashcardResult[]) => void; onView?: (pile: FlashcardResult) => void; onPractise?: (cards: Flashcard[]) => void; next?: { label: string; onClick: () => void }; lang?: string; className?: string; }
+export interface FlashcardsSummaryProps { learning?: number; knew?: number; onView?: (pile: FlashcardResult) => void; onPractise?: () => void; next?: { label: string; onClick: () => void }; className?: string; }
+export declare const Flashcards: React.FC<FlashcardsProps> & {
+  Card: React.FC<{ front: React.ReactNode; back: React.ReactNode; flipped?: boolean; onFlip?: () => void; lang?: string; className?: string }>;
+  Summary: React.FC<FlashcardsSummaryProps>;
+};
+export type QuestionListState = 'answered' | 'unanswered' | 'unvisited' | 'correct' | 'wrong' | 'skipped';
+export interface QuestionListItem { stem: React.ReactNode; state: QuestionListState; marked?: boolean; lang?: string; }
+export interface QuestionListProps { questions?: QuestionListItem[]; /** 1-based. */ current?: number; onJump?: (n: number) => void; filter?: 'all' | 'answered' | 'unanswered' | 'marked' | 'correct' | 'wrong' | 'skipped'; onFilterChange?: (filter: string) => void; filters?: boolean; lang?: string; className?: string; }
+export declare const QuestionList: React.FC<QuestionListProps>;
+export interface ComparisonColumn { label: string; /** The institute's own column, or the recommended plan. One at most. */ highlight?: boolean; }
+export interface ComparisonRow { label: string; note?: string; /** One per column: true = included, false = not included, or a short value. */ values: (boolean | string | null)[]; }
+export interface ComparisonTableProps { caption?: string; columns?: ComparisonColumn[]; rows?: ComparisonRow[]; className?: string; }
+export declare const ComparisonTable: React.FC<ComparisonTableProps>;

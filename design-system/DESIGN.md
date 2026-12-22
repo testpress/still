@@ -503,6 +503,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `Checkbox` → `@components/Checkbox/README.md`: **Checkbox** is a multi-select option in forms and lists.
 - `Chip` → `@components/Chip/README.md`: **Chip** is a compact, fully round option for filtering or choosing.
 - `ChipRow` → `@components/ChipRow/README.md`: **ChipRow** is a horizontally scrolling row of `Chip`s. Use it for filters under the search bar or above a list.
+- `ComparisonTable` → `@components/ComparisonTable/README.md`: **ComparisonTable** compares what is included, side by side: the institute against other ways to prepare, or plans against each other.
 - `ConnectionBanner` → `@components/ConnectionBanner/README.md`: **ConnectionBanner** is a thin line under the top bar that reports the connection status.
 - `ContinueCard` → `@components/ContinueCard/README.md`: **ContinueCard** shows the lesson the student was last watching, with its progress, so they can resume it. It is the single card at the top of Home.
 - `CouponField` → `@components/CouponField/README.md`: **CouponField** lets the student enter and apply a coupon. When applied, it shows the saving and a Remove action; an invalid code shows the reason.
@@ -517,6 +518,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `EmptyState` → `@components/EmptyState/README.md`: **EmptyState** is what a screen shows when there is no content: no downloads yet, no search results, offline, no doubts asked.
 - `ExamCalculator` → `@components/ExamCalculator/README.md`: **ExamCalculator** is the on-screen calculator that some exams provide.
 - `ExamCard` → `@components/ExamCard/README.md`: **ExamCard** is a test in a list. It shows what the test is, when it is, and what the student can do now.
+- `Flashcards` → `@components/Flashcards/README.md`: **Flashcards** is a deck for revision: one card at a time. The student turns it over, then sorts it into Still learning or Knew it. The summary follows the last card.
 - `Highlight` → `@components/Highlight/README.md`: **Highlight** shows why a search result or suggestion matched the query.
 - `HintSteps` → `@components/HintSteps/README.md`: **HintSteps** gives hints in steps during practice: a nudge, then the method, then the answer. Each step opens only when the student asks.
 - `Icon` → `@components/Icon/README.md`: **Icon** renders an icon from the curated Phosphor set, at 24px, in the current text colour.
@@ -533,6 +535,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `LiveCard` → `@components/LiveCard/README.md`: **LiveCard** shows a live class in a schedule.
 - `LiveChat` → `@components/LiveChat/README.md`: **LiveChat** is the chat under a live class.
 - `LivePoll` → `@components/LivePoll/README.md`: **LivePoll** shows a quick question from the teacher during a live class.
+- `MasteryLevel` → `@components/MasteryLevel/README.md`: **MasteryLevel** shows how well a student knows a topic: three short segments, filled up to the level, and the level in words.
 - `Media` → `@components/Media/README.md`: **Media** shows an image in a fixed proportion: `video` 16:9 (default), `cover` 3:4 or `square` 1:1.
 - `Menu` → `@components/Menu/README.md`: **Menu** shows overflow actions behind a ⋮ button: the third and later actions of a `TopBar`, or extra actions on a row or card.
 - `Moments` → `@components/Moments/README.md`: **Moments** shows festival and national-day backgrounds. Each one switches on automatically for a few days around the date, then switches off.
@@ -552,6 +555,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `ProgressBar` → `@components/ProgressBar/README.md`: **ProgressBar** shows linear progress for courses, syllabus and uploads.
 - `ProgressRing` → `@components/ProgressRing/README.md`: **ProgressRing** shows circular progress: course completion, a chapter's progress or a download.
 - `QuestionHeader` → `@components/QuestionHeader/README.md`: **QuestionHeader** is the line above a question. It shows the question number, the marks and the Mark for review flag.
+- `QuestionList` → `@components/QuestionList/README.md`: **QuestionList** shows every question of a practice quiz as a list: number, status in words, the first two lines of the question, and a flag when marked. Filters with counts sit above.
 - `QuestionPalette` → `@components/QuestionPalette/README.md`: **QuestionPalette** is the grid of question numbers in a test. Tapping a number goes to that question.
 - `QuestionStats` → `@components/QuestionStats/README.md`: **QuestionStats** shows two facts under a reviewed question: the student's time against the average, and how many students answered correctly.
 - `QuickAction` → `@components/QuickAction/README.md`: **QuickAction** is a 64px `surface-accent` tile with a caption. Use it for the shortcut grid on a home screen.
@@ -585,6 +589,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `TextField` → `@components/TextField/README.md`: **TextField** is a labelled text input. It covers single-line, phone, password, units, read-only and multi-line input.
 - `Thumbnail` → `@components/Thumbnail/README.md`: **Thumbnail** is the 16:9 lesson image used in `ListRow` and `ContinueCard`. It is 96 × 54 by default.
 - `TopBar` → `@components/TopBar/README.md`: **TopBar** is the app bar at the top of a screen: back button, title and actions. It has no border; a shadow appears only when content scrolls under it.
+- `TopicRow` → `@components/TopicRow/README.md`: **TopicRow** is one topic of a chapter, with its mastery level. It opens to show the steps that raise the level.
 - `Transcript` → `@components/Transcript/README.md`: **Transcript** shows the lesson's spoken text, synchronised with the video.
 - `VideoPlayer` → `@components/VideoPlayer/README.md`: **VideoPlayer** plays lesson videos.
 <!-- /generated:components -->
@@ -604,6 +609,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `TemplateLive` → `@components/TemplateLive/README.md`: The schedule, the class itself, a poll, and catching up after pausing.
 - `TemplateMockTest` → `@components/TemplateMockTest/README.md`: A full-length mock that follows the real exam's conventions: instructions, subjects, and a calculator only where the exam provides one.
 - `TemplateNotifications` → `@components/TemplateNotifications/README.md`: The list, the permission request, settings, and the empty state.
+- `TemplatePractice` → `@components/TemplatePractice/README.md`: Revising one chapter, topic by topic, from flashcards to a quiz. It shows five phone screens.
 - `TemplateProfile` → `@components/TemplateProfile/README.md`: The You tab, settings, devices and sign out.
 - `TemplateReview` → `@components/TemplateReview/README.md`: After a test, it shows what the student answered, the correct answer and the explanation. It follows the Assessment template.
 - `TemplateSignIn` → `@components/TemplateSignIn/README.md`: Phone number, one-time code, and first-time setup.

@@ -476,6 +476,7 @@ Components are in `components/` (React 18, global `window.Still`, styles in `com
 - **Selection and input:** `Chip`, `Switch`, `Checkbox`, `Radio` / `RadioGroup`, `SearchField`, `SearchBar` / `SearchSuggestions` / `Highlight` / `ChipRow`, `TextField`, `OtpField`, `SelectField`.
 - **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `DateStrip`, `ScheduleRow`.
 - **Tests:** `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `ResultSummary`.
+- **Practice:** `MasteryLevel`, `TopicRow`, `Flashcards` (with `.Summary`) and `QuestionList` for practice quizzes.
 - **Exam calculator:** `ExamCalculator`, only where the real exam has one (CAT basic, GATE scientific).
 - **Uploads:** `PhotoUpload` for answer sheets and doubt photos. Photos are saved on the phone first, so they are never lost.
 - **Batches:** `BatchSwitcher`, only for students in two or more batches.
@@ -491,7 +492,7 @@ Components are in `components/` (React 18, global `window.Still`, styles in `com
 - **Patterns:** `PatternSurface` (31 patterns: 6 scenes, 4 ideas, 21 geometric; tones soft · plain · bold; fades) and `Moments` (20 festival and national-day backgrounds selected by date).
 - **Notifications and account:** `NotificationRow`, `ListSection`, `ProfileHeader`, `StatRow`, `DeviceRow`.
 - **Offline and states:** `StorageMeter`, `ConnectionBanner`, `SystemState`; `LessonRow offline`; more `DownloadButton` states.
-- **Sign in and buying:** `ResendCode`, `PriceTag`, `PlanOption`, `CouponField`, `OrderSummary`, `ResultPanel`.
+- **Sign in and buying:** `ResendCode`, `PriceTag`, `PlanOption`, `ComparisonTable`, `CouponField`, `OrderSummary`, `ResultPanel`.
 
 Build a screen from `SectionHeader` + content on `surface`, separated by `space-10`. Use `Card` only when a group is one object.
 

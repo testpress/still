@@ -1,0 +1,37 @@
+<!-- @dsCard group="Learning" height=460 width=440 subtitle="A topic with its mastery level and the steps that raise it" -->
+<div id="root"></div>
+<script>
+const { TopicRow, StatusPill } = window.Still;
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "sp" }, /* @__PURE__ */ React.createElement("div", { className: "sp-col", style: { width: 360, gap: 0 } }, /* @__PURE__ */ React.createElement(TopicRow, { index: 1, title: "Definition and properties of AC", level: 1, defaultOpen: true, steps: [
+    { icon: "cards", title: "Learn with flashcards", subtitle: "14 cards", done: true, onClick: () => {
+    } },
+    { icon: "clipboard-text", title: "Take the quiz", subtitle: "Score 9 of 14 to reach Practising", onClick: () => {
+    } }
+  ] }), /* @__PURE__ */ React.createElement(
+    TopicRow,
+    {
+      index: 2,
+      title: "Peak, RMS and average values of current and voltage",
+      level: 2,
+      tag: /* @__PURE__ */ React.createElement(StatusPill, null, "High weightage"),
+      steps: []
+    }
+  ), /* @__PURE__ */ React.createElement(TopicRow, { index: 3, title: "Circuits with only a resistor", level: 3, steps: [] }), /* @__PURE__ */ React.createElement(TopicRow, { index: 4, title: "Circuits with only an inductor", level: 0, steps: [], divider: false })));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+.sp{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;color:var(--ink)}
+.sp-col{display:grid;gap:12px;align-content:start}
+.sp-phone{position:relative;width:360px;height:680px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--border-subtle),0 12px 40px rgba(18,24,33,.10);display:flex;flex-direction:column}
+.sp-pad{padding:20px var(--margin-screen)}
+.ink2{color:var(--ink-secondary)}
+</style>
