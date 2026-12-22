@@ -3297,7 +3297,7 @@
     }
     const card = cards[index];
     const after = cards[index + 1];
-    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashdeck", fill && "is-fill", className), "aria-label": "Flashcards" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__progress" }, /* @__PURE__ */ React.createElement("span", { className: "label", "aria-live": "polite" }, "Card ", index + 1, " of ", cards.length), /* @__PURE__ */ React.createElement(ProgressBar, { value: index / cards.length * 100 })), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__stack" }, after ? /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flashdeck__next", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Question")) : null, /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashdeck", fill && "is-fill", className), "aria-label": "Flashcards" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__progress" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__count" }, /* @__PURE__ */ React.createElement("span", { className: "label", "aria-live": "polite" }, "Card ", index + 1, " of ", cards.length), /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", icon: "arrow-counter-clockwise", disabled: index === 0, onClick: undo, "aria-label": "Undo the last card" }, "Undo")), /* @__PURE__ */ React.createElement(ProgressBar, { value: index / cards.length * 100 })), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__stack" }, after ? /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flashdeck__next", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Question")) : null, /* @__PURE__ */ React.createElement(
       Card2,
       {
         key: index,
@@ -3308,7 +3308,7 @@
         onSwipe: (dir) => answer(dir === "knew"),
         lang: card.lang || lang
       }
-    )), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__actions" }, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", icon: "arrow-left", onClick: () => answer(false) }, "Still learning"), /* @__PURE__ */ React.createElement(IconButton, { icon: "arrow-counter-clockwise", label: "Undo the last card", size: "lg", disabled: index === 0, onClick: undo, className: "st-flashdeck__undo" }), /* @__PURE__ */ React.createElement(Button, { variant: "tonal", iconEnd: "arrow-right", onClick: () => answer(true) }, "Knew it")));
+    )), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__actions" }, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", onClick: () => answer(false) }, "Still learning"), /* @__PURE__ */ React.createElement(Button, { variant: "tonal", onClick: () => answer(true) }, "Knew it")));
   }
   Flashcards.Card = Card2;
   Flashcards.Summary = Summary;

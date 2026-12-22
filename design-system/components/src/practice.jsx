@@ -1,6 +1,6 @@
 import { cx } from './util.js';
 import { Icon } from './Icon.jsx';
-import { Button, IconButton } from './actions.jsx';
+import { Button } from './actions.jsx';
 import { ProgressBar } from './feedback.jsx';
 import { Chip } from './inputs.jsx';
 
@@ -181,7 +181,7 @@ function Summary({ learning = 0, knew = 0, onView, onPractise, next, fill, class
 
 /**
  * A deck of flashcards, built for one thumb. Swipe the card right for "Knew it" or left for "Still learning";
- * the same two buttons sit at the bottom, with Undo between them. Tap the card to turn it over.
+ * the same two answers are equal buttons at the bottom, on the side of their swipe. Undo is beside the card count. Tap the card to turn it over.
  * `fill` makes the deck fill its container, so the buttons land in the thumb's reach at the bottom of the screen.
  */
 export function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, onAnswer, onFinish, onView, onPractise, next, fill, lang, className }) {
@@ -209,7 +209,11 @@ export function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, on
   return (
     <section className={cx('st-flashdeck', fill && 'is-fill', className)} aria-label="Flashcards">
       <div className="st-flashdeck__progress">
-        <span className="label" aria-live="polite">Card {index + 1} of {cards.length}</span>
+        <div className="st-flashdeck__count">
+          <span className="label" aria-live="polite">Card {index + 1} of {cards.length}</span>
+          {/* Undo is occasional, so it sits up here and leaves the bottom row to the two answers. */}
+          <Button variant="text" size="md" icon="arrow-counter-clockwise" disabled={index === 0} onClick={undo} aria-label="Undo the last card">Undo</Button>
+        </div>
         <ProgressBar value={(index / cards.length) * 100} />
       </div>
       <div className="st-flashdeck__stack">
@@ -218,9 +222,8 @@ export function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, on
           onSwipe={(dir) => answer(dir === 'knew')} lang={card.lang || lang} />
       </div>
       <div className="st-flashdeck__actions">
-        <Button variant="tonal" icon="arrow-left" onClick={() => answer(false)}>Still learning</Button>
-        <IconButton icon="arrow-counter-clockwise" label="Undo the last card" size="lg" disabled={index === 0} onClick={undo} className="st-flashdeck__undo" />
-        <Button variant="tonal" iconEnd="arrow-right" onClick={() => answer(true)}>Knew it</Button>
+        <Button variant="tonal" onClick={() => answer(false)}>Still learning</Button>
+        <Button variant="tonal" onClick={() => answer(true)}>Knew it</Button>
       </div>
     </section>
   );
