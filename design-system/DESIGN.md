@@ -568,6 +568,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `ResendCode` → `@components/ResendCode/README.md`: **ResendCode** shows "Resend code in 0:24" during the countdown, then "Didn't get it? Resend code".
 - `ResultPanel` → `@components/ResultPanel/README.md`: **ResultPanel** shows the outcome of an action that took time: a payment, a submission or an upload.
 - `ResultSummary` → `@components/ResultSummary/README.md`: **ResultSummary** is the top section of a test result.
+- `SavedQuestionRow` → `@components/SavedQuestionRow/README.md`: **SavedQuestionRow** is one question kept for revision: a mistake from a test, or a question the student saved.
 - `ScheduleRow` → `@components/ScheduleRow/README.md`: **ScheduleRow** is one item on the timetable.
 - `SearchBar` → `@components/SearchBar/README.md`: **SearchBar** is the search screen. Tapping the `SearchField` on Home (or the search icon in a `TopBar`) opens it, with the field focused and the keyboard open.
 - `SearchField` → `@components/SearchField/README.md`: **SearchField** is a fully round search input on `surface-secondary`, with no outline until it is focused.
@@ -614,6 +615,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `TemplatePractice` → `@components/TemplatePractice/README.md`: Revising one chapter, topic by topic, from flashcards to a quiz. It shows five phone screens.
 - `TemplateProfile` → `@components/TemplateProfile/README.md`: The You tab, settings, devices and sign out.
 - `TemplateReview` → `@components/TemplateReview/README.md`: After a test, it shows what the student answered, the correct answer and the explanation. It follows the Assessment template.
+- `TemplateRevise` → `@components/TemplateRevise/README.md`: One place to revise every question a student got wrong, left unanswered or saved. It shows five phone screens.
 - `TemplateSignIn` → `@components/TemplateSignIn/README.md`: Phone number, one-time code, and first-time setup.
 - `TemplateStates` → `@components/TemplateStates/README.md`: How the app behaves when something goes wrong.
 <!-- /generated:templates -->

@@ -506,9 +506,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-22T13:30:00Z",
+    "at": "2026-12-22T14:30:00Z",
     "via": "Cowork",
-    "note": "One-handed use added as a principle: swipeable Flashcards, swipe between tabs, actions at the bottom of full-screen states, Skip moved to the bottom of Onboarding."
+    "note": "Added SavedQuestionRow and the Mistakes and saved questions template."
   },
   "layout": "files",
   "libraries": [

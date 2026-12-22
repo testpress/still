@@ -794,3 +794,5 @@ export interface ComparisonColumn { label: string; /** The institute's own colum
 export interface ComparisonRow { label: string; note?: string; /** One per column: true = included, false = not included, or a short value. */ values: (boolean | string | null)[]; }
 export interface ComparisonTableProps { caption?: string; columns?: ComparisonColumn[]; rows?: ComparisonRow[]; className?: string; }
 export declare const ComparisonTable: React.FC<ComparisonTableProps>;
+export interface SavedQuestionRowProps { stem: React.ReactNode; /** Why it is kept: wrong or not answered in a test, or saved by the student. */ reason?: 'wrong' | 'skipped' | 'saved'; /** Where it came from: "Mock test 3". */ from?: string; when?: string; subject?: string; understood?: boolean; onClick?: () => void; divider?: boolean; lang?: string; className?: string; }
+export declare const SavedQuestionRow: React.FC<SavedQuestionRowProps>;

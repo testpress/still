@@ -489,7 +489,7 @@ Components are in `components/` (React 18, global `window.Still`, styles in `com
 - **Selection and input:** `Chip`, `Switch`, `Checkbox`, `Radio` / `RadioGroup`, `SearchField`, `SearchBar` / `SearchSuggestions` / `Highlight` / `ChipRow`, `TextField`, `OtpField`, `SelectField`.
 - **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `DateStrip`, `ScheduleRow`.
 - **Tests:** `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `ResultSummary`.
-- **Practice:** `MasteryLevel`, `TopicRow`, `Flashcards` (with `.Summary`) and `QuestionList` for practice quizzes.
+- **Practice:** `MasteryLevel`, `TopicRow`, `Flashcards` (with `.Summary`), `QuestionList` for practice quizzes, and `SavedQuestionRow` for mistakes and saved questions.
 - **Exam calculator:** `ExamCalculator`, only where the real exam has one (CAT basic, GATE scientific).
 - **Uploads:** `PhotoUpload` for answer sheets and doubt photos. Photos are saved on the phone first, so they are never lost.
 - **Batches:** `BatchSwitcher`, only for students in two or more batches.

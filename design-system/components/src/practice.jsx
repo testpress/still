@@ -262,7 +262,7 @@ export function QuestionList({ questions = [], current, onJump, filter: f, onFil
       {filters ? (
         <div className="st-chiprow st-qlist__filters" role="group" aria-label="Show questions">
           {opts.map(([k, label]) => (
-            <Chip key={k} selected={filter === k} onClick={() => set(k)}>{label} {k === 'all' ? questions.length : count(k)}</Chip>
+            <Chip key={k} selected={filter === k} onClick={() => set(k)}>{label}<span className="st-chip__count">{k === 'all' ? questions.length : count(k)}</span></Chip>
           ))}
         </div>
       ) : null}
@@ -325,6 +325,37 @@ export function ComparisonTable({ caption, columns = [], rows = [], className })
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/* ───────────────────────────── SavedQuestionRow ───────────────────────────── */
+
+const WHY = {
+  wrong: ['Wrong', 'x-circle', 'is-wrong'],
+  skipped: ['Not answered', 'minus', 'is-skipped'],
+  saved: ['Saved', 'bookmark-simple', 'is-saved'],
+};
+
+/**
+ * One question kept for revision: a mistake from a test, or one the student saved.
+ * Says why it is here and where it came from, shows the start of the question, and whether it's understood now.
+ */
+export function SavedQuestionRow({ stem, reason = 'wrong', from, when, subject, understood, onClick, divider = true, lang, className }) {
+  const [word, icon, cls] = WHY[reason] || WHY.saved;
+  const meta = [from, when].filter(Boolean).join(' · ');
+  return (
+    <div className={cx('st-saved', cls, understood && 'is-understood', divider && 'st-saved--divider', className)}>
+      <button type="button" className="st-saved__hit" onClick={onClick}
+        aria-label={`${understood ? 'Understood' : word}${from ? `, from ${from}` : ''}. ${typeof stem === 'string' ? stem : ''}`}>
+        <span className="st-saved__top">
+          <span className="body-s st-saved__why"><Icon name={icon} size={16} weight={reason === 'saved' ? 'fill' : undefined} />{word}</span>
+          {meta ? <span className="body-s st-saved__meta">{meta}</span> : null}
+          {understood ? <span className="body-s st-saved__ok"><Icon name="check-circle" size={16} />Understood</span> : null}
+        </span>
+        <span className="body st-content st-saved__stem" lang={lang}>{stem}</span>
+        {subject ? <span className="body-s st-saved__subject">{subject}</span> : null}
+      </button>
     </div>
   );
 }

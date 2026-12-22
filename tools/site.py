@@ -26,7 +26,7 @@ TITLES = {
     'AiAnswer': 'AI answer', 'AiMark': 'AI mark', 'AiComposer': 'AI composer', 'OtpField': 'OTP field', 'KeyMoments': 'Key moments',
     'TemplateAi': 'AI template', 'TemplateMockTest': 'Mock test template', 'TemplateCourseDetails': 'Course details template',
     'TemplateSignIn': 'Sign-in template', 'TemplateStates': 'App states template', 'TemplateProfile': 'Profile and settings template',
-    'TemplateCheckout': 'Buying a course template', 'TemplateCourses': 'Course listing template', 'TemplateReview': 'Solutions review template',
+    'TemplateCheckout': 'Buying a course template', 'TemplateCourses': 'Course listing template', 'TemplateReview': 'Solutions review template', 'TemplateRevise': 'Mistakes and saved questions template',
 }
 
 def title_for(name):
