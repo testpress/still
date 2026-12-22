@@ -139,7 +139,7 @@ export interface TabsProps {
   sticky?: boolean;
 }
 
-export interface TabPanelProps { tabsId: string; value: string; current: string; /** Keep hidden panels in the DOM (preserve scroll, video). */ keepMounted?: boolean; children: ReactNode; }
+export interface TabPanelProps { tabsId: string; value: string; current: string; /** Keep hidden panels in the DOM (preserve scroll, video). */ keepMounted?: boolean; /** Swipe the content to change tab with one thumb. */ onSwipe?: (direction: 'next' | 'prev') => void; children: ReactNode; }
 
 export interface SectionHeaderProps { title: string; action?: string; onAction?: () => void; }
 
@@ -684,7 +684,7 @@ export interface PriceTagProps { price: number; was?: number; per?: string; note
 export interface PlanOptionProps { title: string; detail?: string; price: number; was?: number; badge?: string; selected?: boolean; onSelect?: (value: string) => void; name?: string; value: string; className?: string; }
 export interface CouponFieldProps { code?: string; onCode?: (v: string) => void; onApply?: () => void; onRemove?: () => void; state?: 'idle' | 'applying' | 'applied' | 'invalid'; saving?: number; error?: string; className?: string; }
 export interface OrderSummaryProps { lines: Array<{ label: string; amount: number; tone?: 'saving' }>; total: number; totalLabel?: string; note?: string; className?: string; }
-export interface ResultPanelProps { tone?: 'success' | 'pending' | 'failed'; title: string; children?: React.ReactNode; details?: Array<[string, string]>; primary?: string; onPrimary?: () => void; secondary?: string; onSecondary?: () => void; className?: string; }
+export interface ResultPanelProps { tone?: 'success' | 'pending' | 'failed'; title: string; children?: React.ReactNode; details?: Array<[string, string]>; primary?: string; onPrimary?: () => void; secondary?: string; onSecondary?: () => void; /** Fill the screen, with the actions at the bottom. */ fill?: boolean; className?: string; }
 
 /* ---------- Live & doubts ---------- */
 export interface LiveBadgeProps { viewers?: string; className?: string; }
@@ -697,7 +697,7 @@ export interface DoubtRowProps { title: string; subject?: string; image?: string
 /* ---------- Offline & states ---------- */
 export interface StorageMeterProps { used: number; free: number; other?: number; className?: string; }
 export interface ConnectionBannerProps { status?: 'offline' | 'slow' | 'online'; action?: string; onAction?: () => void; className?: string; }
-export interface SystemStateProps { kind?: 'offline' | 'error' | 'update' | 'maintenance' | 'signedout' | 'notfound'; title?: string; body?: string; primary?: string | null; onPrimary?: () => void; secondary?: string | null; onSecondary?: () => void; code?: string; className?: string; }
+export interface SystemStateProps { kind?: 'offline' | 'error' | 'update' | 'maintenance' | 'signedout' | 'notfound'; title?: string; body?: string; primary?: string | null; onPrimary?: () => void; secondary?: string | null; onSecondary?: () => void; code?: string; /** Fill the screen, with the actions at the bottom. */ fill?: boolean; className?: string; }
 /* DownloadButton state also: 'queued' | 'paused' | 'failed' (onRetry). LessonRow also: offline?: boolean. */
 
 /* ---------- Notifications & account ---------- */
@@ -780,10 +780,10 @@ export interface TopicRowProps { index?: number; title: React.ReactNode; level?:
 export declare const TopicRow: React.FC<TopicRowProps>;
 export interface Flashcard { front: React.ReactNode; back: React.ReactNode; lang?: string; }
 export type FlashcardResult = 'knew' | 'learning';
-export interface FlashcardsProps { cards?: Flashcard[]; index?: number; flipped?: boolean; results?: FlashcardResult[]; onAnswer?: (index: number, knew: boolean) => void; onFinish?: (results: FlashcardResult[]) => void; onView?: (pile: FlashcardResult) => void; onPractise?: (cards: Flashcard[]) => void; next?: { label: string; onClick: () => void }; lang?: string; className?: string; }
-export interface FlashcardsSummaryProps { learning?: number; knew?: number; onView?: (pile: FlashcardResult) => void; onPractise?: () => void; next?: { label: string; onClick: () => void }; className?: string; }
+export interface FlashcardsProps { cards?: Flashcard[]; index?: number; flipped?: boolean; results?: FlashcardResult[]; onAnswer?: (index: number, knew: boolean) => void; onFinish?: (results: FlashcardResult[]) => void; onView?: (pile: FlashcardResult) => void; onPractise?: (cards: Flashcard[]) => void; next?: { label: string; onClick: () => void }; /** Fill the container, so the buttons sit at the bottom of the screen. */ fill?: boolean; lang?: string; className?: string; }
+export interface FlashcardsSummaryProps { learning?: number; knew?: number; onView?: (pile: FlashcardResult) => void; onPractise?: () => void; next?: { label: string; onClick: () => void }; fill?: boolean; className?: string; }
 export declare const Flashcards: React.FC<FlashcardsProps> & {
-  Card: React.FC<{ front: React.ReactNode; back: React.ReactNode; flipped?: boolean; onFlip?: () => void; lang?: string; className?: string }>;
+  Card: React.FC<{ front: React.ReactNode; back: React.ReactNode; flipped?: boolean; onFlip?: () => void; onSwipe?: (pile: FlashcardResult) => void; lang?: string; className?: string }>;
   Summary: React.FC<FlashcardsSummaryProps>;
 };
 export type QuestionListState = 'answered' | 'unanswered' | 'unvisited' | 'correct' | 'wrong' | 'skipped';

@@ -377,6 +377,8 @@ The governing principle is **spacing first, surfaces second, borders last** (`@R
 
 Stop at the first method that works. Use cards only for items that are tapped as a whole or that hold their own state.
 
+**Built for one hand.** Frequent actions sit in the bottom half of the screen, work with either thumb, and repeated actions can be swiped, always with a visible button as well (`@README.md#one-handed-use`).
+
 Exam screens follow the conventions of the real exam (NTA, IBPS and others), not the app's own style.
 
 ## Colors
@@ -518,7 +520,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `EmptyState` → `@components/EmptyState/README.md`: **EmptyState** is what a screen shows when there is no content: no downloads yet, no search results, offline, no doubts asked.
 - `ExamCalculator` → `@components/ExamCalculator/README.md`: **ExamCalculator** is the on-screen calculator that some exams provide.
 - `ExamCard` → `@components/ExamCard/README.md`: **ExamCard** is a test in a list. It shows what the test is, when it is, and what the student can do now.
-- `Flashcards` → `@components/Flashcards/README.md`: **Flashcards** is a deck for revision: one card at a time. The student turns it over, then sorts it into Still learning or Knew it. The summary follows the last card.
+- `Flashcards` → `@components/Flashcards/README.md`: **Flashcards** is a deck for revision, used with one thumb: one card at a time, swiped right for Knew it or left for Still learning. The summary follows the last card.
 - `Highlight` → `@components/Highlight/README.md`: **Highlight** shows why a search result or suggestion matched the query.
 - `HintSteps` → `@components/HintSteps/README.md`: **HintSteps** gives hints in steps during practice: a nudge, then the method, then the answer. Each step opens only when the student asks.
 - `Icon` → `@components/Icon/README.md`: **Icon** renders an icon from the curated Phosphor set, at 24px, in the current text colour.
@@ -626,4 +628,6 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - Don't use gradients, glows, sparkles, purple for AI, shimmer on text, emoji or illustration filler.
 - Don't show AI features during a live test.
 - Don't put patterns or festival backgrounds behind learning content, questions or tests.
+- Do put frequent actions in the bottom half of the screen, in reach of either thumb.
+- Don't make a gesture the only way to do something; a visible button always does the same.
 - Don't lose student work: answers, notes and progress save on the phone first.

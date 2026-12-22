@@ -35,23 +35,19 @@ const CARDS = Array.from({ length: 14 }, (_, i) => ({
 function Card() {
   return (
     <div className="tpl-phone">
-      <div className="tpl-scroll">
+      <div style={{ flex: 'none' }}>
         <TopBar title="Definition and properties of AC" onBack={() => {}} />
-        <div className="tpl-pad" style={{ paddingTop: 8 }}>
-          <Flashcards cards={CARDS} index={5} flipped />
-        </div>
       </div>
+      <div className="tpl-fill" style={{ paddingTop: 8 }}><Flashcards cards={CARDS} index={5} flipped fill /></div>
     </div>
   );
 }
 function Deck() {
   return (
     <div className="tpl-phone">
-      <div className="tpl-scroll">
-        <TopBar title="Definition and properties of AC" onBack={() => {}} />
-        <div className="tpl-pad" style={{ paddingTop: 16 }}>
-          <Flashcards.Summary learning={5} knew={9} onView={() => {}} onPractise={() => {}} next={{ label: 'Take the quiz', onClick: () => {} }} />
-        </div>
+      <TopBar title="Definition and properties of AC" onBack={() => {}} />
+      <div className="tpl-fill" style={{ paddingTop: 16 }}>
+        <Flashcards.Summary fill learning={5} knew={9} onView={() => {}} onPractise={() => {}} next={{ label: 'Take the quiz', onClick: () => {} }} />
       </div>
     </div>
   );
@@ -109,7 +105,7 @@ function Demo() {
   return (
     <div className="tpl-stage" style={{ gridTemplateColumns: 'repeat(5, 360px)' }}>
       <div><p className="pv-cap">Chapter — mastery per topic, the next step and its target</p><Chapter /></div>
-      <div><p className="pv-cap">Flashcards — one card at a time, sorted by the student</p><Card /></div>
+      <div><p className="pv-cap">Flashcards — swipe, or use the buttons at the bottom</p><Card /></div>
       <div><p className="pv-cap">End of the deck — practise what's still being learnt</p><Deck /></div>
       <div><p className="pv-cap">Quiz — every question with its status</p><List /></div>
       <div><p className="pv-cap">Result — the score, the target and what to do next</p><Result /></div>

@@ -31,6 +31,19 @@ Use the following methods in order of preference, and stop at the first one that
 
 Use cards for items that are tapped as a whole or that maintain their own state. Avoid using cards to wrap ordinary sections.
 
+## One-handed use
+
+Students often use the app with one hand: on a bus, while eating, or holding a book. It may be either hand. Every frequent task works with one thumb.
+
+- **Frequent and primary actions go in the bottom half** of the screen: `ActionBar`, `BottomNav`, `ActionPill`, sheet footers.
+- **The top of the screen is for titles, back and occasional actions**, such as info, settings and share. It is never the only way to do something students do often.
+- **Work with either hand.** Swipes go both ways and paired buttons mirror each other. Nothing frequent sits only in one corner.
+- **Offer a swipe for repeated actions:** sorting a flashcard, moving to the next tab. A visible button always does the same thing.
+- **Full-screen states and results put their actions at the bottom** (`fill` on `SystemState`, `ResultPanel` and `Flashcards`).
+- **On phones, choices go in a `BottomSheet`.** Use a centred `Dialog` only for short confirmations.
+- **Back works with the system back gesture**, not only the button in the top corner.
+- **Exception:** test screens follow the real exam's layout, even where its controls are at the top.
+
 ## Content guidelines
 
 - Use sentence case for titles, buttons and tabs. For example, "Continue learning" instead of "Continue Learning".

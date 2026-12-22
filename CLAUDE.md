@@ -6,6 +6,7 @@ Read `design-system/README.md` (the brand book) before designing or building any
 ## The feel
 - **Quiet design.** Spacing first, surfaces second, borders last. Typography carries hierarchy, not colour or weight.
 - **No "AI look", no Google Pay look-alike.** No gradients, glows, sparkles, purple-for-AI, shimmer on text, emoji or illustration filler.
+- **Usable with one hand.** Frequent actions in the bottom half, reachable by either thumb; repeated actions can be swiped, always with a visible button too. Exam screens follow the exam.
 - **One tactile primary button per screen.** Everything else is tonal, secondary or text.
 - **Fill means "on"** (selected nav, toggled icon) — except video play/pause. One meaning per icon.
 - **Colour is never alone**: always with an icon, shape or words.

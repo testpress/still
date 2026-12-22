@@ -55,12 +55,12 @@ const KIND = {
  * Whole-screen states: offline, error, update, maintenance, signedout, notfound. Each says what happened, whether it's
  * the student's fault (it rarely is), and the one thing to do. Override any text.
  */
-export function SystemState({ kind = 'error', title, body, primary, onPrimary, secondary, onSecondary, code, className }) {
+export function SystemState({ kind = 'error', title, body, primary, onPrimary, secondary, onSecondary, code, fill, className }) {
   const k = KIND[kind] || KIND.error;
   const p = primary !== undefined ? primary : k.primary;
   const s = secondary !== undefined ? secondary : k.secondary;
   return (
-    <div className={cx('st-system', `is-${kind}`, className)} role={kind === 'error' ? 'alert' : 'status'}>
+    <div className={cx('st-system', `is-${kind}`, fill && 'is-fill', className)} role={kind === 'error' ? 'alert' : 'status'}>
       <span className="st-system__icon"><Icon name={k.icon} size={28} /></span>
       <h2 className="title-m st-system__title">{title || k.title}</h2>
       <p className="body-l st-system__body">{body || k.body}</p>

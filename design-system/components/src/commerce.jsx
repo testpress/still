@@ -108,10 +108,10 @@ export function OrderSummary({ lines = [], total, totalLabel = 'Total', note, cl
  * The outcome of something that took a while — a payment, a submission, an upload.
  * `tone`: success · pending · failed. One primary action, at most one secondary.
  */
-export function ResultPanel({ tone = 'success', title, children, details, primary, onPrimary, secondary, onSecondary, className }) {
+export function ResultPanel({ tone = 'success', title, children, details, primary, onPrimary, secondary, onSecondary, fill, className }) {
   const icon = tone === 'success' ? 'check-circle' : tone === 'pending' ? 'clock' : 'warning-circle';
   return (
-    <div className={cx('st-result', `st-result--${tone}`, className)} role="status">
+    <div className={cx('st-result', `st-result--${tone}`, fill && 'is-fill', className)} role="status">
       <span className="st-result__icon"><Icon name={icon} size={32} /></span>
       <h2 className="title-m st-result__title">{title}</h2>
       {children ? <div className="body-l st-result__body">{children}</div> : null}

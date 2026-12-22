@@ -136,9 +136,6 @@ export function Onboarding({ slides = [], onDone, onSkip, start = 0, className }
   const last = i >= list.length - 1;
   return (
     <div className={cx('st-onb', className)} aria-roledescription="carousel" aria-label="Welcome">
-      <div className="st-onb__top">
-        {!last && onSkip ? <Button variant="text" size="md" onClick={onSkip}>Skip</Button> : null}
-      </div>
       <div ref={track} className="st-onb__track" onScroll={onScroll}>
         {list.map((s, n) => (
           <section key={n} className="st-onb__slide" aria-roledescription="slide" aria-label={`${n + 1} of ${list.length}`} aria-hidden={n !== i}>
@@ -156,7 +153,11 @@ export function Onboarding({ slides = [], onDone, onSkip, start = 0, className }
         <div className="st-banners__dots st-onb__dots">
           {list.map((_, n) => <button key={n} type="button" className={cx('st-banners__dot', n === i && 'is-on')} aria-label={`Show ${n + 1} of ${list.length}`} aria-current={n === i ? 'true' : undefined} onClick={() => go(n)} />)}
         </div>
-        <Button fullWidth onClick={() => (last ? onDone && onDone() : go(i + 1))}>{last ? 'Get started' : 'Next'}</Button>
+        {/* Skip sits beside Next at the bottom, in reach of either thumb — not in the top corner. */}
+        <div className="st-onb__buttons">
+          {!last && onSkip ? <Button variant="text" onClick={onSkip}>Skip</Button> : null}
+          <Button fullWidth onClick={() => (last ? onDone && onDone() : go(i + 1))}>{last ? 'Get started' : 'Next'}</Button>
+        </div>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@
 3. **Server error:** `SystemState kind="error"`: "Something went wrong on our side", a note that progress is saved, and an error code for support.
 4. **Update required:** `SystemState kind="update"`. It is the only screen without a back arrow.
 
-`SystemState` also covers maintenance, signed out and not found.
+`SystemState` also covers maintenance, signed out and not found. Full-screen states use `fill`, so their buttons sit at the bottom.
 
 ### Rules
 

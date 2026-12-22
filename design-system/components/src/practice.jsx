@@ -1,6 +1,6 @@
 import { cx } from './util.js';
 import { Icon } from './Icon.jsx';
-import { Button } from './actions.jsx';
+import { Button, IconButton } from './actions.jsx';
 import { ProgressBar } from './feedback.jsx';
 import { Chip } from './inputs.jsx';
 
@@ -70,45 +70,107 @@ export function TopicRow({ index, title, level = 0, max = 3, labels, tag, steps 
 
 /* ───────────────────────────── Flashcards ───────────────────────────── */
 
-/** One flashcard. The whole card is the button that turns it over. */
-function Card({ front, back, flipped, onFlip, lang, className }) {
+const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz = (ms) => { try { if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* unsupported */ } };
+
+/**
+ * One flashcard. The whole card is the button that turns it over.
+ * With `onSwipe`, it follows the thumb: right = "Knew it", left = "Still learning". Arrow keys do the same.
+ */
+function Card({ front, back, flipped, onFlip, onSwipe, lang, className }) {
+  const ref = React.useRef(null);
+  const g = React.useRef(null);
+  const [dx, setDx] = React.useState(0);
+  const [phase, setPhase] = React.useState('rest'); // rest · drag · back · out
+  const limit = () => Math.min(110, (ref.current ? ref.current.offsetWidth : 320) * 0.3);
+  const fling = (dir) => {
+    if (!onSwipe) return;
+    buzz(10);
+    if (reduceMotion()) { onSwipe(dir); return; }
+    setPhase('out'); setDx((dir === 'knew' ? 1 : -1) * (ref.current ? ref.current.offsetWidth * 1.4 : 500));
+    setTimeout(() => onSwipe(dir), 180);
+  };
+  const down = (e) => {
+    if (!onSwipe || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    g.current = { x: e.clientX, y: e.clientY, id: e.pointerId, axis: null, moved: false };
+  };
+  const move = (e) => {
+    const s = g.current; if (!s || s.id !== e.pointerId) return;
+    const mx = e.clientX - s.x, my = e.clientY - s.y;
+    if (!s.axis) {
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      s.axis = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      if (s.axis === 'x') { try { ref.current.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } }
+    }
+    if (s.axis !== 'x') return;
+    s.moved = true; setPhase('drag'); setDx(mx);
+  };
+  const up = (e) => {
+    const s = g.current; g.current = null; if (!s || !s.moved) return;
+    ref.current.dataset.dragged = '1';
+    if (Math.abs(dx) >= limit()) fling(dx > 0 ? 'knew' : 'learning');
+    else { setPhase('back'); setDx(0); }
+  };
+  const click = (e) => {
+    if (ref.current && ref.current.dataset.dragged) { delete ref.current.dataset.dragged; return; }
+    if (onFlip) onFlip();
+  };
+  const key = (e) => {
+    if (!onSwipe) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); fling('knew'); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); fling('learning'); }
+  };
+  const p = Math.max(-1, Math.min(1, dx / limit()));
+  const still = reduceMotion();
   return (
-    <button type="button" className={cx('st-flash', flipped && 'is-flipped', className)} onClick={onFlip}
-      aria-label={flipped ? 'Answer shown. Show question' : 'Show answer'} lang={lang}>
+    <button ref={ref} type="button" className={cx('st-flash', flipped && 'is-flipped', `is-${phase}`, onSwipe && 'is-swipeable', className)}
+      style={dx ? { transform: `translateX(${dx}px) rotate(${still ? 0 : dx / 24}deg)` } : undefined}
+      onClick={click} onKeyDown={key} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { g.current = null; setPhase('back'); setDx(0); }}
+      onTransitionEnd={() => { if (phase === 'back') setPhase('rest'); }}
+      aria-label={flipped ? 'Answer shown. Tap to see the question' : 'Tap to see the answer'} aria-keyshortcuts={onSwipe ? 'ArrowLeft ArrowRight' : undefined} lang={lang}>
       <span className="st-flash__inner">
         <span className="st-flash__face st-flash__front" aria-hidden={flipped}>
           <span className="label-s st-flash__side">Question</span>
           <span className="st-content body-l st-flash__content">{front}</span>
-          <span className="body-s st-flash__hint">Tap to see the answer</span>
+          <span className="body-s st-flash__hint">Tap to turn over</span>
         </span>
         <span className="st-flash__face st-flash__back" aria-hidden={!flipped}>
           <span className="label-s st-flash__side">Answer</span>
           <span className="st-content body-l st-flash__content">{back}</span>
+          {onSwipe ? <span className="body-s st-flash__hint">Swipe right if you knew it, left if not</span> : null}
         </span>
       </span>
+      {onSwipe ? (
+        <>
+          <span className="label st-flash__verdict is-knew" aria-hidden="true" style={{ opacity: Math.max(0, p) }}><Icon name="check" size={18} />Knew it</span>
+          <span className="label st-flash__verdict is-learning" aria-hidden="true" style={{ opacity: Math.max(0, -p) }}>Still learning</span>
+        </>
+      ) : null}
     </button>
   );
 }
 
 /** The end of a deck: the two piles, a way to view each, and practice for the cards still being learnt. */
-function Summary({ learning = 0, knew = 0, onView, onPractise, next, className }) {
+function Summary({ learning = 0, knew = 0, onView, onPractise, next, fill, className }) {
   const total = learning + knew;
   return (
-    <section className={cx('st-flashsum', className)} aria-labelledby="st-flashsum-h">
-      <h2 id="st-flashsum-h" className="title-l st-flashsum__title">Deck finished</h2>
-      <p className="body st-flashsum__lead">You went through all {total} cards.</p>
-      <dl className="st-flashsum__piles">
-        <div className="st-flashsum__pile">
-          <dt className="body-s">Still learning</dt>
-          <dd><span className="headline">{learning}</span> <span className="body st-flashsum__unit">{learning === 1 ? 'card' : 'cards'}</span></dd>
-          {onView && learning ? <Button variant="text" size="md" iconEnd="arrow-right" onClick={() => onView('learning')}>View</Button> : null}
-        </div>
-        <div className="st-flashsum__pile">
-          <dt className="body-s st-flashsum__ok"><Icon name="check-circle" size={16} />Knew it</dt>
-          <dd><span className="headline">{knew}</span> <span className="body st-flashsum__unit">{knew === 1 ? 'card' : 'cards'}</span></dd>
-          {onView && knew ? <Button variant="text" size="md" iconEnd="arrow-right" onClick={() => onView('knew')}>View</Button> : null}
-        </div>
-      </dl>
+    <section className={cx('st-flashsum', fill && 'is-fill', className)} aria-labelledby="st-flashsum-h">
+      <div className="st-flashsum__top">
+        <h2 id="st-flashsum-h" className="title-l st-flashsum__title">Deck finished</h2>
+        <p className="body st-flashsum__lead">You went through all {total} cards.</p>
+        <dl className="st-flashsum__piles">
+          <div className="st-flashsum__pile">
+            <dt className="body-s">Still learning</dt>
+            <dd><span className="headline">{learning}</span> <span className="body st-flashsum__unit">{learning === 1 ? 'card' : 'cards'}</span></dd>
+            {onView && learning ? <Button variant="text" size="md" iconEnd="arrow-right" onClick={() => onView('learning')}>View</Button> : null}
+          </div>
+          <div className="st-flashsum__pile">
+            <dt className="body-s st-flashsum__ok"><Icon name="check-circle" size={16} />Knew it</dt>
+            <dd><span className="headline">{knew}</span> <span className="body st-flashsum__unit">{knew === 1 ? 'card' : 'cards'}</span></dd>
+            {onView && knew ? <Button variant="text" size="md" iconEnd="arrow-right" onClick={() => onView('knew')}>View</Button> : null}
+          </div>
+        </dl>
+      </div>
       <div className="st-flashsum__actions">
         {learning && onPractise ? <Button fullWidth onClick={onPractise}>Practise the {learning} again</Button> : null}
         {next ? <Button fullWidth variant={learning && onPractise ? 'secondary' : 'primary'} onClick={next.onClick}>{next.label}</Button> : null}
@@ -118,10 +180,11 @@ function Summary({ learning = 0, knew = 0, onView, onPractise, next, className }
 }
 
 /**
- * A deck of flashcards: one card at a time, turn it over, then sort it into "Still learning" or "Knew it".
- * At the end it shows the summary. Controlled from outside with `index`/`flipped`, or left to run itself.
+ * A deck of flashcards, built for one thumb. Swipe the card right for "Knew it" or left for "Still learning";
+ * the same two buttons sit at the bottom, with Undo between them. Tap the card to turn it over.
+ * `fill` makes the deck fill its container, so the buttons land in the thumb's reach at the bottom of the screen.
  */
-export function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, onAnswer, onFinish, onView, onPractise, next, lang, className }) {
+export function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, onAnswer, onFinish, onView, onPractise, next, fill, lang, className }) {
   const [ownIx, setIx] = React.useState(0);
   const [ownFl, setFl] = React.useState(false);
   const [ownRs, setRs] = React.useState([]);
@@ -135,26 +198,29 @@ export function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, on
     if (onAnswer) onAnswer(index, knew);
     if (index + 1 >= cards.length && onFinish) onFinish(r);
   };
+  const undo = () => { if (index > 0) { const r = results.slice(0, index - 1); setRs(r); setFl(false); setIx(index - 1); } };
   if (done) {
     const learning = results.filter((x) => x === 'learning').length;
-    return <Summary className={className} learning={learning} knew={results.length - learning} onView={onView}
+    return <Summary className={className} fill={fill} learning={learning} knew={results.length - learning} onView={onView}
       onPractise={onPractise ? () => onPractise(cards.filter((_, i) => results[i] === 'learning')) : undefined} next={next} />;
   }
   const card = cards[index];
+  const after = cards[index + 1];
   return (
-    <section className={cx('st-flashdeck', className)} aria-label="Flashcards">
+    <section className={cx('st-flashdeck', fill && 'is-fill', className)} aria-label="Flashcards">
       <div className="st-flashdeck__progress">
         <span className="label" aria-live="polite">Card {index + 1} of {cards.length}</span>
         <ProgressBar value={(index / cards.length) * 100} />
       </div>
-      <Card front={card.front} back={card.back} flipped={flipped} onFlip={() => setFl(!flipped)} lang={card.lang || lang} />
+      <div className="st-flashdeck__stack">
+        {after ? <span className="st-flash__face st-flashdeck__next" aria-hidden="true"><span className="label-s st-flash__side">Question</span></span> : null}
+        <Card key={index} front={card.front} back={card.back} flipped={flipped} onFlip={() => setFl(!flipped)}
+          onSwipe={(dir) => answer(dir === 'knew')} lang={card.lang || lang} />
+      </div>
       <div className="st-flashdeck__actions">
-        {flipped ? (
-          <>
-            <Button variant="tonal" fullWidth onClick={() => answer(false)}>Still learning</Button>
-            <Button variant="tonal" fullWidth icon="check" onClick={() => answer(true)}>Knew it</Button>
-          </>
-        ) : <Button variant="secondary" fullWidth onClick={() => setFl(true)}>Show answer</Button>}
+        <Button variant="tonal" icon="arrow-left" onClick={() => answer(false)}>Still learning</Button>
+        <IconButton icon="arrow-counter-clockwise" label="Undo the last card" size="lg" disabled={index === 0} onClick={undo} className="st-flashdeck__undo" />
+        <Button variant="tonal" iconEnd="arrow-right" onClick={() => answer(true)}>Knew it</Button>
       </div>
     </section>
   );

@@ -1,21 +1,26 @@
-**Flashcards** is a deck for revision: one card at a time. The student turns it over, then sorts it into Still learning or Knew it. The summary follows the last card.
+**Flashcards** is a deck for revision, used with one thumb: one card at a time, swiped right for Knew it or left for Still learning. The summary follows the last card.
 
-**Provide** `cards` (`{ front, back }`). Optional: `onFinish(results)`, `onView(pile)`, `lang`.
+**Provide** `cards` (`{ front, back }`). Optional: `fill`, `onFinish(results)`, `onView(pile)`, `lang`.
 
 - `onPractise(cards)` receives the cards still being learnt.
 - `next` (`{ label, onClick }`) is the step after the deck, usually "Take the quiz".
 - To control the deck from outside, pass `index`, `flipped` and `results`.
 
 
-- The whole card is the button that turns it over. **Show answer** below does the same, for students who don't think to tap the card.
-- The question side is `surface-secondary`; the answer side is `surface-accent`, labelled "Answer".
-- The card turns over in `duration-medium`. With reduced motion it crossfades instead.
-- **Still learning** and **Knew it** are both `tonal` and the same size, so neither answer is nudged. They appear only after the answer is shown.
+- **Built for one thumb.** Swipe the card right for **Knew it**, left for **Still learning**. Swiping works with either hand, before or after turning the card over.
+- As the card moves, it tilts and shows "Knew it" or "Still learning" in words. Released past about a third of its width, it flies off; short of that, it springs back.
+- **The same two answers are buttons at the bottom**, mirroring the swipe directions, with **Undo** between them. Swiping is never the only way.
+- Tap the card to turn it over. The question side is `surface-secondary`; the answer side is `surface-accent`, labelled "Answer".
+- Arrow keys sort the focused card: → Knew it, ← Still learning.
+- The next card shows behind the current one, so it's clear there are more.
+- The card turns over in `duration-medium` and flies off in `duration-short`. With reduced motion it crossfades and sorts without moving.
+- A light haptic tap confirms each sort.
 - "Card 6 of 14" and a `ProgressBar` sit above the card.
+- **Use `fill`** so the deck fills the screen below the top bar and the buttons land at the bottom, in the thumb's reach.
 - Write cards in `.st-content`, so maths and Indian scripts render as in lessons.
 
 ### `Flashcards.Summary`
 
-- "Deck finished", the two piles with counts, and View for each.
+- "Deck finished", the two piles with counts, and View for each. With `fill`, the actions sit at the bottom of the screen.
 - **Practise the 5 again** is the primary action and repeats only the cards still being learnt. With none left, `next` becomes the primary action.
 - No celebration screen, confetti or "Yay". The counts say how it went.

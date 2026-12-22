@@ -1075,6 +1075,9 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-result__details > div { display: flex; justify-content: space-between; gap: var(--space-4); }
 .st-result__details dt { color: var(--ink-secondary); } .st-result__details dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
 .st-result__actions { width: 100%; display: grid; gap: var(--space-2); margin-top: var(--space-6); }
+.st-result.is-fill { display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 0; padding-top: 0; box-sizing: border-box; }
+.st-result.is-fill > :first-child { margin-top: auto; }
+.st-result.is-fill .st-result__actions { margin-top: auto; padding-top: var(--space-8); }
 .st-coupon__save { color: var(--success); font-variant-numeric: tabular-nums; }
 
 /* ============ Live ============
@@ -1190,6 +1193,13 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-system__actions { display: grid; gap: var(--space-2); justify-items: center; margin-top: var(--space-4); }
 .st-system__actions .st-btn { min-width: 200px; }
 .st-system__code { margin: var(--space-4) 0 0; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+/* fill: the message sits in the middle, the actions at the bottom of the screen, within the thumb's reach. */
+.st-system.is-fill { display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 0; max-width: none; box-sizing: border-box; }
+.st-system.is-fill > :first-child { margin-top: auto; }
+.st-system.is-fill .st-system__body { max-width: 320px; }
+.st-system.is-fill .st-system__code { order: 1; }
+.st-system.is-fill .st-system__actions { order: 2; margin-top: auto; padding-top: var(--space-8); align-self: stretch; justify-items: stretch; }
+.st-system.is-fill .st-system__actions .st-btn { width: 100%; min-width: 0; }
 
 /* ============ Notifications, profile, settings ============ */
 .st-notif { align-items: flex-start; padding: var(--space-3) 0; gap: var(--space-3); }
@@ -1560,7 +1570,7 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-streak__day.is-today:not(.is-done) .st-streak__dot { box-shadow: inset 0 0 0 2px var(--accent); }
 
 /* ── Onboarding — three slides at most; Skip is always there ── */
-.st-onb { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--surface); color: var(--ink); }
+.st-onb { display: flex; flex-direction: column; height: 100%; min-height: 0; padding-top: var(--space-6); box-sizing: border-box; background: var(--surface); color: var(--ink); }
 .st-onb__top { flex: none; display: flex; justify-content: flex-end; min-height: 56px; align-items: center; padding: 0 var(--space-2); }
 .st-onb__track { flex: 1; min-height: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .st-onb__track::-webkit-scrollbar { display: none; }
@@ -1572,6 +1582,8 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-onb__body { margin: 0; color: var(--ink-secondary); max-width: 34ch; }
 .st-onb__foot { flex: none; display: grid; gap: var(--space-5); padding: var(--space-6) var(--margin-screen) var(--space-6); }
 .st-onb__dots { justify-content: flex-start; }
+.st-onb__buttons { display: flex; align-items: center; gap: var(--space-3); }
+.st-onb__buttons .st-btn--text { flex: none; }
 
 /* ── Certificate — a fixed A4-landscape document (842 × 595); paper stays light in dark mode ── */
 .st-cert { position: relative; width: 842px; height: 595px; flex: none; transform-origin: 0 0; overflow: hidden; border-radius: var(--radius-xs); }
@@ -1643,21 +1655,36 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-topic__done { color: var(--success); }
 
 .st-flashdeck { display: grid; gap: var(--space-5); }
+.st-flashdeck.is-fill { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .st-flashdeck__progress { display: grid; gap: var(--space-2); }
 .st-flashdeck__progress .label { color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
-.st-flashdeck__actions { display: flex; gap: var(--space-3); }
-.st-flash { display: block; width: 100%; min-height: 320px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+.st-flashdeck__stack { position: relative; display: grid; min-height: 320px; }
+.st-flashdeck.is-fill .st-flashdeck__stack { flex: 1; }
+.st-flashdeck__next { grid-area: 1 / 1; transform: translateY(var(--space-2)) scale(0.96); transform-origin: bottom center; opacity: 0.7; pointer-events: none; }
+/* Both answers sit at the bottom, in reach of either thumb, mirroring the swipe directions; Undo between them. */
+.st-flashdeck__actions { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+.st-flashdeck__actions .st-btn { width: 100%; min-width: 0; }
+.st-flashdeck__actions .st-btn__face { padding: 0 var(--space-3); }
+.st-flash { grid-area: 1 / 1; position: relative; display: block; width: 100%; min-height: 320px; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
   perspective: 1200px; -webkit-tap-highlight-color: transparent; border-radius: var(--radius-lg); }
+.st-flash.is-swipeable { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.st-flash.is-back { transition: transform var(--duration-short) var(--ease-standard); }
+.st-flash.is-out { transition: transform var(--duration-short) var(--ease-exit); }
+.st-flash.is-drag { cursor: grabbing; }
 .st-flash:focus-visible { outline: var(--stroke-focus) solid var(--focus-ring); outline-offset: var(--focus-offset); }
-.st-flash__inner { position: relative; display: grid; min-height: inherit; transform-style: preserve-3d; transition: transform var(--duration-medium) var(--ease-standard); }
+.st-flash__inner { position: relative; display: grid; height: 100%; min-height: inherit; transform-style: preserve-3d; transition: transform var(--duration-medium) var(--ease-standard); }
 .st-flash.is-flipped .st-flash__inner { transform: rotateY(180deg); }
 .st-flash__face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6) var(--space-5); border-radius: var(--radius-lg);
-  background: var(--surface-secondary); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  background: var(--surface-secondary); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-sizing: border-box; }
 .st-flash__back { transform: rotateY(180deg); background: var(--surface-accent); }
 .st-flash__side { color: var(--ink-tertiary); }
 .st-flash__back .st-flash__side { color: var(--accent-ink); }
 .st-flash__content { flex: 1; color: var(--ink); }
 .st-flash__hint { color: var(--ink-tertiary); }
+.st-flash__verdict { position: absolute; top: var(--space-5); display: inline-flex; align-items: center; gap: var(--space-1); height: 32px; padding: 0 var(--space-3);
+  border-radius: var(--radius-full); pointer-events: none; }
+.st-flash__verdict.is-knew { right: var(--space-5); background: var(--success-subtle); color: var(--success); }
+.st-flash__verdict.is-learning { left: var(--space-5); background: var(--surface-tertiary); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .st-flash__inner { transition: none; transform: none !important; }
   .st-flash__back { transform: none; }
@@ -1677,6 +1704,9 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-flashsum__unit { color: var(--ink-secondary); }
 .st-flashsum__pile .st-btn--text { margin-left: calc(-1 * var(--space-3)); }
 .st-flashsum__actions { display: grid; gap: var(--space-3); margin-top: var(--space-6); }
+.st-flashsum__top { display: grid; gap: var(--space-2); }
+.st-flashsum.is-fill { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.st-flashsum.is-fill .st-flashsum__actions { margin-top: auto; padding-top: var(--space-6); }
 
 .st-qlist { min-width: 0; }
 .st-qlist__filters { margin-bottom: var(--space-2); }

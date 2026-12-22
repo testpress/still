@@ -52,6 +52,7 @@ function Lessons() {
 const TABS = [{ value: 'overview', label: 'Overview' }, { value: 'lessons', label: 'Lessons', count: 48 }, { value: 'tests', label: 'Tests', count: 12 }, { value: 'notes', label: 'Notes' }, { value: 'doubts', label: 'Doubts', count: 3 }];
 function Phone() {
   const [tab, setTab] = React.useState('lessons');
+  const swipe = (d) => { const v = TABS.map((t) => t.value); const i = v.indexOf(tab) + (d === 'next' ? 1 : -1); if (v[i]) setTab(v[i]); };
   return (
     <div className="tpl-phone">
       <div className="tpl-scroll">
@@ -63,9 +64,9 @@ function Phone() {
           <div style={{ height: 8 }} />
           <Tabs id="cd" label="Course" value={tab} onChange={setTab} items={TABS} sticky />
           <div style={{ paddingTop: 8 }}>
-            <TabPanel tabsId="cd" value="lessons" current={tab}><Lessons /></TabPanel>
-            <TabPanel tabsId="cd" value="tests" current={tab}><div style={{ paddingTop: 12 }}><ExamCard status="open" kind="Chapter test" title="Kinematics chapter test" questions={20} minutes={30} marks={80} closesIn="2 days" /></div></TabPanel>
-            <TabPanel tabsId="cd" value="overview" current={tab}><p className="body-l" style={{ margin: '16px 0' }}>Everything in Class 11 and 12 Physics for JEE Main, taught concept-first with a test after every chapter.</p></TabPanel>
+            <TabPanel tabsId="cd" value="lessons" current={tab} onSwipe={swipe}><Lessons /></TabPanel>
+            <TabPanel tabsId="cd" value="tests" current={tab} onSwipe={swipe}><div style={{ paddingTop: 12 }}><ExamCard status="open" kind="Chapter test" title="Kinematics chapter test" questions={20} minutes={30} marks={80} closesIn="2 days" /></div></TabPanel>
+            <TabPanel tabsId="cd" value="overview" current={tab} onSwipe={swipe}><p className="body-l" style={{ margin: '16px 0' }}>Everything in Class 11 and 12 Physics for JEE Main, taught concept-first with a test after every chapter.</p></TabPanel>
           </div>
           <div style={{ height: 96 }} />
         </div>

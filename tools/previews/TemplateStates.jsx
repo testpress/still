@@ -29,9 +29,7 @@ function Full({ kind, code, back = true }) {
   return (
     <div className="tpl-phone">
       {back ? <TopBar title="" onBack={() => {}} /> : <div style={{ height: 56 }} />}
-      <div className="tpl-scroll" style={{ display: 'grid', alignContent: 'center', paddingBottom: 80 }}>
-        <div className="tpl-pad" style={{ paddingTop: 0 }}><SystemState kind={kind} code={code} /></div>
-      </div>
+      <div className="tpl-fill"><SystemState kind={kind} code={code} fill /></div>
     </div>
   );
 }

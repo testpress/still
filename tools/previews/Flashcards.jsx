@@ -8,11 +8,11 @@ function Demo() {
   return (
     <div className="sp">
       <div className="sp-col" style={{ width: 360 }}>
-        <p className="pv-cap">Question side — tap the card or Show answer</p>
+        <p className="pv-cap">Question side — tap to turn over; drag or swipe to sort</p>
         <Flashcards cards={CARDS} />
       </div>
       <div className="sp-col" style={{ width: 360 }}>
-        <p className="pv-cap">Answer side — sort into Still learning or Knew it</p>
+        <p className="pv-cap">Answer side — right for Knew it, left for Still learning</p>
         <Flashcards cards={CARDS} index={1} flipped />
       </div>
       <div className="sp-col" style={{ width: 360 }}>

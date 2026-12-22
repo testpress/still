@@ -168,12 +168,28 @@ export function Tabs({ items = [], value, onChange, label, id, sticky, className
 }
 
 /** The content for one tab. Pass the same `tabsId` you gave Tabs (`id`). Hidden panels stay mounted only if `keepMounted`. */
-export function TabPanel({ tabsId, value, current, keepMounted, children, className }) {
+const NO_SWIPE = '[data-no-swipe], input, textarea, select, .st-chiprow, .st-cardrow, .st-banners, .st-tabs, .st-player, .st-flash, .st-compare';
+
+/**
+ * One tab's content. With `onSwipe`, a horizontal thumb swipe on the content moves to the next ('next') or previous ('prev') tab,
+ * so the tab bar at the top doesn't have to be reached. Rows that scroll sideways keep their own swipe.
+ */
+export function TabPanel({ tabsId, value, current, keepMounted, onSwipe, children, className }) {
+  const g = React.useRef(null);
   const on = value === current;
   if (!on && !keepMounted) return null;
+  const down = (e) => {
+    if (!onSwipe || e.pointerType !== 'touch' || (e.target.closest && e.target.closest(NO_SWIPE))) return;
+    g.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  };
+  const up = (e) => {
+    const st = g.current; g.current = null; if (!st || st.id !== e.pointerId) return;
+    const mx = e.clientX - st.x, my = e.clientY - st.y;
+    if (Math.abs(mx) >= 56 && Math.abs(mx) > Math.abs(my) * 1.5) onSwipe(mx < 0 ? 'next' : 'prev');
+  };
   return (
     <div role="tabpanel" id={`${tabsId}-panel-${value}`} aria-labelledby={`${tabsId}-tab-${value}`} hidden={!on} tabIndex={0}
-      className={cx('st-tabpanel', className)}>{children}</div>
+      className={cx('st-tabpanel', onSwipe && 'is-swipeable', className)} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { g.current = null; }}>{children}</div>
   );
 }
 

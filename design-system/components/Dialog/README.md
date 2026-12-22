@@ -10,3 +10,4 @@
 - Escape and a tap on the scrim call `onClose`, the same as the dismissive button. Use `persistent` only when there is no safe way to dismiss.
 - It closes with a quick fade (`duration-exit`).
 - Use it only for decisions with consequences. Put information in a `Snackbar` or inline.
+- **On phones, choices between options go in a `BottomSheet`**, which is in the thumb's reach. Keep `Dialog` for short yes-or-no confirmations.

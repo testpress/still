@@ -657,9 +657,22 @@
       );
     }), ind ? /* @__PURE__ */ React.createElement("span", { className: "st-tabs__ind", "aria-hidden": "true", style: { transform: `translateX(${ind.left}px)`, width: ind.width } }) : null));
   }
-  function TabPanel({ tabsId, value, current, keepMounted, children, className }) {
+  var NO_SWIPE = "[data-no-swipe], input, textarea, select, .st-chiprow, .st-cardrow, .st-banners, .st-tabs, .st-player, .st-flash, .st-compare";
+  function TabPanel({ tabsId, value, current, keepMounted, onSwipe, children, className }) {
+    const g = React.useRef(null);
     const on = value === current;
     if (!on && !keepMounted) return null;
+    const down = (e) => {
+      if (!onSwipe || e.pointerType !== "touch" || e.target.closest && e.target.closest(NO_SWIPE)) return;
+      g.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    };
+    const up = (e) => {
+      const st = g.current;
+      g.current = null;
+      if (!st || st.id !== e.pointerId) return;
+      const mx = e.clientX - st.x, my = e.clientY - st.y;
+      if (Math.abs(mx) >= 56 && Math.abs(mx) > Math.abs(my) * 1.5) onSwipe(mx < 0 ? "next" : "prev");
+    };
     return /* @__PURE__ */ React.createElement(
       "div",
       {
@@ -668,7 +681,12 @@
         "aria-labelledby": `${tabsId}-tab-${value}`,
         hidden: !on,
         tabIndex: 0,
-        className: cx("st-tabpanel", className)
+        className: cx("st-tabpanel", onSwipe && "is-swipeable", className),
+        onPointerDown: down,
+        onPointerUp: up,
+        onPointerCancel: () => {
+          g.current = null;
+        }
       },
       children
     );
@@ -2420,7 +2438,7 @@
       setI(n2);
     };
     const last = i >= list.length - 1;
-    return /* @__PURE__ */ React.createElement("div", { className: cx("st-onb", className), "aria-roledescription": "carousel", "aria-label": "Welcome" }, /* @__PURE__ */ React.createElement("div", { className: "st-onb__top" }, !last && onSkip ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", onClick: onSkip }, "Skip") : null), /* @__PURE__ */ React.createElement("div", { ref: track, className: "st-onb__track", onScroll }, list.map((s, n2) => /* @__PURE__ */ React.createElement("section", { key: n2, className: "st-onb__slide", "aria-roledescription": "slide", "aria-label": `${n2 + 1} of ${list.length}`, "aria-hidden": n2 !== i }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern: s.pattern || "study", tone: "soft", fade: "center", className: "st-onb__art" }, s.icon ? /* @__PURE__ */ React.createElement("span", { className: "st-onb__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: s.icon, size: 40 })) : null), /* @__PURE__ */ React.createElement("div", { className: "st-onb__text" }, /* @__PURE__ */ React.createElement("h2", { className: "headline st-onb__title" }, s.title), s.body ? /* @__PURE__ */ React.createElement("p", { className: "body-l st-onb__body" }, s.body) : null)))), /* @__PURE__ */ React.createElement("div", { className: "st-onb__foot" }, /* @__PURE__ */ React.createElement("div", { className: "st-banners__dots st-onb__dots" }, list.map((_, n2) => /* @__PURE__ */ React.createElement("button", { key: n2, type: "button", className: cx("st-banners__dot", n2 === i && "is-on"), "aria-label": `Show ${n2 + 1} of ${list.length}`, "aria-current": n2 === i ? "true" : void 0, onClick: () => go(n2) }))), /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: () => last ? onDone && onDone() : go(i + 1) }, last ? "Get started" : "Next")));
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-onb", className), "aria-roledescription": "carousel", "aria-label": "Welcome" }, /* @__PURE__ */ React.createElement("div", { ref: track, className: "st-onb__track", onScroll }, list.map((s, n2) => /* @__PURE__ */ React.createElement("section", { key: n2, className: "st-onb__slide", "aria-roledescription": "slide", "aria-label": `${n2 + 1} of ${list.length}`, "aria-hidden": n2 !== i }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern: s.pattern || "study", tone: "soft", fade: "center", className: "st-onb__art" }, s.icon ? /* @__PURE__ */ React.createElement("span", { className: "st-onb__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: s.icon, size: 40 })) : null), /* @__PURE__ */ React.createElement("div", { className: "st-onb__text" }, /* @__PURE__ */ React.createElement("h2", { className: "headline st-onb__title" }, s.title), s.body ? /* @__PURE__ */ React.createElement("p", { className: "body-l st-onb__body" }, s.body) : null)))), /* @__PURE__ */ React.createElement("div", { className: "st-onb__foot" }, /* @__PURE__ */ React.createElement("div", { className: "st-banners__dots st-onb__dots" }, list.map((_, n2) => /* @__PURE__ */ React.createElement("button", { key: n2, type: "button", className: cx("st-banners__dot", n2 === i && "is-on"), "aria-label": `Show ${n2 + 1} of ${list.length}`, "aria-current": n2 === i ? "true" : void 0, onClick: () => go(n2) }))), /* @__PURE__ */ React.createElement("div", { className: "st-onb__buttons" }, !last && onSkip ? /* @__PURE__ */ React.createElement(Button, { variant: "text", onClick: onSkip }, "Skip") : null, /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: () => last ? onDone && onDone() : go(i + 1) }, last ? "Get started" : "Next"))));
   }
   function Certificate({ institute, logo, accent, title = "Certificate of completion", name, course, detail, date, signer, signerRole, signature, id, verifyUrl, pattern = "study", className, style }) {
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-cert", className), style, role: "img", "aria-label": `${title}: ${name}, ${course}, ${date}` }, /* @__PURE__ */ React.createElement("div", { className: "st-cert__paper", "data-theme": "light", style: accent ? Object.fromEntries(Object.entries(derive(accent).light).map(([k, v]) => ["--" + k, v])) : void 0 }, /* @__PURE__ */ React.createElement(PatternSurface, { pattern, tone: "bold", className: "st-cert__band", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "st-cert__body" }, /* @__PURE__ */ React.createElement("div", { className: "st-cert__head" }, logo ? /* @__PURE__ */ React.createElement("img", { src: logo, alt: "", className: "st-cert__logo" }) : null, /* @__PURE__ */ React.createElement("span", { className: "st-cert__inst" }, institute)), /* @__PURE__ */ React.createElement("p", { className: "st-cert__kicker" }, title), /* @__PURE__ */ React.createElement("p", { className: "st-cert__lead" }, "This is to certify that"), /* @__PURE__ */ React.createElement("p", { className: "st-cert__name" }, name), /* @__PURE__ */ React.createElement("p", { className: "st-cert__lead" }, "has completed"), /* @__PURE__ */ React.createElement("p", { className: "st-cert__course" }, course), detail ? /* @__PURE__ */ React.createElement("p", { className: "st-cert__detail" }, detail) : null, /* @__PURE__ */ React.createElement("div", { className: "st-cert__foot" }, /* @__PURE__ */ React.createElement("div", { className: "st-cert__sign" }, signature ? /* @__PURE__ */ React.createElement("img", { src: signature, alt: "" }) : /* @__PURE__ */ React.createElement("span", { className: "st-cert__sigline" }), /* @__PURE__ */ React.createElement("span", { className: "st-cert__signer" }, signer), signerRole ? /* @__PURE__ */ React.createElement("span", { className: "st-cert__role" }, signerRole) : null), /* @__PURE__ */ React.createElement("div", { className: "st-cert__meta" }, /* @__PURE__ */ React.createElement("span", null, "Issued ", date), id ? /* @__PURE__ */ React.createElement("span", null, "Certificate ID ", id) : null, verifyUrl ? /* @__PURE__ */ React.createElement("span", null, "Verify at ", verifyUrl) : null)))));
@@ -3051,11 +3069,11 @@
     signedout: { icon: "lock-simple", title: "Please sign in again", body: "You were signed out for your security \u2014 this happens when you sign in on a new phone.", primary: "Sign in" },
     notfound: { icon: "magnifying-glass", title: "This isn't available any more", body: "The teacher may have moved or removed it.", primary: "Go to home" }
   };
-  function SystemState({ kind = "error", title, body, primary, onPrimary, secondary, onSecondary, code, className }) {
+  function SystemState({ kind = "error", title, body, primary, onPrimary, secondary, onSecondary, code, fill, className }) {
     const k = KIND2[kind] || KIND2.error;
     const p = primary !== void 0 ? primary : k.primary;
     const s = secondary !== void 0 ? secondary : k.secondary;
-    return /* @__PURE__ */ React.createElement("div", { className: cx("st-system", `is-${kind}`, className), role: kind === "error" ? "alert" : "status" }, /* @__PURE__ */ React.createElement("span", { className: "st-system__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: k.icon, size: 28 })), /* @__PURE__ */ React.createElement("h2", { className: "title-m st-system__title" }, title || k.title), /* @__PURE__ */ React.createElement("p", { className: "body-l st-system__body" }, body || k.body), p || s ? /* @__PURE__ */ React.createElement("div", { className: "st-system__actions" }, p ? /* @__PURE__ */ React.createElement(Button, { variant: kind === "update" || kind === "signedout" ? "primary" : "tonal", onClick: onPrimary }, p) : null, s ? /* @__PURE__ */ React.createElement(Button, { variant: "text", onClick: onSecondary }, s) : null) : null, code ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-system__code" }, "Error code ", code) : null);
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-system", `is-${kind}`, fill && "is-fill", className), role: kind === "error" ? "alert" : "status" }, /* @__PURE__ */ React.createElement("span", { className: "st-system__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: k.icon, size: 28 })), /* @__PURE__ */ React.createElement("h2", { className: "title-m st-system__title" }, title || k.title), /* @__PURE__ */ React.createElement("p", { className: "body-l st-system__body" }, body || k.body), p || s ? /* @__PURE__ */ React.createElement("div", { className: "st-system__actions" }, p ? /* @__PURE__ */ React.createElement(Button, { variant: kind === "update" || kind === "signedout" ? "primary" : "tonal", onClick: onPrimary }, p) : null, s ? /* @__PURE__ */ React.createElement(Button, { variant: "text", onClick: onSecondary }, s) : null) : null, code ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-system__code" }, "Error code ", code) : null);
   }
 
   // ../design-system/components/src/commerce.jsx
@@ -3105,9 +3123,9 @@
   function OrderSummary({ lines = [], total, totalLabel = "Total", note, className }) {
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-order", className) }, /* @__PURE__ */ React.createElement("dl", { className: "st-order__lines" }, lines.map((l, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: cx("st-order__line", l.tone === "saving" && "is-saving") }, /* @__PURE__ */ React.createElement("dt", { className: "body" }, l.label), /* @__PURE__ */ React.createElement("dd", { className: "body" }, l.tone === "saving" ? "\u2212" : "", inr(Math.abs(l.amount))))), /* @__PURE__ */ React.createElement("div", { className: "st-order__line is-total" }, /* @__PURE__ */ React.createElement("dt", { className: "label-l" }, totalLabel), /* @__PURE__ */ React.createElement("dd", { className: "title-s" }, inr(total)))), note ? /* @__PURE__ */ React.createElement("p", { className: "body-s st-order__note" }, note) : null);
   }
-  function ResultPanel({ tone = "success", title, children, details, primary, onPrimary, secondary, onSecondary, className }) {
+  function ResultPanel({ tone = "success", title, children, details, primary, onPrimary, secondary, onSecondary, fill, className }) {
     const icon = tone === "success" ? "check-circle" : tone === "pending" ? "clock" : "warning-circle";
-    return /* @__PURE__ */ React.createElement("div", { className: cx("st-result", `st-result--${tone}`, className), role: "status" }, /* @__PURE__ */ React.createElement("span", { className: "st-result__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: icon, size: 32 })), /* @__PURE__ */ React.createElement("h2", { className: "title-m st-result__title" }, title), children ? /* @__PURE__ */ React.createElement("div", { className: "body-l st-result__body" }, children) : null, details && details.length ? /* @__PURE__ */ React.createElement("dl", { className: "st-result__details" }, details.map(([k, v]) => /* @__PURE__ */ React.createElement("div", { key: k }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, k), /* @__PURE__ */ React.createElement("dd", { className: "body" }, v)))) : null, primary || secondary ? /* @__PURE__ */ React.createElement("div", { className: "st-result__actions" }, primary ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPrimary }, primary) : null, secondary ? /* @__PURE__ */ React.createElement(Button, { variant: "text", fullWidth: true, onClick: onSecondary }, secondary) : null) : null);
+    return /* @__PURE__ */ React.createElement("div", { className: cx("st-result", `st-result--${tone}`, fill && "is-fill", className), role: "status" }, /* @__PURE__ */ React.createElement("span", { className: "st-result__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: icon, size: 32 })), /* @__PURE__ */ React.createElement("h2", { className: "title-m st-result__title" }, title), children ? /* @__PURE__ */ React.createElement("div", { className: "body-l st-result__body" }, children) : null, details && details.length ? /* @__PURE__ */ React.createElement("dl", { className: "st-result__details" }, details.map(([k, v]) => /* @__PURE__ */ React.createElement("div", { key: k }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, k), /* @__PURE__ */ React.createElement("dd", { className: "body" }, v)))) : null, primary || secondary ? /* @__PURE__ */ React.createElement("div", { className: "st-result__actions" }, primary ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPrimary }, primary) : null, secondary ? /* @__PURE__ */ React.createElement(Button, { variant: "text", fullWidth: true, onClick: onSecondary }, secondary) : null) : null);
   }
 
   // ../design-system/components/src/practice.jsx
@@ -3127,24 +3145,117 @@
     };
     return /* @__PURE__ */ React.createElement("section", { className: cx("st-topic", open && "is-open", divider && "st-topic--divider", className) }, /* @__PURE__ */ React.createElement("h3", { className: "st-topic__h" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-topic__head", "aria-expanded": open, "aria-controls": id, onClick: toggle }, index != null ? /* @__PURE__ */ React.createElement("span", { className: "item st-topic__n" }, index) : null, /* @__PURE__ */ React.createElement("span", { className: "st-topic__text" }, /* @__PURE__ */ React.createElement("span", { className: "item st-topic__title" }, title), /* @__PURE__ */ React.createElement("span", { className: "st-topic__meta" }, /* @__PURE__ */ React.createElement(MasteryLevel, { level, max, labels }), tag || null)), /* @__PURE__ */ React.createElement(Icon, { name: "caret-down", size: 20, className: "st-topic__caret" }))), /* @__PURE__ */ React.createElement("div", { id, className: "st-topic__body", hidden: !open }, steps.map((s, i) => /* @__PURE__ */ React.createElement("div", { key: i, className: cx("st-row st-topic__step", s.onClick && !s.disabled && "st-row--action", s.disabled && "is-disabled") }, /* @__PURE__ */ React.createElement("span", { className: "st-row__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: s.icon || "cards", size: 22 })), s.onClick ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-row__hit", onClick: s.onClick, disabled: s.disabled }, /* @__PURE__ */ React.createElement("span", { className: "st-row__text" }, /* @__PURE__ */ React.createElement("span", { className: "st-row__title item" }, s.title), s.subtitle ? /* @__PURE__ */ React.createElement("span", { className: "st-row__subtitle body" }, s.subtitle) : null)) : /* @__PURE__ */ React.createElement("span", { className: "st-row__text" }, /* @__PURE__ */ React.createElement("span", { className: "st-row__title item" }, s.title), s.subtitle ? /* @__PURE__ */ React.createElement("span", { className: "st-row__subtitle body" }, s.subtitle) : null), s.done ? /* @__PURE__ */ React.createElement("span", { className: "st-row__trailing st-topic__done" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 20 }), /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, "Done")) : s.onClick ? /* @__PURE__ */ React.createElement(Icon, { name: "caret-right", size: 18, className: "st-row__chevron" }) : null))));
   }
-  function Card2({ front, back, flipped, onFlip, lang, className }) {
+  var reduceMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var buzz = (ms) => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.vibrate) navigator.vibrate(ms);
+    } catch (e) {
+    }
+  };
+  function Card2({ front, back, flipped, onFlip, onSwipe, lang, className }) {
+    const ref = React.useRef(null);
+    const g = React.useRef(null);
+    const [dx, setDx] = React.useState(0);
+    const [phase, setPhase] = React.useState("rest");
+    const limit = () => Math.min(110, (ref.current ? ref.current.offsetWidth : 320) * 0.3);
+    const fling = (dir) => {
+      if (!onSwipe) return;
+      buzz(10);
+      if (reduceMotion()) {
+        onSwipe(dir);
+        return;
+      }
+      setPhase("out");
+      setDx((dir === "knew" ? 1 : -1) * (ref.current ? ref.current.offsetWidth * 1.4 : 500));
+      setTimeout(() => onSwipe(dir), 180);
+    };
+    const down = (e) => {
+      if (!onSwipe || e.pointerType === "mouse" && e.button !== 0) return;
+      g.current = { x: e.clientX, y: e.clientY, id: e.pointerId, axis: null, moved: false };
+    };
+    const move = (e) => {
+      const s = g.current;
+      if (!s || s.id !== e.pointerId) return;
+      const mx = e.clientX - s.x, my = e.clientY - s.y;
+      if (!s.axis) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        s.axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+        if (s.axis === "x") {
+          try {
+            ref.current.setPointerCapture(e.pointerId);
+          } catch (err) {
+          }
+        }
+      }
+      if (s.axis !== "x") return;
+      s.moved = true;
+      setPhase("drag");
+      setDx(mx);
+    };
+    const up = (e) => {
+      const s = g.current;
+      g.current = null;
+      if (!s || !s.moved) return;
+      ref.current.dataset.dragged = "1";
+      if (Math.abs(dx) >= limit()) fling(dx > 0 ? "knew" : "learning");
+      else {
+        setPhase("back");
+        setDx(0);
+      }
+    };
+    const click = (e) => {
+      if (ref.current && ref.current.dataset.dragged) {
+        delete ref.current.dataset.dragged;
+        return;
+      }
+      if (onFlip) onFlip();
+    };
+    const key = (e) => {
+      if (!onSwipe) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        fling("knew");
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        fling("learning");
+      }
+    };
+    const p = Math.max(-1, Math.min(1, dx / limit()));
+    const still = reduceMotion();
     return /* @__PURE__ */ React.createElement(
       "button",
       {
+        ref,
         type: "button",
-        className: cx("st-flash", flipped && "is-flipped", className),
-        onClick: onFlip,
-        "aria-label": flipped ? "Answer shown. Show question" : "Show answer",
+        className: cx("st-flash", flipped && "is-flipped", `is-${phase}`, onSwipe && "is-swipeable", className),
+        style: dx ? { transform: `translateX(${dx}px) rotate(${still ? 0 : dx / 24}deg)` } : void 0,
+        onClick: click,
+        onKeyDown: key,
+        onPointerDown: down,
+        onPointerMove: move,
+        onPointerUp: up,
+        onPointerCancel: () => {
+          g.current = null;
+          setPhase("back");
+          setDx(0);
+        },
+        onTransitionEnd: () => {
+          if (phase === "back") setPhase("rest");
+        },
+        "aria-label": flipped ? "Answer shown. Tap to see the question" : "Tap to see the answer",
+        "aria-keyshortcuts": onSwipe ? "ArrowLeft ArrowRight" : void 0,
         lang
       },
-      /* @__PURE__ */ React.createElement("span", { className: "st-flash__inner" }, /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flash__front", "aria-hidden": flipped }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Question"), /* @__PURE__ */ React.createElement("span", { className: "st-content body-l st-flash__content" }, front), /* @__PURE__ */ React.createElement("span", { className: "body-s st-flash__hint" }, "Tap to see the answer")), /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flash__back", "aria-hidden": !flipped }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Answer"), /* @__PURE__ */ React.createElement("span", { className: "st-content body-l st-flash__content" }, back)))
+      /* @__PURE__ */ React.createElement("span", { className: "st-flash__inner" }, /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flash__front", "aria-hidden": flipped }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Question"), /* @__PURE__ */ React.createElement("span", { className: "st-content body-l st-flash__content" }, front), /* @__PURE__ */ React.createElement("span", { className: "body-s st-flash__hint" }, "Tap to turn over")), /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flash__back", "aria-hidden": !flipped }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Answer"), /* @__PURE__ */ React.createElement("span", { className: "st-content body-l st-flash__content" }, back), onSwipe ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-flash__hint" }, "Swipe right if you knew it, left if not") : null)),
+      onSwipe ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "label st-flash__verdict is-knew", "aria-hidden": "true", style: { opacity: Math.max(0, p) } }, /* @__PURE__ */ React.createElement(Icon, { name: "check", size: 18 }), "Knew it"), /* @__PURE__ */ React.createElement("span", { className: "label st-flash__verdict is-learning", "aria-hidden": "true", style: { opacity: Math.max(0, -p) } }, "Still learning")) : null
     );
   }
-  function Summary({ learning = 0, knew = 0, onView, onPractise, next, className }) {
+  function Summary({ learning = 0, knew = 0, onView, onPractise, next, fill, className }) {
     const total = learning + knew;
-    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashsum", className), "aria-labelledby": "st-flashsum-h" }, /* @__PURE__ */ React.createElement("h2", { id: "st-flashsum-h", className: "title-l st-flashsum__title" }, "Deck finished"), /* @__PURE__ */ React.createElement("p", { className: "body st-flashsum__lead" }, "You went through all ", total, " cards."), /* @__PURE__ */ React.createElement("dl", { className: "st-flashsum__piles" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__pile" }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, "Still learning"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("span", { className: "headline" }, learning), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-flashsum__unit" }, learning === 1 ? "card" : "cards")), onView && learning ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", iconEnd: "arrow-right", onClick: () => onView("learning") }, "View") : null), /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__pile" }, /* @__PURE__ */ React.createElement("dt", { className: "body-s st-flashsum__ok" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 16 }), "Knew it"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("span", { className: "headline" }, knew), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-flashsum__unit" }, knew === 1 ? "card" : "cards")), onView && knew ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", iconEnd: "arrow-right", onClick: () => onView("knew") }, "View") : null)), /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__actions" }, learning && onPractise ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPractise }, "Practise the ", learning, " again") : null, next ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, variant: learning && onPractise ? "secondary" : "primary", onClick: next.onClick }, next.label) : null));
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashsum", fill && "is-fill", className), "aria-labelledby": "st-flashsum-h" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__top" }, /* @__PURE__ */ React.createElement("h2", { id: "st-flashsum-h", className: "title-l st-flashsum__title" }, "Deck finished"), /* @__PURE__ */ React.createElement("p", { className: "body st-flashsum__lead" }, "You went through all ", total, " cards."), /* @__PURE__ */ React.createElement("dl", { className: "st-flashsum__piles" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__pile" }, /* @__PURE__ */ React.createElement("dt", { className: "body-s" }, "Still learning"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("span", { className: "headline" }, learning), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-flashsum__unit" }, learning === 1 ? "card" : "cards")), onView && learning ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", iconEnd: "arrow-right", onClick: () => onView("learning") }, "View") : null), /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__pile" }, /* @__PURE__ */ React.createElement("dt", { className: "body-s st-flashsum__ok" }, /* @__PURE__ */ React.createElement(Icon, { name: "check-circle", size: 16 }), "Knew it"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement("span", { className: "headline" }, knew), " ", /* @__PURE__ */ React.createElement("span", { className: "body st-flashsum__unit" }, knew === 1 ? "card" : "cards")), onView && knew ? /* @__PURE__ */ React.createElement(Button, { variant: "text", size: "md", iconEnd: "arrow-right", onClick: () => onView("knew") }, "View") : null))), /* @__PURE__ */ React.createElement("div", { className: "st-flashsum__actions" }, learning && onPractise ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, onClick: onPractise }, "Practise the ", learning, " again") : null, next ? /* @__PURE__ */ React.createElement(Button, { fullWidth: true, variant: learning && onPractise ? "secondary" : "primary", onClick: next.onClick }, next.label) : null));
   }
-  function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, onAnswer, onFinish, onView, onPractise, next, lang, className }) {
+  function Flashcards({ cards = [], index: ix, flipped: fl, results: rs, onAnswer, onFinish, onView, onPractise, next, fill, lang, className }) {
     const [ownIx, setIx] = React.useState(0);
     const [ownFl, setFl] = React.useState(false);
     const [ownRs, setRs] = React.useState([]);
@@ -3161,12 +3272,21 @@
       if (onAnswer) onAnswer(index, knew);
       if (index + 1 >= cards.length && onFinish) onFinish(r);
     };
+    const undo = () => {
+      if (index > 0) {
+        const r = results.slice(0, index - 1);
+        setRs(r);
+        setFl(false);
+        setIx(index - 1);
+      }
+    };
     if (done) {
       const learning = results.filter((x) => x === "learning").length;
       return /* @__PURE__ */ React.createElement(
         Summary,
         {
           className,
+          fill,
           learning,
           knew: results.length - learning,
           onView,
@@ -3176,7 +3296,19 @@
       );
     }
     const card = cards[index];
-    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashdeck", className), "aria-label": "Flashcards" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__progress" }, /* @__PURE__ */ React.createElement("span", { className: "label", "aria-live": "polite" }, "Card ", index + 1, " of ", cards.length), /* @__PURE__ */ React.createElement(ProgressBar, { value: index / cards.length * 100 })), /* @__PURE__ */ React.createElement(Card2, { front: card.front, back: card.back, flipped, onFlip: () => setFl(!flipped), lang: card.lang || lang }), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__actions" }, flipped ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", fullWidth: true, onClick: () => answer(false) }, "Still learning"), /* @__PURE__ */ React.createElement(Button, { variant: "tonal", fullWidth: true, icon: "check", onClick: () => answer(true) }, "Knew it")) : /* @__PURE__ */ React.createElement(Button, { variant: "secondary", fullWidth: true, onClick: () => setFl(true) }, "Show answer")));
+    const after = cards[index + 1];
+    return /* @__PURE__ */ React.createElement("section", { className: cx("st-flashdeck", fill && "is-fill", className), "aria-label": "Flashcards" }, /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__progress" }, /* @__PURE__ */ React.createElement("span", { className: "label", "aria-live": "polite" }, "Card ", index + 1, " of ", cards.length), /* @__PURE__ */ React.createElement(ProgressBar, { value: index / cards.length * 100 })), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__stack" }, after ? /* @__PURE__ */ React.createElement("span", { className: "st-flash__face st-flashdeck__next", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "label-s st-flash__side" }, "Question")) : null, /* @__PURE__ */ React.createElement(
+      Card2,
+      {
+        key: index,
+        front: card.front,
+        back: card.back,
+        flipped,
+        onFlip: () => setFl(!flipped),
+        onSwipe: (dir) => answer(dir === "knew"),
+        lang: card.lang || lang
+      }
+    )), /* @__PURE__ */ React.createElement("div", { className: "st-flashdeck__actions" }, /* @__PURE__ */ React.createElement(Button, { variant: "tonal", icon: "arrow-left", onClick: () => answer(false) }, "Still learning"), /* @__PURE__ */ React.createElement(IconButton, { icon: "arrow-counter-clockwise", label: "Undo the last card", size: "lg", disabled: index === 0, onClick: undo, className: "st-flashdeck__undo" }), /* @__PURE__ */ React.createElement(Button, { variant: "tonal", iconEnd: "arrow-right", onClick: () => answer(true) }, "Knew it")));
   }
   Flashcards.Card = Card2;
   Flashcards.Summary = Summary;

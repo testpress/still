@@ -48,6 +48,7 @@ function Doubts() {
 }
 function Phone() {
   const [tab, setTab] = React.useState('next');
+  const swipe = (d) => { const v = ['next', 'notes', 'doubts']; const i = v.indexOf(tab) + (d === 'next' ? 1 : -1); if (v[i]) setTab(v[i]); };
   return (
     <div className="tpl-phone">
       <div className="tpl-statusbar" />
@@ -58,9 +59,9 @@ function Phone() {
           <div style={{ height: 4 }} />
           <Tabs id="lt" label="Lesson" value={tab} onChange={setTab} items={[{ value: 'next', label: 'Up next' }, { value: 'notes', label: 'Notes' }, { value: 'doubts', label: 'Doubts', count: 2 }]} />
           <div style={{ paddingTop: 8 }}>
-            <TabPanel tabsId="lt" value="next" current={tab}><UpNext /></TabPanel>
-            <TabPanel tabsId="lt" value="doubts" current={tab}><Doubts /></TabPanel>
-            <TabPanel tabsId="lt" value="notes" current={tab}><div className="st-content"><p className="body-l">Velocity is displacement per unit time; speed is distance per unit time. Speed is never negative.</p></div></TabPanel>
+            <TabPanel tabsId="lt" value="next" current={tab} onSwipe={swipe}><UpNext /></TabPanel>
+            <TabPanel tabsId="lt" value="doubts" current={tab} onSwipe={swipe}><Doubts /></TabPanel>
+            <TabPanel tabsId="lt" value="notes" current={tab} onSwipe={swipe}><div className="st-content"><p className="body-l">Velocity is displacement per unit time; speed is distance per unit time. Speed is never negative.</p></div></TabPanel>
           </div>
           <div style={{ height: 24 }} />
         </div>

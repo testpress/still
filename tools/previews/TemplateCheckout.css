@@ -51,3 +51,6 @@
 .tpl-ticks li{position:relative;padding-left:28px}
 .tpl-ticks li::before{content:"";position:absolute;left:4px;top:5px;width:10px;height:6px;border-left:1.5px solid var(--success);border-bottom:1.5px solid var(--success);transform:rotate(-45deg)}
 .tpl-phone .st-actionbar .st-price{flex:1}
+
+.tpl-fill{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 var(--margin-screen) 20px}
+.tpl-fill>*{flex:1;min-height:0}

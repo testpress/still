@@ -51,19 +51,19 @@ function Checkout({ invalid }) {
 function Result({ tone }) {
   return (
     <div className="tpl-phone">
-      <div className="tpl-scroll"><div className="tpl-pad" style={{ paddingTop: 48 }}>
+      <div className="tpl-fill">
         {tone === 'success' ? (
-          <ResultPanel tone="success" title="You're in" primary="Start learning" secondary="View receipt"
+          <ResultPanel fill tone="success" title="You're in" primary="Start learning" secondary="View receipt"
             details={[['Course', 'Complete Physics'], ['Valid till', '31 May 2027'], ['Paid', '₹4,499 · UPI']]}>
             <p>JEE Main 2027 — Complete Physics is now in My courses.</p>
           </ResultPanel>
         ) : (
-          <ResultPanel tone="pending" title="Confirming your payment" primary="Go to home" secondary="Contact support"
+          <ResultPanel fill tone="pending" title="Confirming your payment" primary="Go to home" secondary="Contact support"
             details={[['Amount', '₹4,499'], ['Reference', 'pay_Nx82KQ1a']]}>
             <p>UPI sometimes takes a few minutes. <b>Please don't pay again</b> — we'll notify you as soon as it's confirmed.</p>
           </ResultPanel>
         )}
-      </div></div>
+      </div>
     </div>
   );
 }
