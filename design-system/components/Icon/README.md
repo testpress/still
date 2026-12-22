@@ -3,7 +3,7 @@
 **Provide** `name` (see `IconName`). Optional: `size`, `color` (a token), `weight`.
 
 - Use the Regular weight everywhere. `fill` means "on": the active item in `BottomNav` / `NavRail`, and a toggled-on `IconButton`.
-- Fill versions exist for house, book-open, exam, chats-circle, user-circle, bookmark-simple, flag and star.
+- Fill versions exist for house, book-open, exam, chats-circle, user-circle, storefront, bookmark-simple, flag and star.
 - Sizes: 24 in bars and rows; 28 inside 64px quick-action tiles; 20 inside large buttons and fields; 16 inside chips and pills.
 - The colour follows the adjacent text: `ink` beside titles, `ink-secondary` for supporting icons, `accent-ink` on accent surfaces.
 - Don't use a status colour on an icon unless it is in a status pill or a destructive button.
@@ -21,6 +21,12 @@
 | `translate` | Change content language | Change app settings |
 | `pencil-simple` | Edit something you wrote | Take a test |
 | `paperclip` / `camera` / `image` | Attach a file / take a photo / pick from gallery | — |
+| `storefront` | The store: courses and test series to buy | A single course |
+| `shopping-cart-simple` | The cart: items chosen to buy | Purchases already made |
+| `shopping-bag` | My purchases and orders | The store, the cart |
+| `tag` | Price, or a price change | A label or category |
+| `seal-percent` | Offer, discount or coupon | A score or percentage result |
+| `credit-card` / `wallet` | Payment method / institute wallet balance | — |
 
 ### Adding an icon
 

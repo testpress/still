@@ -120,7 +120,15 @@
         "calculator.svg",
         "fire-simple.svg",
         "fire-simple-fill.svg",
-        "seal-check.svg"
+        "seal-check.svg",
+        "storefront.svg",
+        "storefront-fill.svg",
+        "shopping-cart-simple.svg",
+        "shopping-bag.svg",
+        "tag.svg",
+        "seal-percent.svg",
+        "credit-card.svg",
+        "wallet.svg"
       ],
       "files": {
         "arrow-left.svg": {

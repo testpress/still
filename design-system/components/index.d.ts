@@ -15,7 +15,9 @@ export type IconName =
   | 'sort-ascending' | 'flag-fill' | 'star-fill' | 'clock-counter-clockwise' | 'arrow-up-left' | 'arrow-circle-down'
   | 'arrow-circle-down-fill' | 'bell-simple' | 'map-pin-fill' | 'arrow-counter-clockwise' | 'closed-captioning'
   | 'closed-captioning-fill' | 'corners-out' | 'corners-in' | 'picture-in-picture' | 'play-fill' | 'pause-fill'
-  | 'chat-circle-text' | 'squares-four' | 'users';
+  | 'chat-circle-text' | 'squares-four' | 'users'
+  | 'storefront' | 'storefront-fill' | 'shopping-cart-simple' | 'shopping-bag' | 'tag' | 'seal-percent'
+  | 'credit-card' | 'wallet';
 
 export interface IconProps {
   name: IconName;
