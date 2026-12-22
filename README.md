@@ -11,6 +11,7 @@ Hierarchy comes from typography and spacing. The governing principle is **spacin
 ```
 design-system/          ← the system itself (source of truth)
   README.md             brand book — principles, colour, type, spacing, motion, AI, offline, every rule and its reason
+  DESIGN.md             the system in Google's DESIGN.md format, for AI design and coding tools
   tokens.json           all design tokens (light + dark)
   tokens.css            generated CSS custom properties
   components/
@@ -32,6 +33,7 @@ CLAUDE.md               working notes for Claude (and humans) building with or o
 - **Designers / PMs:** read `design-system/README.md`, then browse `design-system/components/Template*/` for whole screens.
 - **Developers:** open `design-system/components/GettingStarted/preview.html` (or read `design-system/exports/README.md`).
 - **Accessibility:** `design-system/components/Accessibility/`.
+- **AI design and coding tools** (Stitch, Claude, Cursor and others): give them `design-system/DESIGN.md`.
 
 ## Build
 

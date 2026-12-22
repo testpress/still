@@ -3,7 +3,8 @@
   "private": true,
   "description": "Build tools for the still. design system",
   "scripts": {
-    "tokens": "python3 css.py && python3 export.py",
+    "tokens": "python3 css.py && python3 export.py && python3 design_md.py",
+    "lint:design": "npx -y @google/design.md lint ../design-system/DESIGN.md",
     "bundle": "python3 bundle.py",
     "previews": "python3 gen.py",
     "build": "pnpm run tokens && pnpm run bundle && pnpm run previews",
