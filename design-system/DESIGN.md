@@ -421,13 +421,13 @@ Details: `@README.md#spacing-and-layout` and `@README.md#layout-across-window-si
 
 ## Elevation & Depth
 
-Content in the normal flow is flat (`elevation-0`). Shadows are only for elements positioned above scrolling content:
+Content in the normal flow is flat (`elevation-0`), except cards the student opens or acts on. Shadows are for those cards and for elements positioned above scrolling content:
 
-- `elevation-1`: floating action pills and sticky headers when content scrolls underneath. Light: `0 1px 2px rgba(18, 24, 33, 0.06), 0 4px 12px rgba(18, 24, 33, 0.08)`.
+- `elevation-1`: `ContinueCard`, `LiveCard`, `ExamCard` and a `Card` with `onClick`; floating action pills; sticky headers when content scrolls underneath. Light: `0 1px 2px rgba(18, 24, 33, 0.06), 0 4px 12px rgba(18, 24, 33, 0.08)`.
 - `elevation-2`: bottom sheets, with a `scrim`. The shadow is cast upward. Light: `0 -2px 8px rgba(18, 24, 33, 0.04), 0 -12px 32px rgba(18, 24, 33, 0.10)`.
 - `elevation-3`: dialogs (with a scrim) and menus (without). Light: `0 8px 16px rgba(18, 24, 33, 0.08), 0 24px 48px rgba(18, 24, 33, 0.16)`.
 
-In dark theme, higher surfaces are lighter (`surface` → `surface-secondary` → `surface-raised`) and shadows are deeper. Do not use shadows to emphasise cards, and do not combine shadows with borders.
+In dark theme, higher surfaces are lighter (`surface` → `surface-secondary` → `surface-raised`) and shadows are deeper. Blocks the student only reads stay flat on `surface-secondary`. Do not combine shadows with borders.
 
 Details and dark values: `@README.md#elevation` and `@tokens.json`.
 
@@ -484,7 +484,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 
 <!-- generated:components -->
 - `ActionBar` → `@components/ActionBar/README.md`: **ActionBar** pins the screen's main action to the bottom: Continue, Buy, Submit test, Save and next.
-- `ActionPill` → `@components/ActionPill/README.md`: **ActionPill** is a floating pill for the one persistent shortcut on a screen, such as Ask a doubt or Scan. It is the only in-app control with `elevation-1`.
+- `ActionPill` → `@components/ActionPill/README.md`: **ActionPill** is a floating pill for the one persistent shortcut on a screen, such as Ask a doubt or Scan. It floats above the content with `elevation-1`.
 - `AiAnswer` → `@components/AiAnswer/README.md`: **AiAnswer** shows an answer or explanation written by AI. It looks like a `SolutionBlock`; the "AI" mark and the sources distinguish it.
 - `AiComposer` → `@components/AiComposer/README.md`: **AiComposer** is the input for doubts and "Ask about this lesson".
 - `AiMark` → `@components/AiMark/README.md`: **AiMark** is the small text mark that labels content written by AI. It is text ("AI"), not an icon.
@@ -496,7 +496,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `BottomSheet` → `@components/BottomSheet/README.md`: **BottomSheet** slides up from the bottom over a `scrim`. Use it for choices and short tasks related to the current screen.
 - `Button` → `@components/Button/README.md`: **Button** is the labelled action control.
 - `Callout` → `@components/Callout/README.md`: **Callout** shows a message inside the page.
-- `Card` → `@components/Card/README.md`: **Card** is a surface block for content that is one object, such as a course summary, a live class or a fee due. It has no border and no shadow.
+- `Card` → `@components/Card/README.md`: **Card** is a surface block for content that is one object, such as a course summary, a live class or a fee due. A card the student can tap is white with a soft shadow.
 - `CardRow` → `@components/CardRow/README.md`: **CardRow** is a horizontal, snapping row of `CourseCard`s. It extends to the screen edges, and part of the next card is visible.
 - `Certificate` → `@components/Certificate/README.md`: **Certificate** is the certificate document itself, in A4 landscape (842 × 595 at 1×).
 - `CertificateCard` → `@components/CertificateCard/README.md`: **CertificateCard** shows a certificate in the app: a preview, the course it is for, and Download and Share actions.

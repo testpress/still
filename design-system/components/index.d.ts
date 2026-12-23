@@ -247,7 +247,7 @@ export interface ListRowSkeletonProps {
 export interface QuickActionProps { icon: IconName; label: string; badge?: string; onClick?: () => void; }
 
 export interface CardProps {
-  /** secondary: neutral cluster · accent: the one featured block on a screen. */
+  /** secondary: neutral cluster, grey, or white with a shadow when it has onClick · accent: the one featured block on a screen. */
   tone?: 'secondary' | 'accent';
   /** sm 12 · md 16 (default) · lg 20. */
   padding?: 'sm' | 'md' | 'lg';

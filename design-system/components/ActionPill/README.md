@@ -1,4 +1,4 @@
-**ActionPill** is a floating pill for the one persistent shortcut on a screen, such as Ask a doubt or Scan. It is the only in-app control with `elevation-1`.
+**ActionPill** is a floating pill for the one persistent shortcut on a screen, such as Ask a doubt or Scan. It floats above the content with `elevation-1`.
 
 **Provide** `children` (label) and `icon`.
 

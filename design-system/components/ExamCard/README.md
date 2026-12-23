@@ -4,7 +4,7 @@
 
 ### Anatomy
 
-- A `secondary` card, `radius-lg`, 20px padding, because a test is one object.
+- A `surface-raised` card with `elevation-1`, `radius-lg`, 20px padding, because a test is one object.
 - Top line: "Mock test · Physics" in `body-s`/`ink-secondary`, with a `StatusPill` at the end.
 - Title in `title-s`, two lines at most.
 - Facts: "30 questions · 90 min · 120 marks", tabular figures.

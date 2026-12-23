@@ -75,7 +75,7 @@ Each colour token has a defined dark theme value, validated against the same con
 
 - `surface` (#0f1216): screen background.
 - `surface-secondary` (#1a1e24): grouped content.
-- `surface-raised` (#22272e): sheets and dialogs.
+- `surface-raised` (#22272e): sheets, dialogs and cards the student opens or acts on.
 
 Use lighter surfaces to indicate higher elevation. Stronger shadows provide a secondary indication of depth.
 
@@ -310,16 +310,16 @@ Vary surfaces across a screen: white for lists, a cool neutral block for a clust
 
 ## Elevation
 
-Elevation is reserved for elements positioned above scrolling content. Higher elevation levels use stronger shadows.
+Elevation is for elements positioned above scrolling content, and for cards the student opens or acts on. Higher elevation levels use stronger shadows.
 
 | Token | Usage |
 |---|---|
-| `elevation-0` | Sections, rows, cards and tiles. No shadow. |
-| `elevation-1` | Floating action pills and sticky headers when content scrolls underneath. |
+| `elevation-0` | Sections, rows, tiles, course cards and blocks the student only reads. No shadow. |
+| `elevation-1` | `ContinueCard`, `LiveCard`, `ExamCard` and a `Card` with `onClick`; floating action pills; sticky headers when content scrolls underneath. |
 | `elevation-2` | Bottom sheets with a scrim. |
 | `elevation-3` | Dialogs and menus. |
 
-Do not use shadows to emphasise cards or other in-flow content. Do not combine shadows with borders.
+A card the student opens or acts on is white with `elevation-1`. A block they only read, such as a solution, an AI answer, an insight or stats, is flat `surface-secondary`. Do not add shadows to other in-flow content. Do not combine shadows with borders.
 
 Stacking order uses the `layer-*` tokens, lowest to highest: content, sticky, nav, floating, sheet, dialog, snackbar. Snackbars are on top so confirmations are never hidden.
 

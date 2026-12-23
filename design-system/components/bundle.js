@@ -802,7 +802,7 @@
     );
   }
   function ContinueCard({ image, title, meta, progress = 0, duration, onClick, lang, className }) {
-    return /* @__PURE__ */ React.createElement("button", { type: "button", onClick, className: cx("st-card st-card--secondary st-card--pad-md st-card--action st-continue", className) }, /* @__PURE__ */ React.createElement(Thumbnail, { src: image, progress, duration, width: 112 }), /* @__PURE__ */ React.createElement("span", { className: "st-continue__text", lang }, /* @__PURE__ */ React.createElement("span", { className: "st-continue__title title-s" }, /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, "Resume: "), title), meta ? /* @__PURE__ */ React.createElement("span", { className: "st-continue__meta body-s" }, meta) : null), /* @__PURE__ */ React.createElement("span", { className: "st-continue__play", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "play", size: 20 })));
+    return /* @__PURE__ */ React.createElement("button", { type: "button", onClick, className: cx("st-card st-card--raised st-card--pad-md st-card--action st-continue", className) }, /* @__PURE__ */ React.createElement(Thumbnail, { src: image, progress, duration, width: 112 }), /* @__PURE__ */ React.createElement("span", { className: "st-continue__text", lang }, /* @__PURE__ */ React.createElement("span", { className: "st-continue__title title-s" }, /* @__PURE__ */ React.createElement("span", { className: "st-sr" }, "Resume: "), title), meta ? /* @__PURE__ */ React.createElement("span", { className: "st-continue__meta body-s" }, meta) : null), /* @__PURE__ */ React.createElement("span", { className: "st-continue__play", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Icon, { name: "play", size: 20 })));
   }
   function CardRow({ children, label, className }) {
     return /* @__PURE__ */ React.createElement("div", { className: cx("st-cardrow", className), role: "list", "aria-label": label }, React.Children.map(children, (c) => c ? /* @__PURE__ */ React.createElement("div", { role: "listitem", style: { display: "grid" } }, c) : null));
@@ -826,12 +826,13 @@
   }
   function Card({ tone = "secondary", padding = "md", onClick, children, className }) {
     const Tag = onClick ? "button" : "div";
+    const look = onClick && tone === "secondary" ? "raised" : tone;
     return /* @__PURE__ */ React.createElement(
       Tag,
       {
         type: onClick ? "button" : void 0,
         onClick,
-        className: cx("st-card", `st-card--${tone}`, `st-card--pad-${padding}`, onClick && "st-card--action", className)
+        className: cx("st-card", `st-card--${look}`, `st-card--pad-${padding}`, onClick && "st-card--action", className)
       },
       children
     );
@@ -1639,7 +1640,7 @@
       when = /* @__PURE__ */ React.createElement(React.Fragment, null, "Closed on ", closedOn);
       action = onPractice ? /* @__PURE__ */ React.createElement(Button, { variant: "secondary", size: "md", onClick: onPractice }, "Practise anyway") : null;
     }
-    return /* @__PURE__ */ React.createElement("article", { className: cx("st-card st-card--secondary st-exam", `is-${status}`, className), lang }, /* @__PURE__ */ React.createElement("div", { className: "st-exam__top" }, eyebrow ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-exam__eyebrow" }, eyebrow) : /* @__PURE__ */ React.createElement("span", null), pill ? /* @__PURE__ */ React.createElement(StatusPill, { tone: pill.tone, icon: pill.icon }, pill.text) : null), /* @__PURE__ */ React.createElement("h3", { className: "st-exam__title title-s" }, title), facts ? /* @__PURE__ */ React.createElement("p", { className: "st-exam__facts body-s" }, facts) : null, body, when || action ? /* @__PURE__ */ React.createElement("div", { className: "st-exam__foot" }, when ? /* @__PURE__ */ React.createElement("span", { className: "st-exam__when body-s" }, when) : /* @__PURE__ */ React.createElement("span", null), action) : null);
+    return /* @__PURE__ */ React.createElement("article", { className: cx("st-card st-card--raised st-exam", `is-${status}`, className), lang }, /* @__PURE__ */ React.createElement("div", { className: "st-exam__top" }, eyebrow ? /* @__PURE__ */ React.createElement("span", { className: "body-s st-exam__eyebrow" }, eyebrow) : /* @__PURE__ */ React.createElement("span", null), pill ? /* @__PURE__ */ React.createElement(StatusPill, { tone: pill.tone, icon: pill.icon }, pill.text) : null), /* @__PURE__ */ React.createElement("h3", { className: "st-exam__title title-s" }, title), facts ? /* @__PURE__ */ React.createElement("p", { className: "st-exam__facts body-s" }, facts) : null, body, when || action ? /* @__PURE__ */ React.createElement("div", { className: "st-exam__foot" }, when ? /* @__PURE__ */ React.createElement("span", { className: "st-exam__when body-s" }, when) : /* @__PURE__ */ React.createElement("span", null), action) : null);
   }
   var PALETTE_STATES = [
     ["unvisited", "Not visited"],

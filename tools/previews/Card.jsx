@@ -11,6 +11,12 @@ function Demo() {
           <ProgressBar value={60} />
         </Card>
       </div>
+      <div className="pv-phone"><p className="pv-cap">With onClick — white with a soft shadow</p>
+        <Card onClick={() => {}}>
+          <p className="title-s">Second term fee</p>
+          <p className="body ink2">₹12,500 · Due 10 Jan</p>
+        </Card>
+      </div>
       <div className="pv-phone"><p className="pv-cap">Accent — one featured block per screen</p>
         <Card tone="accent" padding="lg">
           <p className="body-s ink-acc">Live in 20 minutes</p>

@@ -506,9 +506,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-23T12:00:00Z",
+    "at": "2026-12-23T12:40:00Z",
     "via": "Claude Code",
-    "note": "CourseCard: a card on its own no longer has a gap above its progress bar or price."
+    "note": "Cards the student opens or acts on are white with a soft shadow. Avatar initials use a stronger accent."
   },
   "layout": "files",
   "libraries": [

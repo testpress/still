@@ -278,7 +278,7 @@ export function ExamCard({ status = 'open', kind, subject, title, questions, min
   }
 
   return (
-    <article className={cx('st-card st-card--secondary st-exam', `is-${status}`, className)} lang={lang}>
+    <article className={cx('st-card st-card--raised st-exam', `is-${status}`, className)} lang={lang}>
       <div className="st-exam__top">
         {eyebrow ? <span className="body-s st-exam__eyebrow">{eyebrow}</span> : <span />}
         {pill ? <StatusPill tone={pill.tone} icon={pill.icon}>{pill.text}</StatusPill> : null}

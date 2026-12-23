@@ -31,6 +31,6 @@ The single card at the top of Home for resuming the last lesson.
 
 **Provide** `image`, `title`, `meta` (subject · lesson n of m · time left), `progress` and `onClick`.
 
-- A `secondary` card: 112px thumbnail with watched progress, the title (two lines), meta, and a 40px `accent` play disc at the end.
+- A `surface-raised` card with `elevation-1` (white with a soft shadow in light theme): 112px thumbnail with watched progress, the title (two lines), meta, and a 40px `accent` play disc at the end.
 - Tapping anywhere on the card resumes the lesson; there is no separate button.
 - One per screen, at the top. If there is nothing to continue, leave it out instead of showing an empty state.

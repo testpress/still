@@ -143,7 +143,7 @@ export function CourseCard({ image, imageAlt = '', title, meta, badge, progress,
 /** The one "pick up where you left off" card at the top of Home. Whole card resumes. */
 export function ContinueCard({ image, title, meta, progress = 0, duration, onClick, lang, className }) {
   return (
-    <button type="button" onClick={onClick} className={cx('st-card st-card--secondary st-card--pad-md st-card--action st-continue', className)}>
+    <button type="button" onClick={onClick} className={cx('st-card st-card--raised st-card--pad-md st-card--action st-continue', className)}>
       <Thumbnail src={image} progress={progress} duration={duration} width={112} />
       <span className="st-continue__text" lang={lang}>
         <span className="st-continue__title title-s"><span className="st-sr">Resume: </span>{title}</span>
@@ -202,9 +202,10 @@ export function QuickAction({ icon, label, badge, onClick, className }) {
 /** A surface block for content that is genuinely one object. No border, no shadow. */
 export function Card({ tone = 'secondary', padding = 'md', onClick, children, className }) {
   const Tag = onClick ? 'button' : 'div';
+  const look = onClick && tone === 'secondary' ? 'raised' : tone;
   return (
     <Tag type={onClick ? 'button' : undefined} onClick={onClick}
-      className={cx('st-card', `st-card--${tone}`, `st-card--pad-${padding}`, onClick && 'st-card--action', className)}>
+      className={cx('st-card', `st-card--${look}`, `st-card--pad-${padding}`, onClick && 'st-card--action', className)}>
       {children}
     </Tag>
   );

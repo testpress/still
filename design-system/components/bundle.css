@@ -172,7 +172,7 @@
 
 /* Avatar */
 .st-avatar { flex: none; display: inline-grid; place-items: center; overflow: hidden; border-radius: var(--radius-full);
-  background: var(--surface-accent); color: var(--accent-ink); font-weight: 500; line-height: 1; }
+  background: var(--surface-accent-strong); color: var(--accent-ink); font-weight: 500; line-height: 1; }
 .st-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ListRow */
@@ -250,12 +250,15 @@ label.st-row { cursor: pointer; }
 .st-card { display: block; width: 100%; border-radius: var(--radius-lg); color: var(--ink); }
 .st-card--secondary { background: var(--surface-secondary); }
 .st-card--accent { background: var(--surface-accent); }
+.st-card--raised, .st-livecard { background: var(--surface-raised); box-shadow: var(--elevation-1); }
+.st-card--raised .st-progress__track { background: color-mix(in srgb, var(--ink) 12%, transparent); } /* surface-tertiary is too close to the raised card in dark */
 .st-card--pad-sm { padding: var(--space-3); }
 .st-card--pad-md { padding: var(--space-4); }
 .st-card--pad-lg { padding: var(--space-5); }
 .st-card--action { transition: background-color var(--duration-instant) var(--ease-standard); }
 .st-card--secondary.st-card--action:active { background: var(--surface-tertiary); }
 .st-card--accent.st-card--action:active { background: var(--surface-accent-strong); }
+.st-card--raised.st-card--action:active { background: var(--surface-secondary); background: color-mix(in srgb, var(--ink) 8%, var(--surface-raised)); }
 button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* Visually hidden, still read aloud */
@@ -1104,7 +1107,7 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
   background: rgba(255,255,255,0.16); color: var(--media-ink); font: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
 .st-seek__fill.is-live { background: #ff5a4e; }
 
-.st-livecard { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); border-radius: var(--radius-lg); background: var(--surface-secondary); min-width: 0; }
+.st-livecard { display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); border-radius: var(--radius-lg); min-width: 0; }
 .st-livecard__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 24px; }
 .st-livecard__when { color: var(--ink); font-variant-numeric: tabular-nums; }
 .st-livecard__soon { color: var(--accent-ink); }
@@ -1114,7 +1117,7 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-livecard__foot { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
 .st-livecard__note { color: var(--ink-secondary); }
 .st-livecard.is-ended .st-livecard__title { color: var(--ink-secondary); }
-.st-livecard .st-livebadge { background: var(--surface); }
+.st-livecard .st-livebadge { background: var(--surface-secondary); }
 
 .st-lchat { display: flex; flex-direction: column; min-height: 0; height: 100%; }
 .st-lchat__pin { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0 0 var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md);
