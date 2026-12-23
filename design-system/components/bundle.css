@@ -276,7 +276,15 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
   transition: background-color var(--duration-instant) var(--ease-standard); }
 .st-coursecard--action:active::before { background: var(--surface-secondary); }
 .st-coursecard__badge { position: absolute; top: var(--space-2); left: var(--space-2); display: flex; }
-.st-coursecard__text { display: grid; gap: var(--space-1); min-width: 0; align-content: start; min-height: 68px; /* two title lines + meta, so prices and progress line up across a row */ }
+.st-coursecard__text { display: grid; gap: var(--space-1); min-width: 0; align-content: start; }
+/* Course cards next to each other leave room for two title lines + meta, so prices and progress line up. A single card has no extra room.
+   Works in a CardRow, for adjacent cards, and for cards with one wrapper each (a list item or a link). */
+:is(
+  .st-cardrow > :not(:only-child) .st-coursecard,
+  .st-coursecard:has(+ .st-coursecard), .st-coursecard + .st-coursecard,
+  :not(section):has(> .st-coursecard:only-child) + :not(section) > .st-coursecard:only-child,
+  :not(section):has(+ :not(section) > .st-coursecard:only-child) > .st-coursecard:only-child
+) > .st-coursecard__text { min-height: 68px; }
 .st-coursecard__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--ink); }
 .st-coursecard__meta { color: var(--ink-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .st-coursecard__progress { display: grid; gap: var(--space-2); color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }

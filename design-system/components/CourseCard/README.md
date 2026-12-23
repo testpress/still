@@ -9,7 +9,9 @@ A course in a grid (store) or a horizontal row (Home → My courses).
 - **It has no surface of its own.** The 16:9 cover (`radius-md`) is the block, and the text sits on the screen below it.
 - Spacing groups the content: 12px from cover to text, 4px from title to meta, and 12px to the progress or price.
 - Title in `title-s` (Medium; one name per card), up to two lines. Meta in `body`/`ink-secondary`, one line.
-- The text block always reserves space for two title lines plus meta, so **prices and progress bars line up** across a row even when the titles differ in length.
+- In a row or grid, the text block leaves room for two title lines plus meta, so **prices and progress bars line up** even when one title is shorter.
+- A card on its own has no extra room. The price or progress sits 12px below the meta, for one-line and two-line titles.
+- `CardRow` lines up its cards for you. In a grid, put the cards directly next to each other, or wrap each one once, in a list item or a link. Cards nested deeper than that won't line up.
 - **Progress:** a 4px `accent` bar and "45% complete" / "Not started" / "Completed" in `body-s`/`ink-tertiary`.
 - **Price:** in `title-s` with tabular figures. An old price is struck through in `ink-tertiary`. "Free" counts as a price.
 - **Badge:** one `StatusPill` in the cover's top-left corner: New, Live, Bestseller. Never more than one.
