@@ -16,7 +16,7 @@ It covers:
 
 - **Developers:** open *Start here → Getting started*. Tokens are the source of truth.
 - Native token files (Flutter, Compose, SwiftUI) and the institute-theming script are in `exports/`.
-- **AI design and coding tools:** use `DESIGN.md`. It follows Google's DESIGN.md format and is generated from `tokens.json` and the component guidelines.
+- **AI design and coding tools:** use [`DESIGN.md` on GitHub](https://github.com/testpress/still/blob/main/design-system/DESIGN.md). It follows Google's DESIGN.md format and is generated from `tokens.json` and the component guidelines.
 - **Everyone:** *Start here → Accessibility* covers measured contrast, text size, touch targets, screen readers and testing.
 
 ## The governing principle

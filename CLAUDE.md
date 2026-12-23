@@ -44,4 +44,4 @@ Read `design-system/README.md` (the brand book) before designing or building any
 - Scannable answers: short paragraphs, headings, bullets.
 
 ## Publishing
-The system also lives as a claude.ai Design System artifact ("still."). To republish, upload the `design-system/` folder contents as the artifact's `project/` files.
+The system also lives as a claude.ai Design System artifact ("still."). To republish, upload the `design-system/` folder contents as the artifact's `project/` files, except `DESIGN.md`. claude.ai shows its front matter as a wall of text.
