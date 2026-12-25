@@ -10,7 +10,7 @@ function Demo() {
       <div><p className="pv-cap">Duration</p><Thumbnail src={C3} duration="22:10" /></div>
       <div><p className="pv-cap">Part watched</p><Thumbnail src={C2} duration="18:42" progress={40} /></div>
       <div><p className="pv-cap">Watched</p><Thumbnail src={C1} duration="14:05" progress={100} /></div>
-      <div><p className="pv-cap">No image</p><Thumbnail duration="25:30" /></div>
+      <div><p className="pv-cap">No image: default cover</p><Thumbnail duration="25:30" /></div>
       <div><p className="pv-cap">Wider — 160</p><Thumbnail src={C4} duration="1:02:40" progress={70} width={160} /></div>
     </div>
   );

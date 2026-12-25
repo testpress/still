@@ -1,0 +1,29 @@
+<!-- @dsCard group="Content" height=740 width=880 subtitle="The drawing shown when an item has no picture, one per type" -->
+<div id="root"></div>
+<script>
+const { ContentCover, CourseCard, CardRow, ContinueCard, LessonRow, Thumbnail } = window.Still;
+const TYPES = [["video", "Video"], ["live", "Live class"], ["notes", "Notes"], ["test", "Test"], ["quiz", "Quiz"], ["assignment", "Assignment"], ["post", "Post"], ["audio", "Audio"], ["flashcards", "Flashcards"], ["course", "Course"]];
+const frame = { position: "relative", display: "block", aspectRatio: "var(--ratio-video)", borderRadius: "var(--radius-md)", overflow: "hidden" };
+function Demo() {
+  return /* @__PURE__ */ React.createElement("div", { className: "pv" }, /* @__PURE__ */ React.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 16 } }, TYPES.map(([type, word]) => /* @__PURE__ */ React.createElement("div", { key: type }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, word), /* @__PURE__ */ React.createElement("span", { style: frame }, /* @__PURE__ */ React.createElement(ContentCover, { type }))))), /* @__PURE__ */ React.createElement("div", { className: "pv-cols", style: { gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", alignItems: "start" } }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "In lists, 96px wide"), /* @__PURE__ */ React.createElement(LessonRow, { type: "video", title: "Velocity and speed", meta: "18 min", thumbnail: { duration: "18:42" }, status: "progress", progress: 40, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "notes", title: "Formula sheet", meta: "PDF \xB7 6 pages", thumbnail: {}, status: "done", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "quiz", title: "Quick check: units", meta: "10 questions", thumbnail: {}, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "assignment", title: "Numericals on projectile motion", meta: "Due 12 January", thumbnail: {}, onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(LessonRow, { type: "test", title: "Chapter test", meta: "20 questions \xB7 30 min", thumbnail: {}, onClick: () => {
+  } })), /* @__PURE__ */ React.createElement("div", { style: { minWidth: 0, overflow: "hidden", margin: "0 calc(-1 * var(--margin-screen))", padding: "0 var(--margin-screen) var(--space-6)", "--media-max-width": "152px" } }, /* @__PURE__ */ React.createElement("p", { className: "pv-cap" }, "In cards, 152px wide"), /* @__PURE__ */ React.createElement(CardRow, { label: "Recently done" }, /* @__PURE__ */ React.createElement(CourseCard, { cover: "test", title: "Part test 13: Genetics", meta: "Test \xB7 142 of 180", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { cover: "notes", title: "The mole concept", meta: "Chemistry \xB7 Notes", onClick: () => {
+  } }), /* @__PURE__ */ React.createElement(CourseCard, { cover: "live", title: "Doubt clearing: kinematics", meta: "Physics \xB7 Live class", onClick: () => {
+  } })), /* @__PURE__ */ React.createElement("p", { className: "pv-cap", style: { marginTop: 24 } }, "Continue card, 112px"), /* @__PURE__ */ React.createElement(ContinueCard, { cover: "audio", title: "Revision: equations of motion", meta: "Physics \xB7 4 min left", progress: 55, onClick: () => {
+  } }))));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Demo, null));
+</script>
+<style>
+html,body{margin:0;background:var(--surface)}
+#root{font-family:var(--font-sans);color:var(--ink);padding:var(--space-6) var(--space-5)}
+.pv{display:grid;gap:var(--space-6)}
+.pv-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
+.pv-cap{margin:0 0 var(--space-2);font-size:12px;line-height:16px;font-weight:500;color:var(--ink-tertiary)}
+.pv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-8)}
+.pv-phone{width:360px;max-width:100%;position:relative}
+</style>

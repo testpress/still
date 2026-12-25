@@ -143,9 +143,19 @@ export interface TabPanelProps { tabsId: string; value: string; current: string;
 
 export interface SectionHeaderProps { title: string; action?: string; onAction?: () => void; }
 
+/** The types that have a default cover. */
+export type ContentType = 'video' | 'live' | 'notes' | 'test' | 'quiz' | 'assignment' | 'post' | 'audio' | 'flashcards' | 'course';
+
+export interface ContentCoverProps {
+  /** Default 'course'. */
+  type?: ContentType;
+}
+
 export interface ThumbnailProps {
   src?: string;
   alt?: string;
+  /** Cover shown when there is no picture, or it fails to load. Default 'video'. */
+  cover?: ContentType;
   /** Shown bottom-right on media-scrim, e.g. '18:42'. */
   duration?: string;
   /** 0–100 watched; a 3px accent bar along the bottom. */
@@ -192,7 +202,9 @@ export interface MediaProps {
   /** video 16:9 (default) · cover 3:4 · square 1:1 */
   ratio?: 'video' | 'cover' | 'square';
   radius?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  /** Shown on the grey block when the image fails or is missing. */
+  /** Cover shown when the image fails or is missing. */
+  cover?: ContentType;
+  /** Without a cover: the icon shown on the grey block when the image fails or is missing. */
   fallbackIcon?: IconName;
   /** Overlays — a StatusPill, a duration. */
   children?: ReactNode;
@@ -201,6 +213,8 @@ export interface MediaProps {
 export interface CourseCardProps {
   image?: string;
   imageAlt?: string;
+  /** Cover shown when there is no image, or it fails to load. Default 'course'. Set it when the card shows a test, notes or a post. */
+  cover?: ContentType;
   title: string;
   /** Teacher · lessons. One line. */
   meta?: string;
@@ -219,6 +233,8 @@ export interface CourseCardProps {
 
 export interface ContinueCardProps {
   image?: string;
+  /** Cover shown when there is no image. Default 'video'. */
+  cover?: ContentType;
   title: string;
   /** Subject · Lesson n of m · time left */
   meta?: string;
@@ -448,13 +464,13 @@ export interface DownloadButtonProps {
 }
 
 export interface LessonRowProps {
-  type?: 'video' | 'notes' | 'test' | 'live' | 'audio';
+  type?: 'video' | 'notes' | 'test' | 'quiz' | 'assignment' | 'live' | 'audio';
   /** Shown before the title: "3." */
   index?: number;
   title: string;
   /** Duration, pages, questions, teacher. The type word is added in front automatically. */
   meta?: string;
-  /** Video cover; uses Thumbnail. Without it, a tile with the type icon. */
+  /** 16:9 thumbnail; pass {} to use the default cover for the type. Without it, a tile with the type icon. */
   thumbnail?: ThumbnailProps;
   status?: 'done' | 'progress';
   progress?: number;

@@ -4,9 +4,10 @@
 
 A course in a grid (store) or a horizontal row (Home → My courses).
 
-**Provide** `image`, `title` and `onClick`, usually with `meta` (teacher · lessons). Then **either** `progress` (enrolled) **or** `price` / `wasPrice` (store). Optional: `badge`.
+**Provide** `image`, `title` and `onClick`, usually with `meta` (teacher · lessons). Then **either** `progress` (enrolled) **or** `price` / `wasPrice` (store). Optional: `badge`, `cover`.
 
 - **It has no surface of its own.** The 16:9 cover (`radius-md`) is the block, and the text sits on the screen below it.
+- **Without an image,** it shows the `ContentCover` for `cover`. The default is `course`; set it when the card shows a test, notes or another type.
 - Spacing groups the content: 12px from cover to text, 4px from title to meta, and 12px to the progress or price.
 - Title in `title-s` (Medium; one name per card), up to two lines. Meta in `body`/`ink-secondary`, one line.
 - In a row or grid, the text block leaves room for two title lines plus meta, so **prices and progress bars line up** even when one title is shorter.
@@ -29,7 +30,7 @@ A course in a grid (store) or a horizontal row (Home → My courses).
 
 The single card at the top of Home for resuming the last lesson.
 
-**Provide** `image`, `title`, `meta` (subject · lesson n of m · time left), `progress` and `onClick`.
+**Provide** `image`, `title`, `meta` (subject · lesson n of m · time left), `progress` and `onClick`. Without an image it shows the video cover; set `cover` if the lesson is another type.
 
 - A `surface-raised` card with `elevation-1` (white with a soft shadow in light theme): 112px thumbnail with watched progress, the title (two lines), meta, and a 40px `accent` play disc at the end.
 - Tapping anywhere on the card resumes the lesson; there is no separate button.

@@ -21,6 +21,7 @@ design-system/          ← the system itself (source of truth)
     <Name>/preview.html live preview of each component, template and foundation page
     <Name>/README.md    guideline for each component
   assets/Icons/         curated Phosphor icons (SVG)
+  assets/Covers/        default covers by content type (SVG), written by tools/covers.mjs
   fonts/                Satoshi goes here — download it, see fonts/README.md
   exports/              native tokens: Flutter, Jetpack Compose, SwiftUI + brand-colour CLI
   design-system.json    index for the design-system viewer

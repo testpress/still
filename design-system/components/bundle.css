@@ -271,6 +271,31 @@ button.st-card { border: 0; font: inherit; text-align: left; cursor: pointer; -w
 .st-media::after, .st-thumb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--media-edge); pointer-events: none; }
 .st-media.is-loading { animation: st-pulse 1.4s var(--ease-standard) infinite alternate; }
 
+/* ContentCover: the drawing shown when an item has no picture. The type sets --cover-hue; every other shade is mixed from it. */
+.st-cover { --cover: var(--cover-hue); --cover-light: color-mix(in srgb, var(--cover), var(--media-ink) 28%); --cover-line: color-mix(in srgb, var(--cover), var(--media-ink) 62%); --cover-deep: color-mix(in srgb, var(--cover), black 58%);
+  position: absolute; inset: 0; width: 100%; height: 100%; background: var(--cover); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.st-cover--course { --cover-hue: var(--accent); }
+.st-cover:is(.st-cover--video, .st-cover--assignment) { --cover-hue: var(--chart-1); }
+.st-cover--quiz { --cover-hue: var(--chart-2); }
+.st-cover:is(.st-cover--notes, .st-cover--audio) { --cover-hue: var(--chart-3); }
+.st-cover:is(.st-cover--test, .st-cover--flashcards) { --cover-hue: var(--chart-4); }
+.st-cover:is(.st-cover--live, .st-cover--post) { --cover-hue: var(--chart-5); }
+[data-theme="dark"] .st-cover { --cover: color-mix(in srgb, var(--cover-hue), black 24%); } /* dark hues are lighter; white drawings need a deeper ground */
+[data-theme="dark"] .st-cover--course { --cover: color-mix(in srgb, var(--cover-hue), black 42%); } /* the dark accent is the palest of them */
+.st-cover .l { fill: var(--cover-light); }
+.st-cover .d { fill: var(--cover-deep); }
+.st-cover .p { fill: var(--media-ink); }
+.st-cover .y { fill: var(--highlight); }
+.st-cover .g { fill: var(--cover); }
+.st-cover .o { fill: var(--chart-2); }
+.st-cover .ls { stroke: var(--cover-line); }
+.st-cover .ds { stroke: var(--cover-deep); }
+.st-cover .ps { stroke: var(--media-ink); }
+.st-cover .ys { stroke: var(--highlight); }
+.st-cover .gs { stroke: var(--cover); }
+.st-cover .os { stroke: var(--chart-2); }
+
+
 /* CourseCard — no surface; the cover is the block */
 .st-coursecard { position: relative; isolation: isolate; display: grid; gap: var(--space-3); align-content: start; width: 100%; min-width: 0;
   margin: 0; padding: 0; border: 0; background: none; font: inherit; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent; }

@@ -489,6 +489,22 @@
         "childrens.svg",
         "christmas.svg"
       ]
+    },
+    "Covers": {
+      "name": "Covers",
+      "tile": "s",
+      "order": [
+        "video.svg",
+        "live.svg",
+        "notes.svg",
+        "test.svg",
+        "quiz.svg",
+        "assignment.svg",
+        "post.svg",
+        "audio.svg",
+        "flashcards.svg",
+        "course.svg"
+      ]
     }
   },
   "blobs": {},
@@ -502,13 +518,14 @@
   "groups": [
     "Icons",
     "Patterns",
-    "Moments"
+    "Moments",
+    "Covers"
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-23T12:45:00Z",
+    "at": "2026-12-25T09:00:00Z",
     "via": "Claude Code",
-    "note": "Fixed pictures on course cards staying blank when they loaded while the page was busy."
+    "note": "Added default covers for tests, notes, videos and other items with no picture. LessonRow now has quiz and assignment types."
   },
   "layout": "files",
   "libraries": [

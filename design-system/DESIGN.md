@@ -507,6 +507,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `ChipRow` → `@components/ChipRow/README.md`: **ChipRow** is a horizontally scrolling row of `Chip`s. Use it for filters under the search bar or above a list.
 - `ComparisonTable` → `@components/ComparisonTable/README.md`: **ComparisonTable** compares what is included, side by side: the institute against other ways to prepare, or plans against each other.
 - `ConnectionBanner` → `@components/ConnectionBanner/README.md`: **ConnectionBanner** is a thin line under the top bar that reports the connection status.
+- `ContentCover` → `@components/ContentCover/README.md`: **ContentCover** is the drawing shown when an item has no picture of its own. There is one for each type of content.
 - `ContinueCard` → `@components/ContinueCard/README.md`: **ContinueCard** shows the lesson the student was last watching, with its progress, so they can resume it. It is the single card at the top of Home.
 - `CouponField` → `@components/CouponField/README.md`: **CouponField** lets the student enter and apply a coupon. When applied, it shows the saving and a Remove action; an invalid code shows the reason.
 - `CourseCard` → `@components/CourseCard/README.md`: **CourseCard**, **CardRow** and **ContinueCard** are the cards for courses and for resuming a lesson.
@@ -529,7 +530,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - `InsightCard` → `@components/InsightCard/README.md`: **InsightCard** shows one finding and one action. Use it for test analysis and weekly summaries.
 - `KeyMoments` → `@components/KeyMoments/README.md`: **KeyMoments** is an AI summary of a video as timestamped points. Tapping a point seeks the video to it.
 - `Leaderboard` → `@components/Leaderboard/README.md`: **Leaderboard** shows ranks for one test, one batch or one week.
-- `LessonRow` → `@components/LessonRow/README.md`: **LessonRow** is one item in a course's chapter list: a video, notes, a test, a live class or audio.
+- `LessonRow` → `@components/LessonRow/README.md`: **LessonRow** is one item in a course's chapter list: a video, notes, a test, a quiz, an assignment, a live class or audio.
 - `ListRow` → `@components/ListRow/README.md`: **ListRow** is the general-purpose list row: a leading visual, a title, an optional subtitle and meta line, and a trailing value or control.
 - `ListRowSkeleton` → `@components/ListRowSkeleton/README.md`: **ListRowSkeleton** is the loading placeholder for `ListRow`. It has the same 56px height and leading shape (icon tile, avatar or thumbnail).
 - `ListSection` → `@components/ListSection/README.md`: **ListSection** is a titled group of rows, for settings and profile menus.
@@ -627,7 +628,7 @@ Each guideline describes what to provide, the states and the rules. The `compone
 - Do check every screen in light and dark theme.
 - Do use only tokens in code: `var(--space-5)`, `var(--surface-secondary)`, `var(--radius-lg)`. A raw hex or px value in a component is a bug.
 - Don't wrap every section in a card or draw a border around a group.
-- Don't use gradients, glows, sparkles, purple for AI, shimmer on text, emoji or illustration filler.
+- Don't use gradients, glows, sparkles, purple for AI, shimmer on text, emoji or illustration filler. `ContentCover` is the one set of drawings, for items with no picture.
 - Don't show AI features during a live test.
 - Don't put patterns or festival backgrounds behind learning content, questions or tests.
 - Do put frequent actions in the bottom half of the screen, in reach of either thumb.

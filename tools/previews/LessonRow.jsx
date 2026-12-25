@@ -31,7 +31,7 @@ function Demo() {
         <LessonRow type="audio" title="Revision: equations of motion" meta="9 min" download={d3} onClick={() => {}} />
         <LessonRow type="video" title="Relative velocity" meta="Pro · 16 min" locked="buy" onClick={() => {}} />
         <LessonRow type="video" title="Motion in a plane" locked="release" releaseDate="8 December" />
-        <p className="pv-cap" style={{ marginTop: 16 }}>With thumbnails — a list of videos only (never mixed with tiles)</p>
+        <p className="pv-cap" style={{ marginTop: 16 }}>With thumbnails (never mixed with tiles)</p>
         <LessonRow type="video" title="Position and displacement" meta="14 min" status="done" thumbnail={{ src: thumb('#5b7fb8', '#2c3e63'), duration: '14:05' }} onClick={() => {}} />
         <LessonRow type="video" title="Velocity and speed" meta="11 min left" status="progress" progress={40} thumbnail={{ src: thumb('#6e8f86', '#2f4a44'), duration: '18:42' }} onClick={() => {}} />
         <p className="pv-cap" style={{ marginTop: 16 }}>Tap ↓ to download — tap the ring to cancel</p>

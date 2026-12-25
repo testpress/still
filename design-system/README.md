@@ -470,11 +470,13 @@ Festivals and national days get their own background for a few days, switched on
 
 Images are content. Use course covers, lesson thumbnails and teacher photos; don't use stock images or illustrations as filler.
 
+An item with no picture shows the `ContentCover` for its type, such as an answer sheet for a test or an open book for notes. These are the only drawings in the system.
+
 - **Three proportions**, as tokens: `ratio-video` 16:9 (course covers, lesson thumbnails; the default), `ratio-cover` 3:4 (books, notes, test-series covers).
 - `ratio-square` 1:1 (teacher photos, institute logos). Images are cropped to fit (`object-fit: cover`), never stretched.
 - **Corners:** `radius-md` for covers in cards, `radius-sm` for list thumbnails.
 - **While loading:** a `surface-tertiary` block in the final proportion, pulsing slowly. The image fades in over `duration-medium` when it arrives. Nothing shifts.
-- **If loading fails:** the grey block stays, with an icon in `ink-tertiary` (`graduation-cap` for courses, `play` for lessons). Never show a broken-image icon.
+- **If loading fails, or there is no picture:** courses and lessons show the `ContentCover` for their type. Other images keep the grey block, with an icon in `ink-tertiary`. Never show a broken-image icon.
 - **Edge:** every image has a 1px `media-edge` line inside it, so a white diagram stays visible on a white screen and a dark photo on a dark one. The line should be barely visible.
 - **Text over images:** only small badges, such as a `StatusPill` in the top-left corner or a duration on `media-scrim` bottom-right. Titles always go below the image.
 - Images keep their colours in dark mode. No dimming filters.
@@ -485,7 +487,7 @@ Components are in `components/` (React 18, global `window.Still`, styles in `com
 
 - **Actions:** `Button`, `IconButton`, `ActionPill`, `ActionBar`.
 - **Navigation:** `TopBar`, `BottomNav` (phones), `NavRail` (600px and wider), `Tabs` / `TabPanel`, `SegmentedControl`.
-- **Content:** `SectionHeader`, `ListRow` (with `Thumbnail`), `ListRowSkeleton` / `Skeleton`, `QuickAction`, `Card`, `CourseCard`, `ContinueCard`, `CardRow`, `Media`, `Avatar`.
+- **Content:** `SectionHeader`, `ListRow` (with `Thumbnail`), `ListRowSkeleton` / `Skeleton`, `QuickAction`, `Card`, `CourseCard`, `ContinueCard`, `CardRow`, `Media`, `ContentCover` (the drawing for items with no picture), `Avatar`.
 - **Selection and input:** `Chip`, `Switch`, `Checkbox`, `Radio` / `RadioGroup`, `SearchField`, `SearchBar` / `SearchSuggestions` / `Highlight` / `ChipRow`, `TextField`, `OtpField`, `SelectField`.
 - **Learning:** `LessonRow`, `ChapterGroup`, `DownloadButton`, `VideoPlayer`, `PlaybackSettings`, `Reader` (notes and PDFs), `DateStrip`, `ScheduleRow`.
 - **Tests:** `ExamCard`, `QuestionHeader`, `AnswerOptions`, `NumericAnswer`, `QuestionPalette`, `TestTimer`, `QuestionStats`, `SolutionBlock`, `ResultSummary`.

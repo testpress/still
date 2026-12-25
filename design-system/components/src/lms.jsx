@@ -30,6 +30,8 @@ const TYPE = {
   test: { icon: 'exam', word: 'Test' },
   live: { icon: 'video-camera', word: 'Live class' },
   audio: { icon: 'headphones', word: 'Audio' },
+  quiz: { icon: 'clipboard-text', word: 'Quiz' },
+  assignment: { icon: 'upload-simple', word: 'Assignment' },
 };
 
 /** Download control for a lesson: idle → downloading (ring, tap to cancel) → downloaded (Fill icon, tap for options). */
@@ -50,7 +52,7 @@ export function DownloadButton({ state = 'idle', progress = 0, onDownload, onCan
 }
 
 /**
- * One item in a course's chapter list — video, notes, test, live class or audio.
+ * One item in a course's chapter list — video, notes, test, quiz, assignment, live class or audio.
  * Shows what it is, how long, whether it's done, and whether it's on the phone.
  */
 export function LessonRow({ type = 'video', index, title, meta, thumbnail, status, progress, playing, locked, releaseDate,
@@ -80,7 +82,7 @@ export function LessonRow({ type = 'video', index, title, meta, thumbnail, statu
   const badge = done && released ? <span className="st-lesson__badge" aria-hidden="true"><Icon name="check" size={10} /></span> : null;
   const leading = thumbnail ? (
     <span className="st-lesson__media">
-      <Thumbnail {...thumbnail} duration={done ? undefined : thumbnail.duration} progress={done ? undefined : progress} />
+      <Thumbnail cover={type} {...thumbnail} duration={done ? undefined : thumbnail.duration} progress={done ? undefined : progress} />
       {badge}
     </span>
   ) : (

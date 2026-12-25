@@ -24,7 +24,7 @@ function Demo() {
           <CourseCard image={C1} badge={<StatusPill tone="accent">New</StatusPill>} title="NEET 2027 Biology" meta="Dr. Priya Menon" price="₹4,999" wasPrice="₹7,999" onClick={() => {}} />
           <CourseCard image={C3} title="Chemistry problem practice — 1,200 questions" meta="Karthik S" price="₹1,499" onClick={() => {}} />
           <CourseCard image={C4} badge={<StatusPill tone="danger" icon="video-camera">Live</StatusPill>} title="Weekend doubt clearing" meta="Every Saturday" price="Free" onClick={() => {}} />
-          <CourseCard title="Image didn't load" meta="Fallback icon on the grey block" price="₹999" onClick={() => {}} />
+          <CourseCard title="Image didn't load" meta="Shows the course cover" price="₹999" onClick={() => {}} />
         </div>
       </div>
     </div>

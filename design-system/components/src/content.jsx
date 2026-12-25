@@ -1,5 +1,6 @@
 import { cx } from './util.js';
 import { Icon } from './Icon.jsx';
+import { ContentCover } from './cover.jsx';
 
 /** Section heading with an optional trailing link. */
 export function SectionHeader({ title, action, onAction, className }) {
@@ -21,13 +22,13 @@ export function Avatar({ name = '', src, size = 40, className }) {
   );
 }
 
-/** 16:9 video thumbnail with optional duration and watched progress. */
-export function Thumbnail({ src, alt = '', duration, progress, width = 96, className }) {
+/** 16:9 thumbnail with optional duration and watched progress. Without a picture it shows the cover for its type. */
+export function Thumbnail({ src, alt = '', cover = 'video', duration, progress, width = 96, className }) {
   const [failedSrc, setFailedSrc] = React.useState(null);
   return (
     <span className={cx('st-thumb', className)} style={{ width }}>
       {src && failedSrc !== src ? <img src={src} alt={alt} loading="lazy" onError={() => setFailedSrc(src)} />
-        : <Icon name="play" size={20} className="st-thumb__ph" />}
+        : <ContentCover type={cover} />}
       {duration ? <span className="st-thumb__dur">{duration}</span> : null}
       {progress > 0 ? <span className="st-thumb__bar" aria-hidden="true"><span style={{ width: Math.min(100, progress) + '%' }} /></span> : null}
     </span>
@@ -90,10 +91,11 @@ export function ListRow({ leading, leadingIcon, thumbnail, title, subtitle, meta
 }
 
 /**
- * An image in a fixed proportion. Grey stand-in while it loads, a quiet fade when it arrives, an icon if it fails.
+ * An image in a fixed proportion. Grey stand-in while it loads, a quiet fade when it arrives.
+ * If it fails or is missing: the cover for its type, or an icon when no `cover` is given.
  * `children` are overlays (a pill, a duration) placed by the caller.
  */
-export function Media({ src, alt = '', ratio = 'video', radius = 'md', fallbackIcon = 'image', children, className, style }) {
+export function Media({ src, alt = '', ratio = 'video', radius = 'md', cover, fallbackIcon = 'image', children, className, style }) {
   // The result is stored with its src. Resetting to "loading" in an effect could undo a load event that came first.
   const [result, setResult] = React.useState({});
   const img = React.useRef(null);
@@ -106,7 +108,7 @@ export function Media({ src, alt = '', ratio = 'video', radius = 'md', fallbackI
   return (
     <span className={cx('st-media', `is-${state}`, className)}
       style={{ aspectRatio: `var(--ratio-${ratio})`, borderRadius: `var(--radius-${radius})`, ...style }}>
-      {state === 'failed' ? <Icon name={fallbackIcon} size={24} className="st-media__ph" />
+      {state === 'failed' ? (cover ? <ContentCover type={cover} /> : <Icon name={fallbackIcon} size={24} className="st-media__ph" />)
         : <img ref={img} src={src} alt={alt} loading="lazy" decoding="async" onLoad={() => settle('loaded')} onError={() => settle('failed')} />}
       {children}
     </span>
@@ -117,10 +119,10 @@ export function Media({ src, alt = '', ratio = 'video', radius = 'md', fallbackI
  * Course in a grid or a horizontal row: 16:9 cover, title, teacher, then progress (enrolled) or price (store).
  * No surface of its own — the image is the block. The whole card is one button.
  */
-export function CourseCard({ image, imageAlt = '', title, meta, badge, progress, price, wasPrice, onClick, lang, width, className }) {
+export function CourseCard({ image, imageAlt = '', cover = 'course', title, meta, badge, progress, price, wasPrice, onClick, lang, width, className }) {
   const body = (
     <>
-      <Media src={image} alt={imageAlt} fallbackIcon="graduation-cap">
+      <Media src={image} alt={imageAlt} cover={cover}>
         {badge ? <span className="st-coursecard__badge">{badge}</span> : null}
       </Media>
       <span className="st-coursecard__text" lang={lang}>
@@ -148,10 +150,10 @@ export function CourseCard({ image, imageAlt = '', title, meta, badge, progress,
 }
 
 /** The one "pick up where you left off" card at the top of Home. Whole card resumes. */
-export function ContinueCard({ image, title, meta, progress = 0, duration, onClick, lang, className }) {
+export function ContinueCard({ image, cover, title, meta, progress = 0, duration, onClick, lang, className }) {
   return (
     <button type="button" onClick={onClick} className={cx('st-card st-card--raised st-card--pad-md st-card--action st-continue', className)}>
-      <Thumbnail src={image} progress={progress} duration={duration} width={112} />
+      <Thumbnail src={image} cover={cover} progress={progress} duration={duration} width={112} />
       <span className="st-continue__text" lang={lang}>
         <span className="st-continue__title title-s"><span className="st-sr">Resume: </span>{title}</span>
         {meta ? <span className="st-continue__meta body-s">{meta}</span> : null}

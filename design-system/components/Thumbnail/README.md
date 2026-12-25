@@ -2,4 +2,4 @@
 
 - The duration is bottom-right on `media-scrim`.
 - Watched progress is a 3px `accent` bar along the bottom edge, with the duration placed just above it.
-- Without an image, it shows `surface-tertiary` with a play icon.
+- Without an image, or if it fails to load, it shows the `ContentCover` for its `cover` type. The default is `video`.

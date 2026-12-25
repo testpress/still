@@ -4,14 +4,15 @@ const C2 = cover('#5f8c7f', '#294a42', '<rect x="96" y="18" width="40" height="5
 const C3 = cover('#a07548', '#4d3220', '<circle cx="40" cy="45" r="22" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>');
 const C4 = cover('#7d6aa8', '#352a57', '<path d="M100 66 q20 -44 40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>');
 const { Media, StatusPill } = window.Still;
-const row = { display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 2fr', gap: 16, alignItems: 'start' };
+const row = { display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 2fr 2fr', gap: 16, alignItems: 'start' };
 function Demo() {
   return (
     <div style={row}>
       <div><p className="pv-cap">16:9 · video (default)</p><Media src={C1}><span style={{ position: 'absolute', top: 8, left: 8 }}><StatusPill tone="accent">New</StatusPill></span></Media></div>
       <div><p className="pv-cap">3:4 · cover</p><Media src={C4} ratio="cover" /></div>
       <div><p className="pv-cap">1:1 · square</p><Media src={C2} ratio="square" radius="full" /></div>
-      <div><p className="pv-cap">Failed or missing — grey + icon</p><Media fallbackIcon="graduation-cap" /></div>
+      <div><p className="pv-cap">Failed or missing — grey + icon</p><Media fallbackIcon="image" /></div>
+      <div><p className="pv-cap">Missing, with a cover type</p><Media cover="notes" /></div>
     </div>
   );
 }
