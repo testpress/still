@@ -726,8 +726,8 @@
     return /* @__PURE__ */ React.createElement("span", { className: cx("st-avatar", className), style: { width: size, height: size, fontSize: Math.round(size * 0.4) } }, src ? /* @__PURE__ */ React.createElement("img", { src, alt: name }) : /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" }, initials));
   }
   function Thumbnail({ src, alt = "", duration, progress, width = 96, className }) {
-    const [failed, setFailed] = React.useState(false);
-    return /* @__PURE__ */ React.createElement("span", { className: cx("st-thumb", className), style: { width } }, src && !failed ? /* @__PURE__ */ React.createElement("img", { src, alt, loading: "lazy", onError: () => setFailed(true) }) : /* @__PURE__ */ React.createElement(Icon, { name: "play", size: 20, className: "st-thumb__ph" }), duration ? /* @__PURE__ */ React.createElement("span", { className: "st-thumb__dur" }, duration) : null, progress > 0 ? /* @__PURE__ */ React.createElement("span", { className: "st-thumb__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: Math.min(100, progress) + "%" } })) : null);
+    const [failedSrc, setFailedSrc] = React.useState(null);
+    return /* @__PURE__ */ React.createElement("span", { className: cx("st-thumb", className), style: { width } }, src && failedSrc !== src ? /* @__PURE__ */ React.createElement("img", { src, alt, loading: "lazy", onError: () => setFailedSrc(src) }) : /* @__PURE__ */ React.createElement(Icon, { name: "play", size: 20, className: "st-thumb__ph" }), duration ? /* @__PURE__ */ React.createElement("span", { className: "st-thumb__dur" }, duration) : null, progress > 0 ? /* @__PURE__ */ React.createElement("span", { className: "st-thumb__bar", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { width: Math.min(100, progress) + "%" } })) : null);
   }
   function RowControl({ control, checked, onCheckedChange, disabled, name, value }) {
     const change = (e) => onCheckedChange && onCheckedChange(control === "radio" ? value : e.target.checked);
@@ -773,9 +773,12 @@
     ) }, control && control !== "switch" ? ctrl : null, leadingIcon ? /* @__PURE__ */ React.createElement("span", { className: "st-row__icon" }, /* @__PURE__ */ React.createElement(Icon, { name: leadingIcon, size: 22 })) : null, thumbnail ? /* @__PURE__ */ React.createElement(Thumbnail, { ...thumbnail }) : null, leading ? /* @__PURE__ */ React.createElement("span", { className: "st-row__leading" }, leading) : null, onClick && !control ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "st-row__hit", onClick, disabled, "aria-current": selected ? "true" : void 0 }, text) : text, detail ? /* @__PURE__ */ React.createElement("span", { className: "st-row__detail body" }, detail) : null, trailing ? /* @__PURE__ */ React.createElement("span", { className: "st-row__trailing" }, trailing) : null, control === "switch" ? ctrl : null, chevron ? /* @__PURE__ */ React.createElement(Icon, { name: "caret-right", size: 18, className: "st-row__chevron" }) : null);
   }
   function Media({ src, alt = "", ratio = "video", radius = "md", fallbackIcon = "image", children, className, style }) {
-    const [state, setState] = React.useState(src ? "loading" : "failed");
+    const [result, setResult] = React.useState({});
+    const img = React.useRef(null);
+    const state = !src ? "failed" : result.src === src ? result.state : "loading";
+    const settle = (next) => setResult({ src, state: next });
     React.useEffect(() => {
-      setState(src ? "loading" : "failed");
+      if (img.current && img.current.complete) img.current.decode().then(() => settle("loaded"), () => settle("failed"));
     }, [src]);
     return /* @__PURE__ */ React.createElement(
       "span",
@@ -783,7 +786,7 @@
         className: cx("st-media", `is-${state}`, className),
         style: { aspectRatio: `var(--ratio-${ratio})`, borderRadius: `var(--radius-${radius})`, ...style }
       },
-      state === "failed" ? /* @__PURE__ */ React.createElement(Icon, { name: fallbackIcon, size: 24, className: "st-media__ph" }) : /* @__PURE__ */ React.createElement("img", { src, alt, loading: "lazy", decoding: "async", onLoad: () => setState("loaded"), onError: () => setState("failed") }),
+      state === "failed" ? /* @__PURE__ */ React.createElement(Icon, { name: fallbackIcon, size: 24, className: "st-media__ph" }) : /* @__PURE__ */ React.createElement("img", { ref: img, src, alt, loading: "lazy", decoding: "async", onLoad: () => settle("loaded"), onError: () => settle("failed") }),
       children
     );
   }

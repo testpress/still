@@ -23,10 +23,10 @@ export function Avatar({ name = '', src, size = 40, className }) {
 
 /** 16:9 video thumbnail with optional duration and watched progress. */
 export function Thumbnail({ src, alt = '', duration, progress, width = 96, className }) {
-  const [failed, setFailed] = React.useState(false);
+  const [failedSrc, setFailedSrc] = React.useState(null);
   return (
     <span className={cx('st-thumb', className)} style={{ width }}>
-      {src && !failed ? <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+      {src && failedSrc !== src ? <img src={src} alt={alt} loading="lazy" onError={() => setFailedSrc(src)} />
         : <Icon name="play" size={20} className="st-thumb__ph" />}
       {duration ? <span className="st-thumb__dur">{duration}</span> : null}
       {progress > 0 ? <span className="st-thumb__bar" aria-hidden="true"><span style={{ width: Math.min(100, progress) + '%' }} /></span> : null}
@@ -94,13 +94,20 @@ export function ListRow({ leading, leadingIcon, thumbnail, title, subtitle, meta
  * `children` are overlays (a pill, a duration) placed by the caller.
  */
 export function Media({ src, alt = '', ratio = 'video', radius = 'md', fallbackIcon = 'image', children, className, style }) {
-  const [state, setState] = React.useState(src ? 'loading' : 'failed');
-  React.useEffect(() => { setState(src ? 'loading' : 'failed'); }, [src]);
+  // The result is stored with its src. Resetting to "loading" in an effect could undo a load event that came first.
+  const [result, setResult] = React.useState({});
+  const img = React.useRef(null);
+  const state = !src ? 'failed' : result.src === src ? result.state : 'loading';
+  const settle = (next) => setResult({ src, state: next });
+  React.useEffect(() => {
+    // On a server-rendered page the image can finish before React attaches onLoad.
+    if (img.current && img.current.complete) img.current.decode().then(() => settle('loaded'), () => settle('failed'));
+  }, [src]);
   return (
     <span className={cx('st-media', `is-${state}`, className)}
       style={{ aspectRatio: `var(--ratio-${ratio})`, borderRadius: `var(--radius-${radius})`, ...style }}>
       {state === 'failed' ? <Icon name={fallbackIcon} size={24} className="st-media__ph" />
-        : <img src={src} alt={alt} loading="lazy" decoding="async" onLoad={() => setState('loaded')} onError={() => setState('failed')} />}
+        : <img ref={img} src={src} alt={alt} loading="lazy" decoding="async" onLoad={() => settle('loaded')} onError={() => settle('failed')} />}
       {children}
     </span>
   );

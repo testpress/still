@@ -506,9 +506,9 @@
   ],
   "lastChange": {
     "by": "Bharath",
-    "at": "2026-12-23T12:40:00Z",
+    "at": "2026-12-23T12:45:00Z",
     "via": "Claude Code",
-    "note": "Cards the student opens or acts on are white with a soft shadow. Avatar initials use a stronger accent."
+    "note": "Fixed pictures on course cards staying blank when they loaded while the page was busy."
   },
   "layout": "files",
   "libraries": [
